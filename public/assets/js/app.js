@@ -299,9 +299,26 @@
     var body = kind === "resource"
       ? item.sections.map(function (sec) { return "<h3>" + esc(L(sec, "h")) + "</h3><p>" + esc(L(sec, "p")) + "</p>"; }).join("")
       : (lang === "ar" ? item.contentAr : item.contentEn).map(function (par) { return "<p>" + esc(par) + "</p>"; }).join("");
+    var pool = kind === "resource" ? DATA.resources : DATA.news.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    var related = pool.filter(function (x) { return x.id !== item.id; }).slice(0, 2);
+    var refs = item.refsAr ? '<div class="article-refs"><h3>' + esc(t("refsTitle")) + "</h3><p>" + esc(L(item, "refs")) + "</p></div>" : "";
+    var relHtml = '<div class="article-related"><h3>' + esc(t("relatedTitle")) + "</h3>" + related.map(function (r) {
+      return '<button type="button" class="related-row" data-related="' + r.id + '"><strong>' + esc(L(r, "title")) + '</strong><span class="chev" aria-hidden="true">←</span></button>';
+    }).join("") + "</div>";
     view.innerHTML = '<button type="button" class="text-link back-link" id="articleBack"><span>' + esc(t("backToList")) + '</span></button>' +
       '<p class="article-meta">' + esc(L(item, "date")) + " · " + esc(t("byOffice")) + " " + esc(L(item, "author")) + (item.mins ? " · " + item.mins + " " + esc(t("minsRead")) : "") + "</p>" +
-      "<h2>" + esc(L(item, "title")) + "</h2>" + '<p class="article-lead">' + esc(L(item, "body")) + "</p>" + body;
+      "<h2>" + esc(L(item, "title")) + "</h2>" + '<p class="article-lead">' + esc(L(item, "body")) + "</p>" + body + refs +
+      '<div class="event-tools"><button class="btn btn-ghost btn-pill btn-small" type="button" id="copyArticleLink">' + esc(t("shareCopy")) + '</button><span class="copy-note" id="articleCopyNote" role="status"></span></div>' + relHtml;
+    $$("[data-related]").forEach(function (btn) { btn.addEventListener("click", function () {
+      var it = pool.filter(function (x) { return x.id === btn.getAttribute("data-related"); })[0];
+      if (it) renderArticle(kind, it);
+    }); });
+    var cal = $("#copyArticleLink");
+    if (cal) cal.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "?" + (kind === "resource" ? "guide" : "article") + "=" + item.id;
+      var done = function () { var n = $("#articleCopyNote"); if (n) n.textContent = t("linkCopied"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done); else done();
+    });
     view.hidden = false;
     $("#articleBack").addEventListener("click", function () {
       view.hidden = true; openArticle = null; if (browse) browse.hidden = false;
@@ -321,7 +338,7 @@
         return (cat === "all" || r.cat === cat) && (!q || q.split(" ").every(function (w) { return hay.indexOf(w) !== -1; }));
       });
       grid.innerHTML = rows.map(function (r, i) {
-        return '<article class="ledger-row"><span class="index-num">' + (i + 1) + '</span><div class="ledger-main">' +
+        return '<article class="ledger-row"><span class="spine-mark small" aria-hidden="true"><i></i><i></i><i></i></span><div class="ledger-main">' +
           '<p class="ledger-meta">' + esc(L(r, "tag")) + " · " + esc(L(r, "date")) + " · " + r.mins + " " + esc(t("minsRead")) + "</p>" +
           "<h3>" + esc(L(r, "title")) + "</h3><p>" + esc(L(r, "body")) + "</p>" +
           '<button type="button" class="text-link" data-guide="' + r.id + '"><span>' + esc(t("readArticle")) + '</span><span class="arrow" aria-hidden="true">←</span></button></div></article>';
@@ -353,8 +370,9 @@
         "<h3>" + esc(L(n, "title")) + "</h3><p>" + esc(L(n, "body")) + "</p>" +
         '<button type="button" class="text-link" data-article="' + n.id + '"><span>' + esc(t("readArticle")) + '</span><span class="arrow" aria-hidden="true">←</span></button></div></article>';
     };
-    if (home) home.innerHTML = DATA.news.slice(0, 3).map(row).join("");
-    if (grid) grid.innerHTML = DATA.news.map(row).join("");
+    var sorted = DATA.news.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    if (home) home.innerHTML = sorted.slice(0, 3).map(row).join("");
+    if (grid) grid.innerHTML = sorted.map(row).join("");
     $$("[data-article]").forEach(function (btn) { btn.addEventListener("click", function () {
       var item = DATA.news.filter(function (n) { return n.id === btn.getAttribute("data-article"); })[0];
       if (!item) return;
@@ -374,10 +392,10 @@
   /* ---------- universities ---------- */
   function renderUniversities() {
     var grid = $("#uniGrid"); if (!grid) return;
-    var q = ($("#dirSearch") && $("#dirSearch").value || "").trim().toLowerCase();
+    var q = norm(($("#dirSearch") && $("#dirSearch").value) || "");
     var rows = DATA.universities.filter(function (u) {
-      var hay = (u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn).toLowerCase();
-      return !q || hay.indexOf(q) !== -1;
+      var hay = norm(u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn + " " + u.ambassadorAr + " " + u.ambassadorEn);
+      return !q || q.split(" ").every(function (w) { return hay.indexOf(w) !== -1; });
     });
     grid.innerHTML = rows.map(function (u) {
       var subject = encodeURIComponent((lang === "ar" ? "تواصل مع " : "Contact: ") + L(u, "ambassador"));
@@ -396,13 +414,13 @@
 
   /* ---------- team ---------- */
   function initials(name) {
-    var parts = name.trim().split(/\s+/);
-    return (parts[0][0] || "") + (parts[1] ? parts[1][0] : "");
+    var parts = String(name || "").trim().split(/\s+/);
+    return parts[0] ? parts[0][0] : "S";
   }
   function renderTeam() {
     var grid = $("#teamGrid"); if (!grid) return;
     grid.innerHTML = DATA.team.map(function (m) {
-      return '<article class="team-card reveal in"><span class="team-avatar avatar-' + m.color + '" aria-hidden="true">' +
+      return '<article class="team-card reveal in"><span class="team-avatar" aria-hidden="true">' +
         esc(initials(L(m, "name"))) + "</span><h3>" + esc(L(m, "name")) + '</h3>' +
         '<p class="team-role">' + esc(L(m, "role")) + '</p><p class="team-uni">' + esc(L(m, "uni")) + (m.termAr ? " · " + esc(L(m, "term")) : "") + '</p><p class="team-bio">' + esc(L(m, "bio")) + "</p></article>";
     }).join("");
@@ -630,12 +648,12 @@
     DATA.events.forEach(function (ev) {
       items.push({ group: "events", label: L(ev, "title"), sub: L(ev, "when") + " · " + statusLabel(evStatus(ev)),
         href: "programs.html?event=" + ev.id,
-        kw: ev.titleAr + " " + ev.titleEn + " " + ev.bodyAr + " " + ev.bodyEn + " " + ev.locationAr + " " + ev.locationEn + " فعاليه ورشه event workshop" });
+        kw: ev.titleAr + " " + ev.titleEn + " " + ev.bodyAr + " " + ev.bodyEn + " " + ev.locationAr + " " + ev.locationEn + " " + t(CAT_KEYS[ev.cat]), past: evStatus(ev) === "past" });
     });
     DATA.universities.forEach(function (u) {
       items.push({ group: "unis", label: L(u, "name"), sub: L(u, "ambassador"),
         href: "universities.html?q=" + encodeURIComponent(L(u, "region")),
-        kw: u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn + " جامعه سفير university ambassador" });
+        kw: u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn + " " + u.ambassadorAr + " " + u.ambassadorEn });
     });
     DATA.news.forEach(function (n) {
       items.push({ group: "news", label: L(n, "title"), sub: L(n, "date"), href: "news.html?article=" + n.id, kw: n.titleAr + " " + n.titleEn + " اخبار news" });
@@ -647,32 +665,58 @@
     return items;
   }
   function scoreItem(item, q) {
-    var hay = norm(item.label + " " + (item.sub || "") + " " + item.kw), score = 0;
-    if (hay.indexOf(q.text) !== -1) score += 50;
+    var label = norm(item.label), hay = norm(item.label + " " + (item.sub || "") + " " + item.kw), score = 0, matched = 0;
     q.terms.forEach(function (term) {
-      if (norm(item.label).indexOf(term) === 0) score += 30;
-      else if (hay.indexOf(term) !== -1) score += 18;
-      else if (term.length > 3 && hay.split(" ").some(function (w) { return w.indexOf(term.slice(0, -1)) !== -1; })) score += 6;
+      if (label.split(" ").indexOf(term) !== -1) { score += 60; matched++; }
+      else if (label.indexOf(term) !== -1) { score += 45; matched++; }
+      else if (hay.split(" ").indexOf(term) !== -1) { score += 25; matched++; }
+      else if (hay.indexOf(term) !== -1) { score += 12; matched++; }
     });
-    var groupTag = { events: "events", unis: "unis", news: "resources" }[item.group];
-    if (groupTag && q.tags.indexOf(groupTag) !== -1) score += 22;
-    if (q.tags.indexOf("join") !== -1 && item.group === "actions") score += 30;
-    if (q.tags.indexOf("elections") !== -1 && item.href.indexOf("elections") !== -1) score += 30;
-    if (q.tags.indexOf("faq") !== -1 && item.href.indexOf("#faq") !== -1) score += 30;
-    if (q.tags.indexOf("profile") !== -1 && item.href.indexOf("profile") !== -1) score += 25;
-    if (q.tags.indexOf("partners") !== -1 && item.href.indexOf("partnerships") !== -1) score += 25;
-    if (q.tags.indexOf("about") !== -1 && item.href.indexOf("about") !== -1) score += 20;
-    if (q.tags.indexOf("programs") !== -1 && item.href.indexOf("programs") !== -1) score += 20;
+    if (!matched) {
+      // synonym-only intent: surface the intended destination, not everything
+      var intent = { events: item.href.indexOf("programs") !== -1 && item.group === "pages",
+        unis: item.href.indexOf("universities") !== -1 && item.group === "pages",
+        join: item.group === "actions",
+        elections: item.href.indexOf("elections") !== -1,
+        faq: item.href.indexOf("#faq") !== -1,
+        profile: item.href.indexOf("profile") !== -1,
+        partners: item.href.indexOf("partnerships") !== -1,
+        resources: item.href === "resources.html",
+        news: item.href === "news.html",
+        about: item.href.indexOf("about") !== -1,
+        programs: item.href === "programs.html" };
+      q.tags.forEach(function (tag) { if (intent[tag]) score += 40; });
+      return score;
+    }
+    if (matched === q.terms.length) score += 20;
+    if (item.past) score -= 35;
     return score;
   }
   function runSearch(qText) {
     var q = expandQuery(qText);
+    var seen = {};
     return searchIndex().map(function (item) { item._s = scoreItem(item, q); return item; })
-      .filter(function (i) { return i._s > 0; })
+      .filter(function (i) { var k = i.href + "|" + i.label; if (seen[k]) return false; seen[k] = 1; return i._s >= 25; })
       .sort(function (a, b) {
-        var order = { actions: 0, events: 1, unis: 2, pages: 3, news: 4 };
-        var ea=a._s>=80?0:1, eb=b._s>=80?0:1; return (ea-eb)||(order[a.group]-order[b.group])||(b._s-a._s);
+        var order = { actions: 0, pages: 1, events: 2, unis: 3, news: 4 };
+        return (order[a.group] - order[b.group]) || (b._s - a._s);
       }).slice(0, 10);
+  }
+  function highlight(label, qText) {
+    var terms = expandQuery(qText).terms.filter(function (x) { return x.length > 1; });
+    var out = esc(label);
+    terms.forEach(function (term) {
+      var re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function countText(n) {
+    if (lang === "en") return n + (n === 1 ? " result" : " results");
+    if (n === 1) return "نتيجة واحدة";
+    if (n === 2) return "نتيجتان";
+    if (n >= 3 && n <= 10) return n + " نتائج";
+    return n + " نتيجة";
   }
   function recentSearches() { return store("spts-recent-search") || []; }
   function saveRecent(q) {
@@ -702,11 +746,11 @@
             return '<button type="button" class="suggest-item" data-recent="' + esc(r) + '"><strong>' + esc(r) + "</strong></button>";
           }).join("");
       } else {
-        var html = '<p class="search-count">' + rows.length + " " + esc(t("resultsCount")) + "</p>", lastGroup = null;
+        var html = '<p class="search-count">' + esc(countText(rows.length)) + "</p>", lastGroup = null;
         rows.forEach(function (r, i) {
           if (r.group !== lastGroup) { html += '<p class="search-group">' + esc(t(GROUP_KEYS[r.group])) + "</p>"; lastGroup = r.group; }
           html += '<a class="suggest-item" data-idx="' + i + '" href="' + esc(r.href) + '"><span class="suggest-main"><strong>' + esc(r.label) + "</strong>" +
-            (r.sub ? "<small>" + esc(r.sub) + "</small>" : "") + '</span><span class="chev" aria-hidden="true">‹</span></a>';
+            (r.sub ? "<small>" + esc(r.sub) + "</small>" : "") + '</span><span class="chev" aria-hidden="true">←</span></a>';
         });
         box.innerHTML = html;
       }
