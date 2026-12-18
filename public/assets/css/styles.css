@@ -3439,3 +3439,19 @@ body::before,body::after,.section::before,.section::after,main::before,main::aft
 [class*="event"] [class*="cover"],[class*="event"] [class*="header"]{background:#eef3f7!important;background-image:none!important}
 .header-search input{box-shadow:none!important}
 .back-top{display:none!important}
+/* declutter + header rebuild */
+.manifesto,.impact-strip,.voices-section,.home-resources{display:none!important}
+*::before,*::after{background-image:none!important}
+.spine-mark,.chev,.index-arrow{display:none!important}
+.header-actions .lang-toggle{display:none!important}
+.menu-actions{order:99!important;display:flex;flex-direction:column;gap:10px}
+.menu-lang{margin-top:auto;padding-top:14px;border-top:1px solid #dde4ea;justify-content:center}
+.avatar{display:inline-flex!important;align-items:center;gap:7px;border:1.5px solid #0a3a5c!important;border-radius:999px!important;padding:6px 12px!important;color:#0a3a5c!important;background:#fff!important}
+.avatar::after{content:"ملفي";font-weight:700;font-size:.85rem}
+html[lang="en"] .avatar::after{content:"Profile"}
+@media(max-width:760px){.header-search{display:flex!important;flex:1}.search-open-btn{display:none!important}.header-join{display:none!important}.brand-text small{display:none}}
+.header-search{background:#f1f4f6;border-radius:999px;padding:0 14px;align-items:center;gap:8px}
+.header-search input{border:none!important;background:transparent!important;min-height:42px;width:100%}
+.section{padding-block:44px!important}
+.site-footer{padding-block:40px!important}
+.event-card [class*="cover"],.events-home [class*="cover"]{background-image:url("../img/clinic-abaya-2026.svg")!important;background-size:cover!important;background-position:center!important;min-height:140px}
