@@ -34,35 +34,44 @@
       : "Sudanese Physical Therapy Students — SPTS");
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
-    var lt = $("#langToggle"); if (lt) lt.textContent = t("langBtn");
+    $$(".lang-btn").forEach(function (b) { b.textContent = t("langBtn"); });
     renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam();
     renderMembership(); renderElectionsAccess(); renderAccountBtn(); renderProfile();
     if (currentEvent && !$("#eventModal").hidden) openEvent(currentEvent.id);
   }
-  var langBtn = $("#langToggle");
-  if (langBtn) langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
+  $$(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
+  });
 
   /* ---------- menu ---------- */
   var menuBtn = $("#menuBtn");
+  function setMenu(open) {
+    var nav = $("#mainNav"); if (!nav) return;
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+  }
   if (menuBtn) {
     menuBtn.addEventListener("click", function () {
-      var nav = $("#mainNav"), open = nav.classList.toggle("open");
-      this.setAttribute("aria-expanded", String(open));
+      setMenu(!$("#mainNav").classList.contains("open"));
     });
     $$("#mainNav a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        $("#mainNav").classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", function () { setMenu(false); });
     });
   }
 
   /* ---------- header search -> universities page ---------- */
+  function goSearch(input) {
+    var q = input.value.trim();
+    location.href = "universities.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+  }
   var headerSearch = $("#headerSearch");
   if (headerSearch) headerSearch.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var q = $("#headerSearchInput").value.trim();
-    location.href = "universities.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    e.preventDefault(); goSearch($("#headerSearchInput"));
+  });
+  var sheetForm = $("#searchSheetForm");
+  if (sheetForm) sheetForm.addEventListener("submit", function (e) {
+    e.preventDefault(); goSearch($("#searchSheetInput"));
   });
 
   /* ---------- events ---------- */
@@ -247,11 +256,21 @@
     }).join("");
   }
 
+  var accountIcon = null;
   function renderAccountBtn() {
     var btn = $("#accountBtn"); if (!btn) return;
+    if (accountIcon === null) accountIcon = btn.innerHTML;
     var idn = memberIdentity();
-    if (idn) { btn.textContent = initials(idn.name); btn.classList.add("signed"); btn.title = idn.name; btn.href = "profile.html"; }
-    else { btn.classList.remove("signed"); btn.href = "membership.html"; }
+    if (idn && member.application) {
+      btn.textContent = initials(idn.name); btn.classList.add("signed");
+      btn.title = idn.name; btn.href = "profile.html";
+    } else if (idn) {
+      btn.innerHTML = accountIcon; btn.classList.add("signed");
+      btn.title = idn.name; btn.href = "profile.html";
+    } else {
+      btn.innerHTML = accountIcon; btn.classList.remove("signed");
+      btn.removeAttribute("title"); btn.href = "profile.html";
+    }
   }
 
   /* ---------- membership (persisted) ---------- */
@@ -317,7 +336,7 @@
       } else { err.textContent = t("wrongCode"); err.hidden = false; }
     });
     $("#signOutBtn").addEventListener("click", function () {
-      member.signedIn = null; saveMember(); renderMembership();
+      member.signedIn = null; saveMember(); renderMembership(); renderAccountBtn();
     });
     $("#appForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -331,8 +350,8 @@
       member.application = { name: name, university: uni, year: $("#fYear").value, phone: phone,
         ref: "SPTS-APP-" + Math.random().toString(36).slice(2, 8).toUpperCase() };
       member.status = "review";
-      saveMember(); renderMembership();
-      $("#reviewBox").scrollIntoView({ behavior: "smooth", block: "center" });
+      saveMember(); renderMembership(); renderAccountBtn();
+      location.href = "profile.html";
     });
     $("#approveBtn").addEventListener("click", function () {
       var btn = this;
@@ -391,18 +410,13 @@
   /* ---------- menu close / header shrink ---------- */
   document.addEventListener("click", function (e) {
     var nav = $("#mainNav");
-    if (nav && nav.classList.contains("open") && !e.target.closest(".site-header")) {
-      nav.classList.remove("open");
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-    }
+    if (nav && nav.classList.contains("open") && !e.target.closest(".site-header")) setMenu(false);
     var sug = $("#searchSuggest");
     if (sug && !e.target.closest("#headerSearch")) { sug.hidden = true; }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    var nav = $("#mainNav");
-    if (nav) nav.classList.remove("open");
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    setMenu(false); setSearchSheet(false);
     var sug = $("#searchSuggest"); if (sug) sug.hidden = true;
   });
   var headerEl = $("#siteHeader");
@@ -427,28 +441,58 @@
     });
     return pages.concat(unis, evs);
   }
-  if (searchInput && suggestBox) {
-    searchInput.addEventListener("input", function () {
-      var q = searchInput.value.trim().toLowerCase();
-      if (!q) { suggestBox.hidden = true; searchInput.setAttribute("aria-expanded", "false"); return; }
+  function bindSuggest(input, box) {
+    if (!input || !box) return;
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      if (!q) { box.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
       var rows = searchIndex().filter(function (r) { return r.label.toLowerCase().indexOf(q) !== -1; }).slice(0, 7);
-      suggestBox.innerHTML = rows.length ? rows.map(function (r) {
+      box.innerHTML = rows.length ? rows.map(function (r) {
         return '<a class="suggest-item" href="' + esc(r.href) + '"><strong>' + esc(r.label) +
           '</strong><span class="suggest-tag">' + esc(r.tag) + "</span></a>";
       }).join("") : '<p class="suggest-empty">' + esc(t("searchNoResults")) + "</p>";
-      suggestBox.hidden = false;
-      searchInput.setAttribute("aria-expanded", "true");
+      box.hidden = false;
+      input.setAttribute("aria-expanded", "true");
     });
-    searchInput.addEventListener("focus", function () {
-      if (searchInput.value.trim()) searchInput.dispatchEvent(new Event("input"));
+    input.addEventListener("focus", function () {
+      if (input.value.trim()) input.dispatchEvent(new Event("input"));
     });
   }
+  bindSuggest(searchInput, suggestBox);
+  bindSuggest($("#searchSheetInput"), $("#searchSheetSuggest"));
+
+  /* ---------- mobile search sheet ---------- */
+  function setSearchSheet(open) {
+    var sheet = $("#searchSheet"); if (!sheet) return;
+    sheet.classList.toggle("open", open);
+    sheet.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("search-open", open);
+    var btn = $("#searchOpenBtn");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      setMenu(false);
+      var input = $("#searchSheetInput");
+      setTimeout(function () { if (input) input.focus(); }, 60);
+    } else if (btn) btn.focus();
+  }
+  var searchOpenBtn = $("#searchOpenBtn");
+  if (searchOpenBtn) searchOpenBtn.addEventListener("click", function () { setSearchSheet(true); });
+  var bottomSearchBtn = $("#bottomSearchBtn");
+  if (bottomSearchBtn) bottomSearchBtn.addEventListener("click", function () { setSearchSheet(true); });
+  var here = location.pathname.split("/").pop() || "index.html";
+  $$(".bottom-nav [data-nav]").forEach(function (a) {
+    if (a.getAttribute("data-nav") === here) a.classList.add("active");
+  });
+  $$("[data-search-close]").forEach(function (el) {
+    el.addEventListener("click", function () { setSearchSheet(false); });
+  });
 
   /* ---------- profile page ---------- */
   function renderProfile() {
     var head = $("#profileHead"); if (!head) return;
     var idn = memberIdentity();
     if (!member.signedIn && !member.application) {
+      document.body.classList.add("profile-guest-mode");
       head.innerHTML = '<div class="profile-guest" style="flex:1"><h1>' + esc(t("profileGuestTitle")) +
         "</h1><p>" + esc(t("profileGuestBody")) + '</p><a class="btn btn-primary btn-pill btn-lg" href="membership.html?next=profile">' +
         esc(t("utilitySignIn")) + "</a></div>";
@@ -458,8 +502,9 @@
       var edit = $("#profileEditPanel"); if (edit) edit.hidden = true;
       return;
     }
+    document.body.classList.remove("profile-guest-mode");
     var app = member.application || {};
-    var name = app.name || member.signedIn || "";
+    var name = app.name || (member.signedIn || "").split("@")[0] || "";
     var statusKey = member.status === "approved" ? "profileStatusApproved"
       : member.status === "review" ? "profileStatusReview" : "profileStatusApplicant";
     head.innerHTML = '<span class="profile-avatar" aria-hidden="true">' + esc(initials(name)) + "</span>" +
