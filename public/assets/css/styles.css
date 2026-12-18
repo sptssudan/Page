@@ -3473,3 +3473,20 @@ html[lang="en"] .avatar::after{content:"Profile"}
 }
 .footer-lang{font-size:.78rem!important;padding:3px!important}
 .footer-lang button{padding:4px 10px!important;font-size:.78rem!important}
+/* search in header row, menu full, language stacked, footer clean */
+@media(max-width:760px){
+ .site-header .container{flex-wrap:nowrap!important;padding-block:8px}
+ .header-search{order:0;flex:1;min-width:0}
+ .brand-text{display:none!important}
+ .header-search input{font-size:.9rem}
+}
+.menu-panel{max-height:calc(100dvh - 60px)!important;overflow-y:auto!important;padding-bottom:40px!important}
+.menu-lang{display:none!important}
+.footer-lang{display:flex!important;flex-direction:column!important;align-items:flex-start;gap:2px;background:none!important;border:none!important;padding:0!important}
+.footer-lang span{display:none!important}
+.footer-lang button{background:none!important;color:#fff!important;font-size:.9rem!important;padding:4px 0!important;opacity:.65}
+.footer-lang button[aria-pressed="true"],.footer-lang button.active{opacity:1;font-weight:700;text-decoration:underline}
+.site-footer{background:#0a2540!important}
+.footer-grid{gap:28px!important;padding-block:28px!important}
+.footer-grid nav{display:flex;flex-direction:column;gap:10px}
+.social-link.is-disabled{display:none!important}
