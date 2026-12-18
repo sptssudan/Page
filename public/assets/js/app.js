@@ -2350,6 +2350,7 @@ if (!host) return;
 var live = (DATA.electionCandidates || DATA.candidates || []).length ||
 (DATA.openNominations || DATA.nominations || []).length;
 var box = $("#electionsPreview");
+if ($("#electionMechanismPreview")) return;
 if (live) { if (box) box.remove(); return; }
 if (!box) {
 box = document.createElement("div");
@@ -2610,6 +2611,7 @@ if (member.signedIn) items.push({ group: "actions",
 label: stringOr("profileSignOut", "تسجيل الخروج", "Sign out"), href: "profile.html",
 canonical: true, tags: ["profile"], action: "signout", kw: "sign out logout خروج تسجيل الخروج" });
 var pages = [
+["navMembership", "membership.html", "membership join apply عضويه انضمام طلب تسجيل", ["membership","join"]],
 ["navAbout", "about.html", "about leadership team قياده فريق من نحن", ["about"]],
 ["navPrograms", "programs.html", "programs pathways برامج مسارات", ["programs"]],
 ["navEvents", "programs.html#events", "events workshop فعاليات ورشه ملتقى", ["events", "programs"]],

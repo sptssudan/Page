@@ -3390,3 +3390,24 @@ body.page-privacy .article-body p>a{display:inline-flex;align-items:center;min-h
 .spine-mark.tall i::after{width:5px;height:5px}
 .hero-kicker .spine-mark i{width:12px;height:7px}
 body.page-home main::before,.page-hero .container::before{background-image:radial-gradient(ellipse 4.6px 3.1px at 50% 7px,var(--clay) 96%,transparent),radial-gradient(ellipse 4.6px 3.1px at 50% 22px,var(--gold) 96%,transparent),radial-gradient(ellipse 4.6px 3.1px at 50% 37px,var(--teal) 96%,transparent),linear-gradient(90deg,transparent calc(50% - 1px),rgba(11,61,52,.3) calc(50% - 1px),rgba(11,61,52,.3) calc(50% + 1px),transparent calc(50% + 1px))}
+
+/* clean pass: remove unrequested decoration, fix clipping */
+.spine-mark,.rail-dots,[data-rail-dots]{display:none!important}
+.reveal,html.js-reveal .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.hero-inner>*{animation:none!important}
+.page-hero h1,.page-hero-lead{border-inline-start:none!important;padding-inline-start:0!important}
+.desktop-nav-link{position:relative}
+.desktop-nav-link::after{content:"";position:absolute;inset-inline:8px;bottom:4px;height:2px;background:var(--accent,#0e7c66);transform:scaleX(0);transition:transform .2s}
+.desktop-nav-link:hover::after,.desktop-nav-link.active::after{transform:scaleX(1)}
+[dir="ltr"]{unicode-bidi:isolate}
+.search-suggest,.header-search .search-suggest{min-width:min(420px,90vw)}
+.event-card,.program-card{height:auto!important}
+.site-footer a[href^="mailto"]{color:#fff!important}
+img{background:transparent}
+.site-header{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(10px);border-bottom:1px solid #e6ebe8!important;box-shadow:none!important}
+.header-inner{min-height:64px}
+.brand-logo{height:42px!important;width:auto!important}
+.brand-text strong{font-size:1.05rem;letter-spacing:.02em}
+.desktop-nav-link{font-weight:600;color:#17332c!important}
+.header-search input{background:#f1f4f2!important;border:1px solid transparent!important;border-radius:999px!important}
+.header-search input:focus{background:#fff!important;border-color:#0e7c66!important;outline:none}
