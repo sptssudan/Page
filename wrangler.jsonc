@@ -1,0 +1,12 @@
+{
+  // SPTS website — Cloudflare Workers Static Assets (no Worker script needed;
+  // the site is static and membership data will live in Supabase).
+  "name": "page",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
