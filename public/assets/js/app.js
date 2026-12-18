@@ -21,6 +21,38 @@
 
   var member = store("spts-member") || { signedIn: null, application: null, status: null, memberNo: null };
   var registrations = store("spts-registrations") || {};
+  function userState() {
+    if (member.status === "approved" && member.application) return "member";
+    if (member.application) return "applicant";
+    if (member.signedIn) return "account";
+    return "guest";
+  }
+  function primaryCTA() {
+    var st = userState();
+    if (st === "member") return { label: t("ctaProfile"), href: "profile.html" };
+    if (st === "applicant") return { label: t("ctaStatus"), href: "profile.html" };
+    if (st === "account") return { label: t("ctaComplete"), href: "membership.html" };
+    return { label: t("ctaJoin"), href: "membership.html" };
+  }
+  function renderStateCTAs() {
+    var cta = primaryCTA(), st = userState();
+    $$("[data-cta]").forEach(function (el) {
+      var kind = el.getAttribute("data-cta");
+      if (kind === "primary") { el.textContent = cta.label; el.href = cta.href; }
+      else {
+        el.href = st === "guest" || st === "account" ? "membership.html" : "profile.html";
+        var label = st === "member" ? t("ctaProfile") : st === "applicant" ? t("menuStatus") : t("menuMembership");
+        var inner = el.querySelector("[data-cta-label]");
+        if (inner) inner.textContent = label; else el.textContent = label;
+      }
+    });
+    var jt = $("[data-join-title]"), jb = $("[data-join-body]");
+    if (jt && jb) {
+      if (st === "member") { jt.textContent = t("joinTitleMember"); jb.textContent = t("joinBodyMember"); }
+      else if (st === "applicant") { jt.textContent = t("joinTitleApplicant"); jb.textContent = t("joinBodyApplicant"); }
+      else { jt.textContent = t("joinTitle"); jb.textContent = t("joinBody"); }
+    }
+  }
 
   /* ---------- language ---------- */
   function applyLang(next) {
@@ -34,13 +66,17 @@
       : "Sudanese Physical Therapy Students — SPTS");
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
-    $$(".lang-btn").forEach(function (b) { b.textContent = t("langBtn"); });
+    $$("[data-set-lang]").forEach(function (b) {
+      var active = b.getAttribute("data-set-lang") === lang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
     renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam();
-    renderMembership(); renderElectionsAccess(); renderAccountBtn(); renderProfile();
+    renderMembership(); renderElectionsAccess(); renderAccountBtn(); renderProfile(); renderStateCTAs(); renderResources();
     if (currentEvent && !$("#eventModal").hidden) openEvent(currentEvent.id);
   }
-  $$(".lang-btn").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
+  $$("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang")); });
   });
 
   /* ---------- menu ---------- */
@@ -62,8 +98,10 @@
 
   /* ---------- header search -> universities page ---------- */
   function goSearch(input) {
-    var q = input.value.trim();
-    location.href = "universities.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    var q = input.value.trim(); if (!q) return;
+    saveRecent(q);
+    var rows = (typeof runSearch === "function") ? runSearch(q) : [];
+    location.href = rows.length ? rows[0].href : "resources.html#faq";
   }
   var headerSearch = $("#headerSearch");
   if (headerSearch) headerSearch.addEventListener("submit", function (e) {
@@ -77,24 +115,34 @@
   /* ---------- events ---------- */
   var CAT_KEYS = { clinical: "catClinical", research: "catResearch", community: "catCommunity",
                    leadership: "catLeadership", development: "catDevelopment" };
+  function seatsLeft(ev) { return Math.max(0, ev.seats - ev.taken - (registrations[ev.id] ? 1 : 0)); }
+  function evStatus(ev) {
+    if (registrations[ev.id]) return "registered";
+    if (ev.status === "open" && seatsLeft(ev) <= 0) return "full";
+    return ev.status;
+  }
+  function statusLabel(st) {
+    return t({ registered: "statusRegistered", open: "statusOpen", soon: "statusSoon",
+               full: "statusFull", closed: "statusClosed", past: "statusPast" }[st] || "statusSoon");
+  }
   function eventCard(ev) {
     var reg = registrations[ev.id];
     return '<article class="event-card reveal in">' +
       '<div class="event-media"><img src="assets/img/' + ev.img + '.svg" alt="" loading="lazy" width="1200" height="900" decoding="async">' +
-      '<span class="event-status ' + (reg ? "registered" : ev.status) + '">' +
-        esc(reg ? t("statusRegistered") : (ev.status === "open" ? t("statusOpen") : t("statusSoon"))) + "</span></div>" +
+      '<span class="event-status ' + evStatus(ev) + '">' + esc(statusLabel(evStatus(ev))) + "</span></div>" +
       '<div class="event-body">' +
       '<span class="program-tag tag-teal">' + esc(t(CAT_KEYS[ev.cat])) + "</span>" +
       "<h3>" + esc(L(ev, "title")) + "</h3><p>" + esc(L(ev, "body")) + "</p>" +
       '<ul class="event-meta"><li>' + esc(L(ev, "when")) + "</li><li>" + esc(L(ev, "location")) +
       "</li><li>" + esc(L(ev, "format")) + "</li></ul>" +
-      (ev.status === "open" && !reg ? '<p class="seats-note">' + (ev.seats - ev.taken) + " " + esc(t("seatsLeft")) + "</p>" : "") +
+      (evStatus(ev) === "open" ? '<p class="seats-note">' + seatsLeft(ev) + " " + esc(t("seatsLeft")) + "</p>" : "") +
       '<button class="btn btn-primary btn-pill" type="button" data-event="' + ev.id + '">' +
         esc(t("eventDetails")) + "</button></div></article>";
   }
   function renderEvents() {
     var home = $("#homeEvents"), grid = $("#eventsGrid");
-    if (home) home.innerHTML = DATA.events.filter(function (e) { return e.status === "open"; })
+    if (home) home.innerHTML = DATA.events.filter(function (e) { return evStatus(e) === "open" || e.status === "soon"; })
+      .sort(function (a, b) { return (evStatus(a) === "open" ? 0 : 1) - (evStatus(b) === "open" ? 0 : 1); })
       .slice(0, 3).map(eventCard).join("");
     if (!grid) { bindEventButtons(); return; }
     var q = ($("#eventSearch") && $("#eventSearch").value || "").trim().toLowerCase();
@@ -132,25 +180,34 @@
   }
   function renderRegisterBox() {
     var box = $("#registerBox"); if (!box || !currentEvent) return;
-    var reg = registrations[currentEvent.id], idn = memberIdentity();
+    var reg = registrations[currentEvent.id], st = userState(), evSt = evStatus(currentEvent);
     if (reg) {
       box.innerHTML = '<p class="success-note">' + esc(t("registeredAs")) + " <strong>" + esc(reg.name) + "</strong>" +
         (reg.memberNo ? ' · <span dir="ltr">' + esc(reg.memberNo) + "</span>" : "") + "</p>" +
         '<button class="btn btn-ghost btn-pill" type="button" id="cancelRegBtn">' + esc(t("cancelReg")) + "</button>";
       $("#cancelRegBtn").addEventListener("click", function () {
-        delete registrations[currentEvent.id];
-        store("spts-registrations", registrations);
-        renderRegisterBox(); renderEvents(); syncModalStatus();
+        delete registrations[currentEvent.id]; store("spts-registrations", registrations);
+        renderRegisterBox(); renderEvents(); syncModalStatus(); renderProfile();
       });
-    } else if (idn) {
+    } else if (evSt !== "open") {
+      var note = evSt === "full" ? "eventFullNote" : evSt === "past" ? "eventPastNote" : "eventSoonNote";
+      box.innerHTML = '<p class="member-note">' + esc(t(note)) + '</p><a class="btn btn-secondary btn-pill" href="programs.html#events">' + esc(t("viewAllEvents")) + "</a>";
+    } else if (st === "member") {
+      var idn = memberIdentity();
       box.innerHTML = '<p class="member-note">' + esc(t("memberOnlyNote")) + "</p>" +
         '<button class="btn btn-primary btn-pill btn-block btn-lg" type="button" id="oneTapBtn">' +
         esc(t("registerOneTap")) + " — " + esc(idn.name) + "</button>";
       $("#oneTapBtn").addEventListener("click", function () {
         registrations[currentEvent.id] = { name: idn.name, memberNo: idn.no, email: member.signedIn || "" };
         store("spts-registrations", registrations);
-        renderRegisterBox(); renderEvents(); syncModalStatus();
+        renderRegisterBox(); renderEvents(); syncModalStatus(); renderProfile();
       });
+    } else if (st === "applicant") {
+      box.innerHTML = '<p class="member-note">' + esc(t("applicantEventNote")) + '</p>' +
+        '<a class="btn btn-secondary btn-pill" href="profile.html">' + esc(t("ctaStatus")) + "</a>";
+    } else if (st === "account") {
+      box.innerHTML = '<a class="btn btn-primary btn-pill btn-block btn-lg" href="membership.html?return=' +
+        encodeURIComponent(currentEvent.id) + '">' + esc(t("completeAppToRegister")) + "</a>";
     } else {
       box.innerHTML = '<a class="btn btn-primary btn-pill btn-block btn-lg" href="membership.html?return=' +
         encodeURIComponent(currentEvent.id) + '">' + esc(t("signInToRegister")) + "</a>";
@@ -159,8 +216,11 @@
   function syncModalStatus() {
     var st = $("#modalStatus"); if (!st || !currentEvent) return;
     var reg = registrations[currentEvent.id];
-    st.textContent = reg ? t("statusRegistered") : (currentEvent.status === "open" ? t("statusOpen") : t("statusSoon"));
-    st.className = "event-status " + (reg ? "registered" : currentEvent.status);
+    st.textContent = statusLabel(evStatus(currentEvent));
+    st.className = "event-status " + evStatus(currentEvent);
+    var seatsEl = $("#modalSeats");
+    if (seatsEl) seatsEl.textContent = evStatus(currentEvent) === "open" || registrations[currentEvent.id]
+      ? seatsLeft(currentEvent) + " / " + currentEvent.seats : statusLabel(evStatus(currentEvent));
   }
   function openEvent(id) {
     currentEvent = DATA.events.filter(function (e) { return e.id === id; })[0];
@@ -175,8 +235,8 @@
     $("#modalFormat").textContent = L(currentEvent, "format");
     $("#modalAudience").textContent = L(currentEvent, "audience");
     $("#modalHost").textContent = L(currentEvent, "host");
-    $("#modalSeats").textContent = currentEvent.status === "open"
-      ? (currentEvent.seats - currentEvent.taken) + " / " + currentEvent.seats : t("statusSoon");
+    $("#modalSeats").textContent = evStatus(currentEvent) === "open" || registrations[currentEvent.id]
+      ? seatsLeft(currentEvent) + " / " + currentEvent.seats : statusLabel(evStatus(currentEvent));
     $("#modalLearn").innerHTML = (lang === "ar" ? currentEvent.learnAr : currentEvent.learnEn)
       .map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
     syncModalStatus();
@@ -195,6 +255,19 @@
     modalClose.addEventListener("click", closeEvent);
     $("#eventModal").addEventListener("click", function (e) { if (e.target === this) closeEvent(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeEvent(); });
+  }
+
+  function renderResources() {
+    var grid = $("#resourcesGrid");
+    if (grid && DATA.resources) grid.innerHTML = DATA.resources.map(function (r) {
+      return '<article class="resource-item reveal in"><span class="program-tag tag-teal">' + esc(L(r, "tag")) +
+        "</span><h3>" + esc(L(r, "title")) + "</h3><p>" + esc(L(r, "body")) + '</p><a class="card-cta" href="' +
+        esc(r.href) + '">' + esc(t("readMore")) + ' <span class="arrow" aria-hidden="true">→</span></a></article>';
+    }).join("");
+    var faq = $("#faqList");
+    if (faq && DATA.faq) faq.innerHTML = DATA.faq.map(function (f) {
+      return '<details class="faq-item"><summary>' + esc(L(f, "q")) + "</summary><p>" + esc(L(f, "a")) + "</p></details>";
+    }).join("");
   }
 
   /* ---------- news & documents ---------- */
@@ -290,6 +363,7 @@
     if (signed) $("#signedInName").textContent = member.signedIn;
     $("#needSignin").hidden = signed || !!member.application;
     $("#appForm").hidden = !!member.application;
+    if (!member.application && member.signedIn && $("#fName") && !$("#fName").value && member.pendingName) $("#fName").value = member.pendingName;
     $("#reviewBox").hidden = member.status !== "review";
     $("#cardBox").hidden = member.status !== "approved";
     if (member.application) {
@@ -304,7 +378,9 @@
   }
   function setSignedIn(identity) {
     member.signedIn = identity; saveMember(); renderMembership(); renderAccountBtn();
-    if (params.get("return")) { location.href = "programs.html?event=" + encodeURIComponent(params.get("return")); return; }
+    renderStateCTAs();
+    if (params.get("return") && userState() === "member") { location.href = "programs.html?event=" + encodeURIComponent(params.get("return")); return; }
+    if (params.get("return") && userState() === "applicant") { location.href = "profile.html"; return; }
     if (member.application || params.get("next") === "profile") { location.href = "profile.html"; return; }
     var live = $("#liveStatus"); if (live) live.textContent = t("signedInAs") + " " + identity;
   }
@@ -336,7 +412,7 @@
       } else { err.textContent = t("wrongCode"); err.hidden = false; }
     });
     $("#signOutBtn").addEventListener("click", function () {
-      member.signedIn = null; saveMember(); renderMembership(); renderAccountBtn();
+      member.signedIn = null; saveMember(); renderMembership(); renderAccountBtn(); renderStateCTAs();
     });
     $("#appForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -350,7 +426,7 @@
       member.application = { name: name, university: uni, year: $("#fYear").value, phone: phone,
         ref: "SPTS-APP-" + Math.random().toString(36).slice(2, 8).toUpperCase() };
       member.status = "review";
-      saveMember(); renderMembership(); renderAccountBtn();
+      saveMember(); renderMembership(); renderAccountBtn(); renderStateCTAs();
       location.href = "profile.html";
     });
     $("#approveBtn").addEventListener("click", function () {
@@ -363,10 +439,6 @@
         btn.disabled = false;
         location.href = "profile.html";
       }, 900);
-    });
-    $("#restartBtn").addEventListener("click", function () {
-      member.application = null; member.status = null; saveMember(); renderMembership();
-      $("#appForm").reset();
     });
   }
 
@@ -390,7 +462,7 @@
     box.innerHTML = '<span class="status-label ' + (approved ? "approved" : "neutral") + '">' +
       esc(t("electionsAccessTitle")) + "</span><p>" +
       esc(approved ? t("electionsAccessMember") : t("electionsAccessGuest")) + "</p>" +
-      (approved ? "" : '<a class="btn btn-primary btn-pill" href="membership.html">' + esc(t("navMembership")) + "</a>");
+      (approved ? "" : '<a class="btn btn-primary btn-pill" href="' + primaryCTA().href + '">' + esc(primaryCTA().label) + "</a>");
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -425,39 +497,165 @@
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-  /* ---------- header search suggestions ---------- */
-  var searchInput = $("#headerSearchInput"), suggestBox = $("#searchSuggest");
+  /* ---------- smart search ---------- */
+  function norm(x) {
+    return String(x || "").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670]/g, "")
+      .replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ـ/g, "")
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, " ").trim();
+  }
+  var SYNONYMS = [
+    ["فعاليه فعاليات ورشه ورش ملتقى مؤتمر event events workshop forum conference", "events"],
+    ["عضويه انضمام انضم تسجيل join membership apply register signup", "join"],
+    ["جامعه جامعات سفير سفراء university universities ambassador ambassadors", "unis"],
+    ["انتخابات تصويت اقتراع مرشح vote voting election elections candidate", "elections"],
+    ["اخبار وثائق لائحه لوائح news documents bylaws", "news"],
+    ["موارد مكتبه دليل بحث فرص تدريب resources library guide research opportunities training", "resources"],
+    ["شراكه شراكات تواصل partnership partnerships contact", "partners"],
+    ["ملفي حساب رقم عضويه profile account member number", "profile"],
+    ["قياده فريق مكتب هيكل leadership team structure office", "about"],
+    ["برامج مسارات programs pathways", "programs"],
+    ["اسئله شائعه مساعده faq help questions", "faq"]
+  ];
+  function expandQuery(q) {
+    var nq = norm(q), terms = nq.split(" ").filter(Boolean), extra = [];
+    SYNONYMS.forEach(function (pair) {
+      var words = pair[0].split(" ").map(norm);
+      if (terms.some(function (term) { return words.indexOf(term) !== -1; })) extra.push(pair[1]);
+    });
+    return { text: nq, terms: terms, tags: extra };
+  }
   function searchIndex() {
+    var st = userState(), cta = primaryCTA();
+    var items = [];
+    items.push({ group: "actions", label: cta.label, href: cta.href, kw: "join membership عضويه انضمام profile ملفي status حاله apply" });
+    if (st === "guest") items.push({ group: "actions", label: t("utilitySignIn"), href: "membership.html?next=profile", kw: "sign in login دخول تسجيل" });
+    if (st === "member") items.push({ group: "actions", label: t("ctaMyEvents"), href: "profile.html", kw: "my events فعالياتي registered مسجله" });
     var pages = [
-      ["navAbout", "about.html"], ["navPrograms", "programs.html"], ["navEvents", "programs.html#events"],
-      ["navDirectory", "universities.html"], ["navMembership", "membership.html"], ["navProfile", "profile.html"],
-      ["navArchive", "news.html"], ["navPartners", "partnerships.html"], ["navElections", "elections.html"]
-    ].map(function (x) { return { label: t(x[0]), tag: t("searchPageTag"), href: x[1] }; });
-    var unis = DATA.universities.map(function (u) {
-      return { label: L(u, "name"), tag: t("searchUniTag"), href: "universities.html?q=" + encodeURIComponent(L(u, "region")) };
+      ["navAbout", "about.html", "about leadership team قياده فريق من نحن"], ["navPrograms", "programs.html", "programs pathways برامج مسارات"],
+      ["navEvents", "programs.html#events", "events workshop فعاليات ورشه"], ["navDirectory", "universities.html", "university ambassador جامعه سفير"],
+      ["navArchive", "news.html", "news documents bylaws اخبار وثائق لائحه"], ["navResources", "resources.html", "resources library research فرص موارد بحث"],
+      ["navFaq", "resources.html#faq", "faq help اسئله مساعده"], ["navPartners", "partnerships.html", "partnership contact شراكات تواصل"],
+      ["navElections", "elections.html", "election vote انتخابات تصويت"], ["navProfile", "profile.html", "profile account member number ملفي رقم عضويه"]
+    ];
+    pages.forEach(function (x) { items.push({ group: "pages", label: t(x[0]), href: x[1], kw: x[2] }); });
+    DATA.events.forEach(function (ev) {
+      items.push({ group: "events", label: L(ev, "title"), sub: L(ev, "when") + " · " + statusLabel(evStatus(ev)),
+        href: "programs.html?event=" + ev.id,
+        kw: ev.titleAr + " " + ev.titleEn + " " + ev.bodyAr + " " + ev.bodyEn + " " + ev.locationAr + " " + ev.locationEn + " فعاليه ورشه event workshop" });
     });
-    var evs = DATA.events.map(function (ev) {
-      return { label: L(ev, "title"), tag: t("searchEventTag"), href: "programs.html?event=" + ev.id };
+    DATA.universities.forEach(function (u) {
+      items.push({ group: "unis", label: L(u, "name"), sub: L(u, "ambassador"),
+        href: "universities.html?q=" + encodeURIComponent(L(u, "region")),
+        kw: u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn + " جامعه سفير university ambassador" });
     });
-    return pages.concat(unis, evs);
+    DATA.news.forEach(function (n) {
+      items.push({ group: "news", label: L(n, "title"), href: "news.html", kw: n.titleAr + " " + n.titleEn + " اخبار news" });
+    });
+    (DATA.resources || []).forEach(function (r) {
+      items.push({ group: "news", label: L(r, "title"), sub: L(r, "tag"), href: r.href,
+        kw: r.titleAr + " " + r.titleEn + " " + r.bodyAr + " " + r.bodyEn + " موارد فرص resources" });
+    });
+    return items;
+  }
+  function scoreItem(item, q) {
+    var hay = norm(item.label + " " + (item.sub || "") + " " + item.kw), score = 0;
+    if (hay.indexOf(q.text) !== -1) score += 50;
+    q.terms.forEach(function (term) {
+      if (norm(item.label).indexOf(term) === 0) score += 30;
+      else if (hay.indexOf(term) !== -1) score += 18;
+      else if (term.length > 3 && hay.split(" ").some(function (w) { return w.indexOf(term.slice(0, -1)) !== -1; })) score += 6;
+    });
+    var groupTag = { events: "events", unis: "unis", news: "resources" }[item.group];
+    if (groupTag && q.tags.indexOf(groupTag) !== -1) score += 22;
+    if (q.tags.indexOf("join") !== -1 && item.group === "actions") score += 30;
+    if (q.tags.indexOf("elections") !== -1 && item.href.indexOf("elections") !== -1) score += 30;
+    if (q.tags.indexOf("faq") !== -1 && item.href.indexOf("#faq") !== -1) score += 30;
+    if (q.tags.indexOf("profile") !== -1 && item.href.indexOf("profile") !== -1) score += 25;
+    if (q.tags.indexOf("partners") !== -1 && item.href.indexOf("partnerships") !== -1) score += 25;
+    if (q.tags.indexOf("about") !== -1 && item.href.indexOf("about") !== -1) score += 20;
+    if (q.tags.indexOf("programs") !== -1 && item.href.indexOf("programs") !== -1) score += 20;
+    return score;
+  }
+  function runSearch(qText) {
+    var q = expandQuery(qText);
+    return searchIndex().map(function (item) { item._s = scoreItem(item, q); return item; })
+      .filter(function (i) { return i._s > 0; })
+      .sort(function (a, b) {
+        var order = { actions: 0, events: 1, unis: 2, pages: 3, news: 4 };
+        var ea=a._s>=80?0:1, eb=b._s>=80?0:1; return (ea-eb)||(order[a.group]-order[b.group])||(b._s-a._s);
+      }).slice(0, 10);
+  }
+  function recentSearches() { return store("spts-recent-search") || []; }
+  function saveRecent(q) {
+    q = q.trim(); if (!q) return;
+    var list = recentSearches().filter(function (x) { return x !== q; });
+    list.unshift(q); store("spts-recent-search", list.slice(0, 5));
+  }
+  var GROUP_KEYS = { actions: "searchGroupActions", pages: "searchGroupPages", events: "searchGroupEvents",
+                     unis: "searchGroupUnis", news: "searchGroupNews" };
+  function renderSearchResults(box, input) {
+    var q = input.value.trim();
+    if (!q) {
+      var recent = recentSearches();
+      var popular = [t("navEvents"), t("navDirectory"), primaryCTA().label, t("navResources")];
+      box.innerHTML =
+        (recent.length ? '<p class="search-group">' + esc(t("searchRecent")) + "</p>" + recent.map(function (r) {
+          return '<button type="button" class="suggest-item" data-recent="' + esc(r) + '"><strong>' + esc(r) + "</strong></button>";
+        }).join("") : "") +
+        '<p class="search-group">' + esc(t("searchPopular")) + "</p>" + popular.map(function (r) {
+          return '<button type="button" class="suggest-item" data-recent="' + esc(r) + '"><strong>' + esc(r) + "</strong></button>";
+        }).join("");
+    } else {
+      var rows = runSearch(q);
+      if (!rows.length) {
+        box.innerHTML = '<p class="suggest-empty">' + esc(t("searchNoResults")) + " — " + esc(t("searchTry")) + ":</p>" +
+          [t("navEvents"), t("navDirectory"), t("navResources"), primaryCTA().label].map(function (r) {
+            return '<button type="button" class="suggest-item" data-recent="' + esc(r) + '"><strong>' + esc(r) + "</strong></button>";
+          }).join("");
+      } else {
+        var html = "", lastGroup = null;
+        rows.forEach(function (r, i) {
+          if (r.group !== lastGroup) { html += '<p class="search-group">' + esc(t(GROUP_KEYS[r.group])) + "</p>"; lastGroup = r.group; }
+          html += '<a class="suggest-item" data-idx="' + i + '" href="' + esc(r.href) + '"><strong>' + esc(r.label) + "</strong>" +
+            (r.sub ? '<span class="suggest-tag">' + esc(r.sub) + "</span>" : "") + "</a>";
+        });
+        box.innerHTML = html;
+      }
+    }
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    box.querySelectorAll("[data-recent]").forEach(function (btn) {
+      btn.addEventListener("click", function () { input.value = btn.getAttribute("data-recent"); renderSearchResults(box, input); input.focus(); });
+    });
+    box.querySelectorAll("a.suggest-item").forEach(function (a) {
+      a.addEventListener("click", function () { saveRecent(input.value); });
+    });
   }
   function bindSuggest(input, box) {
     if (!input || !box) return;
-    input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase();
-      if (!q) { box.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
-      var rows = searchIndex().filter(function (r) { return r.label.toLowerCase().indexOf(q) !== -1; }).slice(0, 7);
-      box.innerHTML = rows.length ? rows.map(function (r) {
-        return '<a class="suggest-item" href="' + esc(r.href) + '"><strong>' + esc(r.label) +
-          '</strong><span class="suggest-tag">' + esc(r.tag) + "</span></a>";
-      }).join("") : '<p class="suggest-empty">' + esc(t("searchNoResults")) + "</p>";
-      box.hidden = false;
-      input.setAttribute("aria-expanded", "true");
+    input.addEventListener("input", function () { renderSearchResults(box, input); });
+    input.addEventListener("focus", function () { renderSearchResults(box, input); });
+    input.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(box.querySelectorAll("a.suggest-item, button.suggest-item"));
+      if (!items.length) return;
+      var idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); (items[idx + 1] || items[0]).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); (items[idx - 1] || items[items.length - 1]).focus(); }
+      else if (e.key === "Enter" && document.activeElement === input) {
+        var first = box.querySelector("a.suggest-item");
+        if (first) { e.preventDefault(); saveRecent(input.value); location.href = first.getAttribute("href"); }
+      }
     });
-    input.addEventListener("focus", function () {
-      if (input.value.trim()) input.dispatchEvent(new Event("input"));
+    box.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(box.querySelectorAll("a.suggest-item, button.suggest-item"));
+      var idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); (items[idx + 1] || items[0]).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (idx <= 0) input.focus(); else items[idx - 1].focus(); }
     });
   }
+  var searchInput = $("#headerSearchInput"), suggestBox = $("#searchSuggest");
   bindSuggest(searchInput, suggestBox);
   bindSuggest($("#searchSheetInput"), $("#searchSheetSuggest"));
 
@@ -477,12 +675,6 @@
   }
   var searchOpenBtn = $("#searchOpenBtn");
   if (searchOpenBtn) searchOpenBtn.addEventListener("click", function () { setSearchSheet(true); });
-  var bottomSearchBtn = $("#bottomSearchBtn");
-  if (bottomSearchBtn) bottomSearchBtn.addEventListener("click", function () { setSearchSheet(true); });
-  var here = location.pathname.split("/").pop() || "index.html";
-  $$(".bottom-nav [data-nav]").forEach(function (a) {
-    if (a.getAttribute("data-nav") === here) a.classList.add("active");
-  });
   $$("[data-search-close]").forEach(function (el) {
     el.addEventListener("click", function () { setSearchSheet(false); });
   });
@@ -541,13 +733,10 @@
       : member.status === "review"
         ? '<p class="hint">' + esc(t("statusReviewBody")) + " " + esc(t("appRef")) + ': <strong dir="ltr">' + esc(app.ref || "") + "</strong></p>"
         : '<a class="btn btn-primary btn-pill" href="membership.html">' + esc(t("profileCompleteApp")) + "</a>";
-    // card
-    $("#profileCard").innerHTML = '<div class="member-card"><div class="card-top">' +
-      '<img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"><div><strong dir="ltr">SPTS</strong><span>' +
-      esc(t("cardTitle")) + '</span></div></div><p class="card-name">' + esc(name) + '</p><p class="card-meta">' +
-      esc(app.university || "") + (app.year ? " · " + esc(t("year" + app.year)) : "") +
-      '</p><div class="card-bottom"><span>' + esc(t("profileMemberNo")) + '</span><strong dir="ltr">' +
-      esc(member.memberNo || app.ref || "—") + "</strong></div></div>";
+    // member number only
+    $("#profileCard").innerHTML = '<div class="member-number-block"><span>' + esc(t("profileMemberNo")) +
+      '</span><strong dir="ltr">' + esc(member.memberNo || app.ref || "—") + "</strong><p>" + esc(name) +
+      (app.university ? " · " + esc(app.university) : "") + "</p></div>";
     // edit form
     var editPanel = $("#profileEditPanel");
     if (editPanel) {
