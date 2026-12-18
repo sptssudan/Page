@@ -13,43 +13,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218d">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261218e">
 </head>
 <body data-title-ar="الأخبار والوثائق — تجمع طلاب العلاج الطبيعي بالسودان" data-title-en="News & Documents — Sudanese Physical Therapy Students">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="SPTS">
       <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"></span>
-      <span class="brand-text"><strong dir="ltr">SPTS</strong>
-      <span data-i18n="brandPrimary">تجمع طلاب العلاج الطبيعي بالسودان</span></span>
+      <span class="brand-text"><strong dir="ltr">SPTS</strong></span>
     </a>
     <form class="header-search" id="headerSearch" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="headerSearchInput" type="search" data-i18n-ph="headerSearchPh" autocomplete="off" aria-label="Search universities">
+      <input id="headerSearchInput" type="search" data-i18n-ph="headerSearchPh" autocomplete="off" aria-label="Search" aria-expanded="false" aria-controls="searchSuggest">
+      <div class="search-suggest" id="searchSuggest" hidden></div>
     </form>
     <div class="header-actions">
       <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">English</button>
       <a class="btn btn-primary btn-pill header-join" href="membership.html" data-i18n="navMembership">انضم إلى التجمع</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
-        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button><a class="avatar" id="accountBtn" href="membership.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
+      <div class="menu-pill">
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="avatar" id="accountBtn" href="membership.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
+      </div>
     </div>
   </div>
   <nav class="menu-panel" id="mainNav" aria-label="Main">
-    <div class="container menu-panel-inner">
-      <a href="about.html" data-i18n="navAbout">من نحن</a>
-      <a href="programs.html" data-i18n="navPrograms">مساراتنا</a>
-      <a href="programs.html#events" data-i18n="navEvents">الفعاليات</a>
-      <a href="universities.html" data-i18n="navDirectory">الجامعات</a>
-      <a href="news.html" data-i18n="navArchive">الأخبار والوثائق</a>
-      <a href="partnerships.html" data-i18n="navPartners">الشراكات</a>
-      <a href="elections.html" data-i18n="navElections">الانتخابات</a>
-      <div class="menu-panel-actions">
-        <a class="btn btn-primary btn-pill" href="membership.html" data-i18n="utilitySignIn">تسجيل الدخول</a>
-        <a class="btn btn-secondary btn-pill" href="membership.html" data-i18n="navMembership">انضم إلى التجمع</a>
+    <div class="container mega-menu">
+      <div class="mega-col">
+        <p class="mega-head" data-i18n="megaDiscover"></p>
+        <a class="mega-link" href="about.html"><strong data-i18n="navAbout"></strong><span data-i18n="megaAboutDesc"></span></a>
+        <a class="mega-link" href="about.html#team"><strong data-i18n="navTeam"></strong><span data-i18n="megaTeamDesc"></span></a>
+        <a class="mega-link" href="universities.html"><strong data-i18n="navDirectory"></strong><span data-i18n="megaUniDesc"></span></a>
       </div>
+      <div class="mega-col">
+        <p class="mega-head" data-i18n="megaGrow"></p>
+        <a class="mega-link" href="programs.html"><strong data-i18n="navPrograms"></strong><span data-i18n="megaProgramsDesc"></span></a>
+        <a class="mega-link" href="programs.html#events"><strong data-i18n="navEvents"></strong><span data-i18n="megaEventsDesc"></span></a>
+        <a class="mega-link" href="news.html"><strong data-i18n="navArchive"></strong><span data-i18n="megaNewsDesc"></span></a>
+      </div>
+      <div class="mega-col">
+        <p class="mega-head" data-i18n="megaMember"></p>
+        <a class="mega-link" href="membership.html"><strong data-i18n="navMembership"></strong><span data-i18n="megaJoinDesc"></span></a>
+        <a class="mega-link" href="profile.html"><strong data-i18n="navProfile"></strong><span data-i18n="megaProfileDesc"></span></a>
+        <a class="mega-link" href="elections.html"><strong data-i18n="navElections"></strong><span data-i18n="megaElectionsDesc"></span></a>
+        <a class="mega-link" href="partnerships.html"><strong data-i18n="navPartners"></strong><span data-i18n="megaPartnersDesc"></span></a>
+      </div>
+      <a class="mega-feature" href="programs.html#events">
+        <img src="assets/img/lab-2026.svg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+        <span class="mega-feature-copy"><small data-i18n="megaFeaturedTag"></small><strong data-i18n="megaFeaturedTitle"></strong><span data-i18n="megaFeaturedDesc"></span></span>
+      </a>
     </div>
   </nav>
 </header>
@@ -110,7 +125,7 @@
   </div>
   <div class="container footer-bottom"><p data-i18n="footerNote"></p></div>
 </footer>
-<script src="assets/js/content.js?v=20261218d"></script>
-<script src="assets/js/app.js?v=20261218d"></script>
+<script src="assets/js/content.js?v=20261218e"></script>
+<script src="assets/js/app.js?v=20261218e"></script>
 </body>
 </html>

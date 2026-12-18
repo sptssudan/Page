@@ -36,7 +36,7 @@
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
     var lt = $("#langToggle"); if (lt) lt.textContent = t("langBtn");
     renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam();
-    renderMembership(); renderElectionsAccess(); renderAccountBtn();
+    renderMembership(); renderElectionsAccess(); renderAccountBtn(); renderProfile();
     if (currentEvent && !$("#eventModal").hidden) openEvent(currentEvent.id);
   }
   var langBtn = $("#langToggle");
@@ -250,8 +250,8 @@
   function renderAccountBtn() {
     var btn = $("#accountBtn"); if (!btn) return;
     var idn = memberIdentity();
-    if (idn) { btn.textContent = initials(idn.name); btn.classList.add("signed"); btn.title = idn.name; }
-    else { btn.classList.remove("signed"); }
+    if (idn) { btn.textContent = initials(idn.name); btn.classList.add("signed"); btn.title = idn.name; btn.href = "profile.html"; }
+    else { btn.classList.remove("signed"); btn.href = "membership.html"; }
   }
 
   /* ---------- membership (persisted) ---------- */
@@ -286,6 +286,7 @@
   function setSignedIn(identity) {
     member.signedIn = identity; saveMember(); renderMembership(); renderAccountBtn();
     if (params.get("return")) { location.href = "programs.html?event=" + encodeURIComponent(params.get("return")); return; }
+    if (member.application || params.get("next") === "profile") { location.href = "profile.html"; return; }
     var live = $("#liveStatus"); if (live) live.textContent = t("signedInAs") + " " + identity;
   }
   if ($("#memberPanel")) {
@@ -341,7 +342,7 @@
         member.memberNo = member.memberNo || "SPTS-000001";
         saveMember(); renderMembership(); renderElectionsAccess();
         btn.disabled = false;
-        $("#cardBox").scrollIntoView({ behavior: "smooth", block: "center" });
+        location.href = "profile.html";
       }, 900);
     });
     $("#restartBtn").addEventListener("click", function () {
@@ -386,6 +387,149 @@
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
+
+  /* ---------- menu close / header shrink ---------- */
+  document.addEventListener("click", function (e) {
+    var nav = $("#mainNav");
+    if (nav && nav.classList.contains("open") && !e.target.closest(".site-header")) {
+      nav.classList.remove("open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+    var sug = $("#searchSuggest");
+    if (sug && !e.target.closest("#headerSearch")) { sug.hidden = true; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var nav = $("#mainNav");
+    if (nav) nav.classList.remove("open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    var sug = $("#searchSuggest"); if (sug) sug.hidden = true;
+  });
+  var headerEl = $("#siteHeader");
+  if (headerEl) {
+    var onScroll = function () { headerEl.classList.toggle("scrolled", window.scrollY > 24); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  /* ---------- header search suggestions ---------- */
+  var searchInput = $("#headerSearchInput"), suggestBox = $("#searchSuggest");
+  function searchIndex() {
+    var pages = [
+      ["navAbout", "about.html"], ["navPrograms", "programs.html"], ["navEvents", "programs.html#events"],
+      ["navDirectory", "universities.html"], ["navMembership", "membership.html"], ["navProfile", "profile.html"],
+      ["navArchive", "news.html"], ["navPartners", "partnerships.html"], ["navElections", "elections.html"]
+    ].map(function (x) { return { label: t(x[0]), tag: t("searchPageTag"), href: x[1] }; });
+    var unis = DATA.universities.map(function (u) {
+      return { label: L(u, "name"), tag: t("searchUniTag"), href: "universities.html?q=" + encodeURIComponent(L(u, "region")) };
+    });
+    var evs = DATA.events.map(function (ev) {
+      return { label: L(ev, "title"), tag: t("searchEventTag"), href: "programs.html?event=" + ev.id };
+    });
+    return pages.concat(unis, evs);
+  }
+  if (searchInput && suggestBox) {
+    searchInput.addEventListener("input", function () {
+      var q = searchInput.value.trim().toLowerCase();
+      if (!q) { suggestBox.hidden = true; searchInput.setAttribute("aria-expanded", "false"); return; }
+      var rows = searchIndex().filter(function (r) { return r.label.toLowerCase().indexOf(q) !== -1; }).slice(0, 7);
+      suggestBox.innerHTML = rows.length ? rows.map(function (r) {
+        return '<a class="suggest-item" href="' + esc(r.href) + '"><strong>' + esc(r.label) +
+          '</strong><span class="suggest-tag">' + esc(r.tag) + "</span></a>";
+      }).join("") : '<p class="suggest-empty">' + esc(t("searchNoResults")) + "</p>";
+      suggestBox.hidden = false;
+      searchInput.setAttribute("aria-expanded", "true");
+    });
+    searchInput.addEventListener("focus", function () {
+      if (searchInput.value.trim()) searchInput.dispatchEvent(new Event("input"));
+    });
+  }
+
+  /* ---------- profile page ---------- */
+  function renderProfile() {
+    var head = $("#profileHead"); if (!head) return;
+    var idn = memberIdentity();
+    if (!member.signedIn && !member.application) {
+      head.innerHTML = '<div class="profile-guest" style="flex:1"><h1>' + esc(t("profileGuestTitle")) +
+        "</h1><p>" + esc(t("profileGuestBody")) + '</p><a class="btn btn-primary btn-pill btn-lg" href="membership.html?next=profile">' +
+        esc(t("utilitySignIn")) + "</a></div>";
+      ["#profileEvents", "#profileStatusBody", "#profileCard"].forEach(function (sel) {
+        var el = $(sel); if (el) el.innerHTML = "";
+      });
+      var edit = $("#profileEditPanel"); if (edit) edit.hidden = true;
+      return;
+    }
+    var app = member.application || {};
+    var name = app.name || member.signedIn || "";
+    var statusKey = member.status === "approved" ? "profileStatusApproved"
+      : member.status === "review" ? "profileStatusReview" : "profileStatusApplicant";
+    head.innerHTML = '<span class="profile-avatar" aria-hidden="true">' + esc(initials(name)) + "</span>" +
+      '<div class="profile-id"><p class="eyebrow">' + esc(t("profileEyebrow")) + "</p><h1>" + esc(name) + "</h1>" +
+      '<p class="profile-meta">' + esc(app.university || member.signedIn || "") +
+      (app.year ? " · " + esc(t("year" + app.year)) : "") + "</p>" +
+      '<div class="profile-badges"><span class="profile-badge' + (member.status === "review" ? " gold" : member.status ? "" : " neutral") + '">' +
+      esc(t(statusKey)) + "</span>" +
+      (member.memberNo ? '<span class="profile-badge neutral" dir="ltr">' + esc(member.memberNo) + "</span>" : "") +
+      "</div></div>";
+    // my events
+    var evBox = $("#profileEvents");
+    var mine = DATA.events.filter(function (ev) { return registrations[ev.id]; });
+    evBox.innerHTML = mine.length ? mine.map(function (ev) {
+      return '<article class="profile-event"><img src="assets/img/' + ev.img + '.svg" alt="" width="1200" height="900" loading="lazy" decoding="async">' +
+        "<div><h3>" + esc(L(ev, "title")) + "</h3><p>" + esc(L(ev, "when")) + " · " + esc(L(ev, "location")) + "</p></div>" +
+        '<button class="btn btn-ghost btn-pill btn-small" type="button" data-cancel-reg="' + ev.id + '">' + esc(t("profileCancelReg")) + "</button></article>";
+    }).join("") : '<p class="profile-empty">' + esc(t("profileNoEvents")) + "</p>";
+    $$("[data-cancel-reg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        delete registrations[btn.getAttribute("data-cancel-reg")];
+        store("spts-registrations", registrations);
+        renderProfile();
+      });
+    });
+    // status timeline
+    $$(".profile-timeline li").forEach(function (li, i) {
+      var stage = member.status === "approved" ? 3 : member.status === "review" ? 2 : member.application ? 1 : 0;
+      li.classList.toggle("done", i < stage);
+      li.classList.toggle("current", i === stage - 1);
+    });
+    $("#profileStatusBody").innerHTML = member.status === "approved"
+      ? '<p class="success-note">' + esc(t("approvedBody")) + "</p>"
+      : member.status === "review"
+        ? '<p class="hint">' + esc(t("statusReviewBody")) + " " + esc(t("appRef")) + ': <strong dir="ltr">' + esc(app.ref || "") + "</strong></p>"
+        : '<a class="btn btn-primary btn-pill" href="membership.html">' + esc(t("profileCompleteApp")) + "</a>";
+    // card
+    $("#profileCard").innerHTML = '<div class="member-card"><div class="card-top">' +
+      '<img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"><div><strong dir="ltr">SPTS</strong><span>' +
+      esc(t("cardTitle")) + '</span></div></div><p class="card-name">' + esc(name) + '</p><p class="card-meta">' +
+      esc(app.university || "") + (app.year ? " · " + esc(t("year" + app.year)) : "") +
+      '</p><div class="card-bottom"><span>' + esc(t("profileMemberNo")) + '</span><strong dir="ltr">' +
+      esc(member.memberNo || app.ref || "—") + "</strong></div></div>";
+    // edit form
+    var editPanel = $("#profileEditPanel");
+    if (editPanel) {
+      editPanel.hidden = !member.application;
+      if (member.application) {
+        $("#pName").value = app.name || ""; $("#pUni").value = app.university || "";
+        $("#pYear").value = app.year || "1"; $("#pPhone").value = app.phone || "";
+      }
+    }
+  }
+  var editForm = $("#profileEditForm");
+  if (editForm) editForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!member.application) return;
+    member.application.name = $("#pName").value.trim();
+    member.application.university = $("#pUni").value.trim();
+    member.application.year = $("#pYear").value;
+    member.application.phone = $("#pPhone").value.trim();
+    saveMember(); renderProfile(); renderAccountBtn();
+    var saved = $("#profileSaved"); if (saved) { saved.hidden = false; setTimeout(function () { saved.hidden = true; }, 2600); }
+  });
+  var profileSignOut = $("#profileSignOut");
+  if (profileSignOut) profileSignOut.addEventListener("click", function () {
+    member.signedIn = null; saveMember(); renderAccountBtn(); renderProfile();
+    location.href = "index.html";
+  });
+
 
   applyLang(lang);
   if (params.get("event")) openEvent(params.get("event"));
