@@ -3,18 +3,25 @@
 تجمع طلاب العلاج الطبيعي بالسودان
 
 The gathering's website: a static, bilingual (Arabic/English, RTL/LTR)
-institutional site in the manner of contemporary global university websites —
-clear navigation, a strong hero, organised membership and directory sections,
-and restrained deep-green/gold styling.
+bright, global youth-organisation style site: minimal white header with
+university search and menu panel, a huge highlighted headline over a rounded
+photo collage, image-led pathway cards, a join block, values, honest impact
+pillars, and organised membership/directory sections. Identity and content are
+SPTS's own; no statistics, partners or testimonials are invented.
 
-**Status: demonstration flows.** Sign-in, the membership application,
-approval, the member card, the partnership contact form and elections are
-simulated in the browser. No real data is saved or sent anywhere until the
-Supabase backend is connected. Demo email code: `123456`.
+**Status: final-look review build.** Multi-page site (home, about/team,
+programs/events, universities, membership, news/documents, partnerships,
+elections) filled with realistic sample content so the finished site can be
+reviewed as it will look. Sign-in, membership application/status/card, event
+registration and the partnership form work in the browser and persist in
+localStorage until the Supabase backend is connected.
 
-No names, universities, statistics, news, partners or documents are invented:
-those sections render visibly empty states until confirmed data is added in
-`assets/js/content.js`.
+IMPORTANT before public sharing: replace ALL sample content in
+`public/assets/js/content.js` — leadership names/bios (`SPTS_DATA.team`),
+events, news, regional university chapters and documents — with confirmed
+real content, then remove the `noindex,nofollow` meta tags and restore
+`robots.txt` to allow crawling. No statistics, partner logos or official
+registration claims are made.
 
 ## Run locally
 
@@ -57,22 +64,30 @@ npx wrangler deploy
 
 ```
 wrangler.jsonc              Cloudflare Workers Static Assets config
-public/index.html           Page structure (Arabic-first markup)
+public/index.html           Homepage showcase (Arabic-first markup)
+public/about.html           About, values, structure, leadership team
+public/programs.html        Pathways + events with filter/search/registration
+public/universities.html    Regional ambassador chapters directory
+public/membership.html      Sign-in, application, status, digital card
+public/news.html            News/stories + approved documents
+public/partnerships.html    Partnerships & contact form
+public/elections.html       Election rules, timeline, eligibility state
 public/404.html             Not-found page
 public/_headers             Security/cache headers
 public/robots.txt
-public/assets/css/styles.css   All styling (institutional identity, responsive)
+public/assets/css/styles.css   All styling (bright youth-org identity, responsive)
 public/assets/js/content.js    ALL text (ar/en) + editable data arrays
 public/assets/js/app.js        Language toggle + demo flow state machines
 public/assets/img/logo-emblem.svg  Cropped emblem (embedded raster, text-pushable)
 public/assets/img/favicon.svg      Favicon (embedded raster, text-pushable)
 public/assets/img/og.svg           Social share image (embedded raster, text-pushable)
+public/assets/img/hero.svg         Hero campaign photo (embedded raster, text-pushable)
+public/assets/img/join.svg         Join-section photo (embedded raster, text-pushable)
 ```
 
-To publish real content later, edit only `public/assets/js/content.js`:
-`SPTS_DATA.universities`, `SPTS_DATA.news`, `SPTS_DATA.documents`
-(shapes are documented at the top of that file). Later these move to
-Supabase tables with the same shapes.
+All content lives in `public/assets/js/content.js`: `SPTS_DATA.team`,
+`.events`, `.news`, `.universities`, `.documents`, plus every ar/en string.
+Later these move to Supabase tables with the same shapes.
 
 ## Next steps: Supabase backend
 

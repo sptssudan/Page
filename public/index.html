@@ -3,461 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>تجمع طلاب العلاج الطبيعي بالسودان — SPTS</title>
-<meta name="description" content="تجمع طلاب العلاج الطبيعي بالسودان — Sudanese Physical Therapy Students. عضوية منظمة، سفراء جامعات، وتواصل واضح داخل السودان وخارجه.">
+<meta name="description" content="تجمع طلاب العلاج الطبيعي بالسودان — Sudanese Physical Therapy Students.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SPTS — Sudanese Physical Therapy Students">
-<meta property="og:description" content="تجمع طلاب العلاج الطبيعي بالسودان — عضوية منظمة وسفراء جامعات وصوت طلابي واضح.">
 <meta property="og:image" content="assets/img/og.svg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.svg">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body data-title-ar="تجمع طلاب العلاج الطبيعي بالسودان — تجمع طلاب العلاج الطبيعي بالسودان" data-title-en="Sudanese Physical Therapy Students — Sudanese Physical Therapy Students">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
-
-<div class="utility-bar">
-  <div class="container utility-inner">
-    <a class="utility-email" href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a>
-    <div class="utility-actions">
-      <a href="#membership" data-i18n="utilitySignIn">تسجيل الدخول</a>
-      <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">English</button>
-    </div>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="SPTS">
+    <a class="brand" href="index.html" aria-label="SPTS">
       <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="480" height="573"></span>
-      <span class="brand-text">
-        <strong data-i18n="brandPrimary">تجمع طلاب العلاج الطبيعي بالسودان</strong>
-        <span data-i18n="brandSecondary">Sudanese Physical Therapy Students · SPTS</span>
-      </span>
+      <span class="brand-text"><strong dir="ltr">SPTS</strong>
+      <span data-i18n="brandPrimary">تجمع طلاب العلاج الطبيعي بالسودان</span></span>
     </a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span data-i18n="menuBtn">القائمة</span><span aria-hidden="true">☰</span></button>
-    <nav class="main-nav" id="mainNav" aria-label="Main">
-      <a href="#about" data-i18n="navAbout">من نحن</a>
-      <a href="#structure" data-i18n="navStructure">الهيكل</a>
-      <a href="#directory" data-i18n="navDirectory">الجامعات</a>
-      <a href="#archive" data-i18n="navArchive">الأخبار والوثائق</a>
-      <a href="#partners" data-i18n="navPartners">الشراكات</a>
-      <a class="nav-join" href="#membership" data-i18n="navMembership">انضم إلى التجمع</a>
-    </nav>
+    <form class="header-search" id="headerSearch" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="headerSearchInput" type="search" data-i18n-ph="headerSearchPh" autocomplete="off" aria-label="Search universities">
+    </form>
+    <div class="header-actions">
+      <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">English</button>
+      <a class="btn btn-primary btn-pill header-join" href="membership.html" data-i18n="navMembership">انضم إلى التجمع</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></span>
+      </button>
+    </div>
   </div>
+  <nav class="menu-panel" id="mainNav" aria-label="Main">
+    <div class="container menu-panel-inner">
+      <a href="about.html" data-i18n="navAbout">من نحن</a>
+      <a href="programs.html" data-i18n="navPrograms">مساراتنا</a>
+      <a href="programs.html#events" data-i18n="navEvents">الفعاليات</a>
+      <a href="universities.html" data-i18n="navDirectory">الجامعات</a>
+      <a href="news.html" data-i18n="navArchive">الأخبار والوثائق</a>
+      <a href="partnerships.html" data-i18n="navPartners">الشراكات</a>
+      <a href="elections.html" data-i18n="navElections">الانتخابات</a>
+      <div class="menu-panel-actions">
+        <a class="btn btn-primary btn-pill" href="membership.html" data-i18n="utilitySignIn">تسجيل الدخول</a>
+        <a class="btn btn-secondary btn-pill" href="membership.html" data-i18n="navMembership">انضم إلى التجمع</a>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow eyebrow-light" data-i18n="heroEyebrow">تجمع طلابي سوداني</p>
-        <h1 data-i18n="heroTitle">طلاب العلاج الطبيعي في السودان، مجتمع واحد</h1>
-        <p class="hero-lead" data-i18n="heroLead"></p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#membership" data-i18n="heroCtaJoin">قدّم للعضوية</a>
-          <a class="btn btn-outline-light" href="#about" data-i18n="heroCtaExplore">تعرّف على التجمع</a>
-        </div>
-        <p class="hero-note" data-i18n="heroNote"></p>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 640 620" role="presentation" focusable="false">
-          <defs>
-            <linearGradient id="archShade" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#17594b"/>
-              <stop offset="1" stop-color="#0a2f29"/>
-            </linearGradient>
-            <linearGradient id="goldLine" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#9b742e"/>
-              <stop offset=".55" stop-color="#e3c478"/>
-              <stop offset="1" stop-color="#f4dfa7"/>
-            </linearGradient>
-          </defs>
-          <path d="M92 590V260C92 118 190 34 320 34s228 84 228 226v330" fill="url(#archShade)"/>
-          <path d="M132 590V272c0-118 80-198 188-198s188 80 188 198v318" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
-          <path d="M176 590V286c0-96 61-166 144-166s144 70 144 166v304" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.12)"/>
-          <g stroke="rgba(255,255,255,.13)" stroke-width="2">
-            <path d="M92 590h456"/><path d="M116 512h408"/><path d="M132 436h376"/>
-          </g>
-          <path d="M350 132c-58 58-58 116 0 174s58 116 0 174" fill="none" stroke="url(#goldLine)" stroke-width="5" stroke-linecap="round"/>
-          <g fill="#f4dfa7">
-            <circle cx="350" cy="132" r="8"/><circle cx="322" cy="190" r="7"/>
-            <circle cx="322" cy="248" r="7"/><circle cx="350" cy="306" r="8"/>
-            <circle cx="378" cy="364" r="7"/><circle cx="378" cy="422" r="7"/>
-            <circle cx="350" cy="480" r="8"/>
-          </g>
-          <g stroke="rgba(244,223,167,.55)" stroke-width="2">
-            <path d="M350 306h92"/><path d="M350 306h-92"/>
-            <path d="M350 132h58"/><path d="M350 480h-58"/>
-          </g>
-        </svg>
-        <div class="hero-emblem">
-          <img src="assets/img/logo-emblem.svg" alt="" width="480" height="573">
-        </div>
-        <div class="hero-caption">
-          <strong dir="ltr">SPTS</strong>
-          <span data-i18n="heroCaption">عضوية منظمة · سفراء جامعات · صوت واضح</span>
-        </div>
+    <div class="container hero-inner">
+      <p class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="heroEyebrow"></span></p>
+      <h1><span class="hl" data-i18n="heroTitleA"></span>
+        <span data-i18n="heroTitleB"></span>
+        <span data-i18n="heroTitleC"></span></h1>
+      <p class="hero-lead" data-i18n="heroLead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-pill btn-lg" href="membership.html" data-i18n="heroCtaJoin"></a>
+        <a class="btn btn-ghost btn-pill btn-lg" href="programs.html" data-i18n="heroCtaExplore"></a>
       </div>
     </div>
-    <div class="container hero-facts" aria-label="SPTS">
-      <div><strong data-i18n="fact1Title"></strong><span data-i18n="fact1Body"></span></div>
-      <div><strong data-i18n="fact2Title"></strong><span data-i18n="fact2Body"></span></div>
-      <div><strong data-i18n="fact3Title"></strong><span data-i18n="fact3Body"></span></div>
-    </div>
-  </section>
-
-  <section class="pathways" aria-label="Explore">
     <div class="container">
-      <div class="section-heading compact">
-        <p class="eyebrow" data-i18n="pathwaysEyebrow">ابدأ من هنا</p>
-        <h2 data-i18n="pathwaysTitle">كل ما تحتاجه، في مكان واحد</h2>
+      <div class="hero-collage reveal">
+        <figure class="collage-main"><img src="assets/img/hero.svg" alt="" width="1600" height="900" fetchpriority="high"></figure>
+        <figure class="collage-card"><img src="assets/img/join.svg" alt="" width="1600" height="900"></figure>
+        <div class="hero-chips" aria-hidden="true">
+          <span class="chip chip-teal" data-i18n="fact1Title"></span>
+          <span class="chip chip-gold" data-i18n="fact2Title"></span>
+          <span class="chip chip-coral" data-i18n="fact3Title"></span>
+        </div>
       </div>
-      <div class="pathway-grid">
-        <a href="#membership"><span>01</span><strong data-i18n="pathMembership"></strong><p data-i18n="pathMembershipBody"></p><em aria-hidden="true">←</em></a>
-        <a href="#directory"><span>02</span><strong data-i18n="pathDirectory"></strong><p data-i18n="pathDirectoryBody"></p><em aria-hidden="true">←</em></a>
-        <a href="#archive"><span>03</span><strong data-i18n="pathArchive"></strong><p data-i18n="pathArchiveBody"></p><em aria-hidden="true">←</em></a>
-        <a href="#partners"><span>04</span><strong data-i18n="pathPartners"></strong><p data-i18n="pathPartnersBody"></p><em aria-hidden="true">←</em></a>
-      </div>
+      <a class="scroll-cue" href="#programs" aria-label="Scroll"><span class="scroll-mouse" aria-hidden="true"><i></i></span></a>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section" id="programs">
     <div class="container">
-      <div class="about-grid">
-        <div>
-          <p class="eyebrow" data-i18n="aboutEyebrow">من نحن</p>
-          <h2 data-i18n="aboutTitle"></h2>
-        </div>
-        <div class="prose">
-          <p class="intro" data-i18n="aboutBody1"></p>
-          <p data-i18n="aboutBody2"></p>
-          <p class="status-note" data-i18n="aboutStatus"></p>
-        </div>
+      <div class="section-heading center reveal">
+        <p class="eyebrow" data-i18n="programsEyebrow"></p>
+        <h2 data-i18n="programsTitle"></h2>
+        <p class="section-lead" data-i18n="programsLead"></p>
       </div>
 
-      <div class="goals">
-        <article><span>01</span><h3 data-i18n="goal1t"></h3><p data-i18n="goal1b"></p></article>
-        <article><span>02</span><h3 data-i18n="goal2t"></h3><p data-i18n="goal2b"></p></article>
-        <article><span>03</span><h3 data-i18n="goal3t"></h3><p data-i18n="goal3b"></p></article>
-        <article><span>04</span><h3 data-i18n="goal4t"></h3><p data-i18n="goal4b"></p></article>
+      <div class="program-grid">
+        <a class="program-card reveal" href="membership.html">
+          <div class="program-media"><img src="assets/img/hero.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-body"><span class="program-tag tag-teal" data-i18n="prog1Tag"></span>
+            <h3 data-i18n="prog1t"></h3><p data-i18n="prog1b"></p>
+            <span class="card-cta"><span data-i18n="prog1Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="program-card reveal" href="universities.html">
+          <div class="program-media"><img class="crop-top" src="assets/img/join.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-body"><span class="program-tag tag-blue" data-i18n="prog2Tag"></span>
+            <h3 data-i18n="prog2t"></h3><p data-i18n="prog2b"></p>
+            <span class="card-cta"><span data-i18n="prog2Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="program-card reveal" href="programs.html#events">
+          <div class="program-media program-media-panel panel-gold">
+            <img class="panel-logo" src="assets/img/logo-emblem.svg" alt="" width="480" height="573" loading="lazy"></div>
+          <div class="program-body"><span class="program-tag tag-gold" data-i18n="prog3Tag"></span>
+            <h3 data-i18n="prog3t"></h3><p data-i18n="prog3b"></p>
+            <span class="card-cta"><span data-i18n="prog3Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="program-card reveal" href="partnerships.html">
+          <div class="program-media"><img class="crop-bottom" src="assets/img/join.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-body"><span class="program-tag tag-coral" data-i18n="prog4Tag"></span>
+            <h3 data-i18n="prog4t"></h3><p data-i18n="prog4b"></p>
+            <span class="card-cta"><span data-i18n="prog4Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-muted" id="structure">
+  <section class="section join-section">
+    <div class="container join-grid">
+      <figure class="join-photo reveal"><img src="assets/img/join.svg" alt="" width="1600" height="900" loading="lazy"></figure>
+      <div class="join-copy reveal">
+        <p class="eyebrow" data-i18n="joinEyebrow"></p>
+        <h2 data-i18n="joinTitle"></h2>
+        <p data-i18n="joinBody"></p>
+        <ul class="join-points">
+          <li data-i18n="joinPoint1"></li><li data-i18n="joinPoint2"></li><li data-i18n="joinPoint3"></li>
+        </ul>
+        <a class="btn btn-primary btn-pill btn-lg" href="membership.html" data-i18n="joinCta"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section way-section">
     <div class="container">
-      <div class="section-heading split">
-        <div>
-          <p class="eyebrow" data-i18n="structureEyebrow">الهيكل التنظيمي</p>
-          <h2 data-i18n="structureTitle"></h2>
-        </div>
-        <p data-i18n="structureNote"></p>
+      <div class="section-heading center reveal">
+        <p class="eyebrow" data-i18n="wayEyebrow"></p>
+        <h2><span data-i18n="wayTitleA"></span> <span class="marker" data-i18n="wayTitleB"></span></h2>
+        <p class="section-lead" data-i18n="wayBody"></p>
       </div>
-      <div class="structure-grid">
-        <article>
-          <span class="structure-number">01</span>
-          <h3 data-i18n="officeExec"></h3>
-          <p data-i18n="officeExecRole"></p>
-          <small data-i18n="namesPending"></small>
-        </article>
-        <article>
-          <span class="structure-number">02</span>
-          <h3 data-i18n="officeMedia"></h3>
-          <p data-i18n="officeMediaRole"></p>
-          <small data-i18n="namesPending"></small>
-        </article>
-        <article>
-          <span class="structure-number">03</span>
-          <h3 data-i18n="officeAmb"></h3>
-          <p data-i18n="officeAmbRole"></p>
-          <small data-i18n="namesPending"></small>
-        </article>
+
+      <div class="values-grid">
+        <article class="value-card value-teal reveal"><span class="value-num">01</span><h3 data-i18n="goal1t"></h3><p data-i18n="goal1b"></p></article>
+        <article class="value-card value-blue reveal"><span class="value-num">02</span><h3 data-i18n="goal2t"></h3><p data-i18n="goal2b"></p></article>
+        <article class="value-card value-gold reveal"><span class="value-num">03</span><h3 data-i18n="goal3t"></h3><p data-i18n="goal3b"></p></article>
+        <article class="value-card value-coral reveal"><span class="value-num">04</span><h3 data-i18n="goal4t"></h3><p data-i18n="goal4b"></p></article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="directory">
+  <section class="impact-section" aria-label="SPTS">
+    <div class="container impact-grid">
+      <div class="impact-item reveal"><span class="impact-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <strong data-i18n="impact1t"></strong><span data-i18n="impact1b"></span></div>
+      <div class="impact-item reveal"><span class="impact-icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5M22 8v6"/></svg></span>
+        <strong data-i18n="impact2t"></strong><span data-i18n="impact2b"></span></div>
+      <div class="impact-item reveal"><span class="impact-icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M15 10h4M15 14h4"/></svg></span>
+        <strong data-i18n="impact3t"></strong><span data-i18n="impact3b"></span></div>
+      <div class="impact-item reveal"><span class="impact-icon icon-coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <strong data-i18n="impact4t"></strong><span data-i18n="impact4b"></span></div>
+    </div>
+  </section>
+  <section class="section section-tint">
     <div class="container">
-      <div class="section-heading split">
-        <div>
-          <p class="eyebrow" data-i18n="dirEyebrow">الجامعات والسفراء</p>
-          <h2 data-i18n="dirTitle"></h2>
-        </div>
-        <p data-i18n="dirNote"></p>
+      <div class="section-heading split reveal">
+        <div><p class="eyebrow" data-i18n="eventsEyebrow"></p><h2 data-i18n="homeEventsTitle"></h2></div>
+        <a class="btn btn-secondary btn-pill" href="programs.html#events" data-i18n="viewAllEvents"></a>
       </div>
-      <div class="directory-panel">
-        <label class="search-field">
-          <span data-i18n="dirSearchLabel"></span>
-          <input id="dirSearch" type="search" data-i18n-ph="dirSearchPh" autocomplete="off">
-        </label>
-        <div class="directory-table" role="table" aria-label="Universities">
-          <div class="directory-row directory-head" role="row">
-            <span role="columnheader" data-i18n="colUniversity"></span>
-            <span role="columnheader" data-i18n="colAmbassador"></span>
-            <span role="columnheader" data-i18n="colNote"></span>
-          </div>
-          <div id="dirRows"></div>
-          <p class="empty-state" id="dirEmpty" data-i18n="dirEmpty"></p>
-        </div>
-      </div>
+      <div class="event-grid" id="homeEvents"></div>
     </div>
   </section>
 
-  <section class="section membership-section" id="membership">
+  <section class="section">
     <div class="container">
-      <div class="section-heading split light">
-        <div>
-          <p class="eyebrow eyebrow-light" data-i18n="memberEyebrow">العضوية</p>
-          <h2 data-i18n="memberTitle"></h2>
-        </div>
-        <p data-i18n="memberLead"></p>
+      <div class="section-heading split reveal">
+        <div><p class="eyebrow" data-i18n="archiveEyebrow"></p><h2 data-i18n="homeNewsTitle"></h2></div>
+        <a class="btn btn-secondary btn-pill" href="news.html" data-i18n="viewAllNews"></a>
       </div>
-
-      <div class="member-grid">
-        <ol class="steps">
-          <li><span>1</span><div><h3 data-i18n="step1t"></h3><p data-i18n="step1b"></p></div></li>
-          <li><span>2</span><div><h3 data-i18n="step2t"></h3><p data-i18n="step2b"></p></div></li>
-          <li><span>3</span><div><h3 data-i18n="step3t"></h3><p data-i18n="step3b"></p></div></li>
-          <li><span>4</span><div><h3 data-i18n="step4t"></h3><p data-i18n="step4b"></p></div></li>
-          <li><span>5</span><div><h3 data-i18n="step5t"></h3><p data-i18n="step5b"></p></div></li>
-        </ol>
-
-        <div class="member-panel">
-          <div class="demo-notice">
-            <strong data-i18n="demoTitle"></strong>
-            <span data-i18n="demoBadge"></span>
-          </div>
-
-          <div id="signinBox">
-            <h3 data-i18n="signinTitle">تسجيل الدخول</h3>
-            <button class="btn btn-primary btn-block" id="googleBtn" type="button">
-              <span dir="ltr">Continue with Google</span>
-              <small data-i18n="googleBtn"></small>
-            </button>
-            <button class="btn btn-secondary btn-block" id="emailToggle" type="button" aria-expanded="false">
-              <span dir="ltr">Continue with Email</span>
-              <small data-i18n="emailBtn"></small>
-            </button>
-            <form id="emailForm" hidden>
-              <label><span data-i18n="emailLabel"></span>
-                <input id="emailInput" type="email" required data-i18n-ph="emailPh" dir="ltr" autocomplete="email">
-              </label>
-              <button class="btn btn-primary" type="submit" data-i18n="sendCode"></button>
-            </form>
-            <form id="codeForm" hidden>
-              <label><span data-i18n="codeLabel"></span>
-                <input id="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" required>
-              </label>
-              <p class="hint" data-i18n="codeHint"></p>
-              <button class="btn btn-primary" type="submit" data-i18n="verifyCode"></button>
-            </form>
-            <p class="form-error" id="signinError" role="alert" hidden></p>
-          </div>
-
-          <div class="signed-in" id="signedInBox" hidden>
-            <p><span data-i18n="signedInAs"></span> <strong id="signedInName" dir="ltr"></strong></p>
-            <button class="btn btn-secondary btn-small" id="signOutBtn" type="button" data-i18n="signOut"></button>
-          </div>
-
-          <hr>
-
-          <form id="appForm" novalidate>
-            <h3 data-i18n="formTitle"></h3>
-            <p class="hint" id="needSignin" data-i18n="needSignin"></p>
-            <label><span data-i18n="fName"></span>
-              <input id="fName" type="text" required data-i18n-ph="fNamePh" autocomplete="name">
-            </label>
-            <label><span data-i18n="fUni"></span>
-              <input id="fUni" type="text" required data-i18n-ph="fUniPh">
-            </label>
-            <div class="form-row">
-              <label><span data-i18n="fYear"></span>
-                <select id="fYear" required>
-                  <option value="1" data-i18n="year1"></option>
-                  <option value="2" data-i18n="year2"></option>
-                  <option value="3" data-i18n="year3"></option>
-                  <option value="4" data-i18n="year4"></option>
-                  <option value="5" data-i18n="year5"></option>
-                  <option value="6" data-i18n="year6"></option>
-                </select>
-              </label>
-              <label><span data-i18n="fPhone"></span>
-                <input id="fPhone" type="tel" required data-i18n-ph="fPhonePh" dir="ltr" autocomplete="tel">
-              </label>
-            </div>
-            <label class="consent">
-              <input id="fConsent" type="checkbox" required>
-              <span data-i18n="fConsent"></span>
-            </label>
-            <button class="btn btn-primary btn-block" type="submit" data-i18n="submitApp"></button>
-            <p class="form-error" id="appError" role="alert" hidden></p>
-          </form>
-
-          <div class="status-panel" id="reviewBox" hidden>
-            <span class="status-label" data-i18n="statusReview"></span>
-            <p data-i18n="statusReviewBody"></p>
-            <button class="btn btn-secondary" id="approveBtn" type="button" data-i18n="simulateApproval"></button>
-          </div>
-
-          <div id="cardBox" hidden>
-            <span class="status-label approved" data-i18n="statusApproved"></span>
-            <div class="member-card" aria-label="Digital member card">
-              <div class="card-top">
-                <img src="assets/img/logo-emblem.svg" alt="" width="480" height="573">
-                <div>
-                  <strong dir="ltr">SPTS</strong>
-                  <span data-i18n="cardTitle"></span>
-                </div>
-              </div>
-              <p class="card-name" id="cardName">—</p>
-              <p class="card-meta"><span id="cardUni">—</span> · <span id="cardYear">—</span></p>
-              <div class="card-bottom">
-                <span data-i18n="cardNumber"></span>
-                <strong dir="ltr">SPTS-000001</strong>
-              </div>
-            </div>
-            <button class="btn btn-secondary btn-small" id="restartBtn" type="button" data-i18n="restartDemo"></button>
-          </div>
-          <p class="visually-hidden" aria-live="polite" id="liveStatus"></p>
-        </div>
-      </div>
+      <div class="event-grid" id="homeNews"></div>
     </div>
   </section>
 
-  <section class="section" id="archive">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="archiveEyebrow">الأخبار والوثائق</p>
-        <h2 data-i18n="archiveTitle"></h2>
-        <p data-i18n="archiveLead"></p>
-      </div>
-      <div class="archive-grid">
-        <article class="archive-panel">
-          <h3 data-i18n="newsTitle"></h3>
-          <div id="newsRows"></div>
-          <p class="empty-state" id="newsEmpty" data-i18n="newsEmpty"></p>
-        </article>
-        <article class="archive-panel">
-          <h3 data-i18n="docsTitle"></h3>
-          <div id="docsRows"></div>
-          <p class="empty-state" id="docsEmpty" data-i18n="docsEmpty"></p>
-        </article>
-      </div>
+  <section class="cta-band">
+    <div class="container cta-band-inner reveal">
+      <h2 data-i18n="ctaBandTitle"></h2>
+      <p data-i18n="ctaBandBody"></p>
+      <a class="btn btn-light btn-pill btn-lg" href="membership.html" data-i18n="ctaBandBtn"></a>
     </div>
   </section>
-
-  <section class="section partners-section" id="partners">
-    <div class="container partners-grid">
-      <div class="partners-copy">
-        <p class="eyebrow" data-i18n="partnersEyebrow">الشراكات والتواصل</p>
-        <h2 data-i18n="partnersTitle"></h2>
-        <p data-i18n="partnersBody1"></p>
-        <p data-i18n="partnersBody2"></p>
-        <a class="contact-link" href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a>
-      </div>
-      <form class="contact-panel" id="contactForm">
-        <h3 data-i18n="contactTitle"></h3>
-        <p class="hint" data-i18n="demoBadge"></p>
-        <label><span data-i18n="contactOrg"></span>
-          <input id="contactOrg" type="text" required data-i18n-ph="contactOrgPh">
-        </label>
-        <label><span data-i18n="contactEmail"></span>
-          <input id="contactEmail" type="email" required dir="ltr" data-i18n-ph="emailPh">
-        </label>
-        <label><span data-i18n="contactMsg"></span>
-          <textarea id="contactMsg" rows="5" required data-i18n-ph="contactMsgPh"></textarea>
-        </label>
-        <button class="btn btn-primary btn-block" type="submit" data-i18n="contactSend"></button>
-        <p class="success-note" id="contactDone" hidden data-i18n="contactDone"></p>
+<div class="modal" id="eventModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div class="modal-media"><img id="modalImg" src="assets/img/hero.svg" alt="" width="1600" height="900"></div>
+    <div class="modal-body">
+      <span class="program-tag tag-teal" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <ul class="event-meta modal-meta">
+        <li><strong data-i18n="whenLabel"></strong>: <span id="modalWhen"></span></li>
+        <li><strong data-i18n="formatLabel"></strong>: <span id="modalFormat"></span></li>
+        <li><strong data-i18n="audienceLabel"></strong>: <span id="modalAudience"></span></li>
+      </ul>
+      <form id="registerForm">
+        <h4 data-i18n="registerTitle"></h4>
+        <label><span data-i18n="registerName"></span><input id="regName" type="text" required autocomplete="name"></label>
+        <label><span data-i18n="registerEmail"></span><input id="regEmail" type="email" required dir="ltr" autocomplete="email"></label>
+        <label><span data-i18n="registerUni"></span><input id="regUni" type="text" required></label>
+        <button class="btn btn-primary btn-pill btn-block" type="submit" data-i18n="registerSubmit"></button>
       </form>
+      <p class="success-note" id="registerDone" hidden data-i18n="registerDone"></p>
     </div>
-  </section>
+  </div>
+</div>
 
-  <section class="section elections-section" id="elections">
-    <div class="container">
-      <div class="section-heading split">
-        <div>
-          <p class="eyebrow" data-i18n="electionsEyebrow">الانتخابات</p>
-          <h2 data-i18n="electionsTitle"></h2>
-        </div>
-        <p data-i18n="electionsLead"></p>
-      </div>
-
-      <div class="election-grid">
-        <div>
-          <ul class="rules">
-            <li data-i18n="rule1"></li>
-            <li data-i18n="rule2"></li>
-            <li data-i18n="rule3"></li>
-            <li data-i18n="rule4"></li>
-          </ul>
-        </div>
-        <div class="election-panel">
-          <div id="electionClosedBox">
-            <span class="status-label neutral" data-i18n="electionStatusLabel"></span>
-            <h3 data-i18n="electionClosedTitle"></h3>
-            <p data-i18n="electionClosedBody"></p>
-            <button class="btn btn-secondary" id="activateBtn" type="button" data-i18n="activateDemo"></button>
-          </div>
-
-          <form id="ballotForm" hidden>
-            <h3 data-i18n="ballotTitle"></h3>
-            <p class="hint" data-i18n="demoBadge"></p>
-            <label class="candidate"><input type="radio" name="candidate" value="1" required><span data-i18n="candidate1"></span></label>
-            <label class="candidate"><input type="radio" name="candidate" value="2"><span data-i18n="candidate2"></span></label>
-            <label class="candidate"><input type="radio" name="candidate" value="3"><span data-i18n="candidate3"></span></label>
-            <p class="hint" data-i18n="candidateNote"></p>
-            <button class="btn btn-primary btn-block" type="submit" data-i18n="castVote"></button>
-          </form>
-
-          <div id="voteDone" hidden>
-            <span class="status-label approved" data-i18n="voteRecorded"></span>
-            <p><span data-i18n="voteDone"></span> <strong dir="ltr" id="receiptCode"></strong></p>
-            <p class="hint" data-i18n="voteReceiptNote"></p>
-            <button class="btn btn-secondary" id="closeBallotBtn" type="button" data-i18n="closeDemo"></button>
-          </div>
-
-          <div id="resultsBox" hidden>
-            <span class="status-label neutral" data-i18n="resultsLabel"></span>
-            <h3 data-i18n="resultsTitle"></h3>
-            <p data-i18n="resultsBody"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="assets/img/logo-emblem.svg" alt="" width="480" height="573">
-      <div>
-        <strong data-i18n="brandPrimary"></strong>
-        <span data-i18n="brandSecondary"></span>
-      </div>
+      <img src="assets/img/logo-emblem.svg" alt="" width="480" height="573" loading="lazy">
+      <div><strong data-i18n="brandPrimary"></strong><span data-i18n="brandSecondary"></span></div>
     </div>
     <nav aria-label="Footer">
-      <a href="#about" data-i18n="navAbout"></a>
-      <a href="#directory" data-i18n="navDirectory"></a>
-      <a href="#membership" data-i18n="navMembership"></a>
-      <a href="#partners" data-i18n="navPartners"></a>
+      <a href="about.html" data-i18n="navAbout"></a>
+      <a href="programs.html" data-i18n="navPrograms"></a>
+      <a href="universities.html" data-i18n="navDirectory"></a>
+      <a href="membership.html" data-i18n="navMembership"></a>
+      <a href="news.html" data-i18n="navArchive"></a>
+      <a href="partnerships.html" data-i18n="navPartners"></a>
+      <a href="elections.html" data-i18n="navElections"></a>
     </nav>
-    <div>
-      <span data-i18n="footerContact"></span>
-      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a>
-    </div>
+    <div><span data-i18n="footerContact"></span>
+      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a></div>
   </div>
-  <div class="container footer-bottom">
-    <p data-i18n="footerNote"></p>
-  </div>
+  <div class="container footer-bottom"><p data-i18n="footerNote"></p></div>
 </footer>
-
 <script src="assets/js/content.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
