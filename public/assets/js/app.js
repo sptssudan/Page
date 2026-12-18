@@ -37,6 +37,18 @@
     if (state.applied) fillCard();
   }
 
+  $("#menuBtn").addEventListener("click", function () {
+    var nav = $("#mainNav");
+    var open = nav.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
+  $$("#mainNav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      $("#mainNav").classList.remove("open");
+      $("#menuBtn").setAttribute("aria-expanded", "false");
+    });
+  });
+
   $("#langToggle").addEventListener("click", function () {
     applyLang(lang === "ar" ? "en" : "ar");
   });
@@ -48,7 +60,7 @@
       return !q || (u.nameAr + " " + u.nameEn).toLowerCase().indexOf(q) !== -1;
     });
     $("#dirRows").innerHTML = rows.map(function (u) {
-      return '<div class="ledger-row" role="row">' +
+      return '<div class="directory-row" role="row">' +
         '<span class="office">' + esc(lang === "ar" ? u.nameAr : u.nameEn) + "</span>" +
         "<span>" + esc(lang === "ar" ? u.ambassadorAr : u.ambassadorEn) + "</span>" +
         "<span>" + esc(lang === "ar" ? (u.noteAr || "") : (u.noteEn || "")) + "</span></div>";
@@ -168,17 +180,17 @@
     $("#appForm").reset();
   });
 
-  /* ---- partnership reply slip (demo) ---- */
-  $("#slipForm").addEventListener("submit", function (e) {
+  /* ---- partnership contact form (demo) ---- */
+  $("#contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
     if (!this.checkValidity()) { this.reportValidity(); return; }
-    $("#slipDone").hidden = false;
+    $("#contactDone").hidden = false;
     this.querySelectorAll("input,textarea,button").forEach(function (el) { el.disabled = true; });
   });
 
-  /* ---- elections demo: sealed until activated ---- */
+  /* ---- elections demo: closed until activated ---- */
   $("#activateBtn").addEventListener("click", function () {
-    $("#envelopeBox").hidden = true;
+    $("#electionClosedBox").hidden = true;
     $("#ballotForm").hidden = false;
     $("#ballotForm").scrollIntoView({ behavior: "smooth", block: "center" });
   });
