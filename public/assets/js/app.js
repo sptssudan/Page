@@ -36,7 +36,8 @@
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
     var lt = $("#langToggle"); if (lt) lt.textContent = t("langBtn");
     renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam();
-    renderMembership(); renderElectionsAccess();
+    renderMembership(); renderElectionsAccess(); renderAccountBtn();
+    if (currentEvent && !$("#eventModal").hidden) openEvent(currentEvent.id);
   }
   var langBtn = $("#langToggle");
   if (langBtn) langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
@@ -70,14 +71,15 @@
   function eventCard(ev) {
     var reg = registrations[ev.id];
     return '<article class="event-card reveal in">' +
-      '<div class="event-media"><img src="assets/img/' + ev.img + '.svg" alt="" loading="lazy" width="1600" height="900">' +
+      '<div class="event-media"><img src="assets/img/' + ev.img + '.svg" alt="" loading="lazy" width="1200" height="900" decoding="async">' +
       '<span class="event-status ' + (reg ? "registered" : ev.status) + '">' +
         esc(reg ? t("statusRegistered") : (ev.status === "open" ? t("statusOpen") : t("statusSoon"))) + "</span></div>" +
       '<div class="event-body">' +
       '<span class="program-tag tag-teal">' + esc(t(CAT_KEYS[ev.cat])) + "</span>" +
       "<h3>" + esc(L(ev, "title")) + "</h3><p>" + esc(L(ev, "body")) + "</p>" +
-      '<ul class="event-meta"><li>' + esc(L(ev, "when")) + "</li><li>" + esc(L(ev, "format")) +
-      "</li><li>" + esc(L(ev, "audience")) + "</li></ul>" +
+      '<ul class="event-meta"><li>' + esc(L(ev, "when")) + "</li><li>" + esc(L(ev, "location")) +
+      "</li><li>" + esc(L(ev, "format")) + "</li></ul>" +
+      (ev.status === "open" && !reg ? '<p class="seats-note">' + (ev.seats - ev.taken) + " " + esc(t("seatsLeft")) + "</p>" : "") +
       '<button class="btn btn-primary btn-pill" type="button" data-event="' + ev.id + '">' +
         esc(t("eventDetails")) + "</button></div></article>";
   }
@@ -114,20 +116,62 @@
   });
 
   var currentEvent = null;
+  function memberIdentity() {
+    if (member.application) return { name: member.application.name, no: member.memberNo || member.application.ref };
+    if (member.signedIn) return { name: member.signedIn, no: null };
+    return null;
+  }
+  function renderRegisterBox() {
+    var box = $("#registerBox"); if (!box || !currentEvent) return;
+    var reg = registrations[currentEvent.id], idn = memberIdentity();
+    if (reg) {
+      box.innerHTML = '<p class="success-note">' + esc(t("registeredAs")) + " <strong>" + esc(reg.name) + "</strong>" +
+        (reg.memberNo ? ' · <span dir="ltr">' + esc(reg.memberNo) + "</span>" : "") + "</p>" +
+        '<button class="btn btn-ghost btn-pill" type="button" id="cancelRegBtn">' + esc(t("cancelReg")) + "</button>";
+      $("#cancelRegBtn").addEventListener("click", function () {
+        delete registrations[currentEvent.id];
+        store("spts-registrations", registrations);
+        renderRegisterBox(); renderEvents(); syncModalStatus();
+      });
+    } else if (idn) {
+      box.innerHTML = '<p class="member-note">' + esc(t("memberOnlyNote")) + "</p>" +
+        '<button class="btn btn-primary btn-pill btn-block btn-lg" type="button" id="oneTapBtn">' +
+        esc(t("registerOneTap")) + " — " + esc(idn.name) + "</button>";
+      $("#oneTapBtn").addEventListener("click", function () {
+        registrations[currentEvent.id] = { name: idn.name, memberNo: idn.no, email: member.signedIn || "" };
+        store("spts-registrations", registrations);
+        renderRegisterBox(); renderEvents(); syncModalStatus();
+      });
+    } else {
+      box.innerHTML = '<a class="btn btn-primary btn-pill btn-block btn-lg" href="membership.html?return=' +
+        encodeURIComponent(currentEvent.id) + '">' + esc(t("signInToRegister")) + "</a>";
+    }
+  }
+  function syncModalStatus() {
+    var st = $("#modalStatus"); if (!st || !currentEvent) return;
+    var reg = registrations[currentEvent.id];
+    st.textContent = reg ? t("statusRegistered") : (currentEvent.status === "open" ? t("statusOpen") : t("statusSoon"));
+    st.className = "event-status " + (reg ? "registered" : currentEvent.status);
+  }
   function openEvent(id) {
     currentEvent = DATA.events.filter(function (e) { return e.id === id; })[0];
     if (!currentEvent) return;
-    var modal = $("#eventModal"); if (!modal) { location.href = "programs.html"; return; }
+    var modal = $("#eventModal"); if (!modal) { location.href = "programs.html?event=" + id; return; }
     $("#modalImg").src = "assets/img/" + currentEvent.img + ".svg";
     $("#modalTag").textContent = t(CAT_KEYS[currentEvent.cat]);
     $("#modalTitle").textContent = L(currentEvent, "title");
     $("#modalBody").textContent = L(currentEvent, "body");
     $("#modalWhen").textContent = L(currentEvent, "when");
+    $("#modalLocation").textContent = L(currentEvent, "location");
     $("#modalFormat").textContent = L(currentEvent, "format");
     $("#modalAudience").textContent = L(currentEvent, "audience");
-    var done = $("#registerDone"), form = $("#registerForm");
-    if (registrations[id]) { form.hidden = true; done.hidden = false; }
-    else { form.hidden = false; done.hidden = true; form.reset(); }
+    $("#modalHost").textContent = L(currentEvent, "host");
+    $("#modalSeats").textContent = currentEvent.status === "open"
+      ? (currentEvent.seats - currentEvent.taken) + " / " + currentEvent.seats : t("statusSoon");
+    $("#modalLearn").innerHTML = (lang === "ar" ? currentEvent.learnAr : currentEvent.learnEn)
+      .map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    syncModalStatus();
+    renderRegisterBox();
     modal.hidden = false;
     document.body.classList.add("modal-open");
     $("#modalClose").focus();
@@ -142,18 +186,6 @@
     modalClose.addEventListener("click", closeEvent);
     $("#eventModal").addEventListener("click", function (e) { if (e.target === this) closeEvent(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeEvent(); });
-    $("#registerForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!this.checkValidity()) { this.reportValidity(); return; }
-      registrations[currentEvent.id] = {
-        name: $("#regName").value.trim(), email: $("#regEmail").value.trim(),
-        university: $("#regUni").value.trim()
-      };
-      store("spts-registrations", registrations);
-      this.hidden = true;
-      $("#registerDone").hidden = false;
-      renderEvents();
-    });
   }
 
   /* ---------- news & documents ---------- */
@@ -161,7 +193,7 @@
     var home = $("#homeNews"), grid = $("#newsGrid");
     var card = function (n) {
       return '<article class="news-card reveal in"><div class="event-media">' +
-        '<img src="assets/img/' + n.img + '.svg" alt="" loading="lazy" width="1600" height="900"></div>' +
+        '<img src="assets/img/' + n.img + '.svg" alt="" loading="lazy" width="1200" height="900" decoding="async"></div>' +
         '<div class="event-body"><span class="news-date">' + esc(L(n, "date")) + "</span>" +
         "<h3>" + esc(L(n, "title")) + "</h3><p>" + esc(L(n, "body")) + "</p></div></article>";
     };
@@ -215,6 +247,13 @@
     }).join("");
   }
 
+  function renderAccountBtn() {
+    var btn = $("#accountBtn"); if (!btn) return;
+    var idn = memberIdentity();
+    if (idn) { btn.textContent = initials(idn.name); btn.classList.add("signed"); btn.title = idn.name; }
+    else { btn.classList.remove("signed"); }
+  }
+
   /* ---------- membership (persisted) ---------- */
   function saveMember() { store("spts-member", member); }
   function fillCard() {
@@ -245,7 +284,8 @@
     });
   }
   function setSignedIn(identity) {
-    member.signedIn = identity; saveMember(); renderMembership();
+    member.signedIn = identity; saveMember(); renderMembership(); renderAccountBtn();
+    if (params.get("return")) { location.href = "programs.html?event=" + encodeURIComponent(params.get("return")); return; }
     var live = $("#liveStatus"); if (live) live.textContent = t("signedInAs") + " " + identity;
   }
   if ($("#memberPanel")) {
@@ -348,4 +388,5 @@
   }
 
   applyLang(lang);
+  if (params.get("event")) openEvent(params.get("event"));
 })();

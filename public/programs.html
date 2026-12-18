@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218b">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
 </head>
 <body data-title-ar="البرامج والفعاليات — تجمع طلاب العلاج الطبيعي بالسودان" data-title-en="Programs & Events — Sudanese Physical Therapy Students">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -21,7 +21,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="SPTS">
-      <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="480" height="573"></span>
+      <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"></span>
       <span class="brand-text"><strong dir="ltr">SPTS</strong>
       <span data-i18n="brandPrimary">تجمع طلاب العلاج الطبيعي بالسودان</span></span>
     </a>
@@ -34,8 +34,7 @@
       <a class="btn btn-primary btn-pill header-join" href="membership.html" data-i18n="navMembership">انضم إلى التجمع</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
         <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></span>
-      </button>
+        </button><a class="avatar" id="accountBtn" href="membership.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
     </div>
   </div>
   <nav class="menu-panel" id="mainNav" aria-label="Main">
@@ -76,26 +75,26 @@
 
       <div class="program-grid">
         <a class="program-card reveal" href="membership.html">
-          <div class="program-media"><img src="assets/img/hero.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-media"><img src="assets/img/hero.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
           <div class="program-body"><span class="program-tag tag-teal" data-i18n="prog1Tag"></span>
             <h3 data-i18n="prog1t"></h3><p data-i18n="prog1b"></p>
             <span class="card-cta"><span data-i18n="prog1Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
         </a>
         <a class="program-card reveal" href="universities.html">
-          <div class="program-media"><img class="crop-top" src="assets/img/join.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-media"><img class="crop-top" src="assets/img/join.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
           <div class="program-body"><span class="program-tag tag-blue" data-i18n="prog2Tag"></span>
             <h3 data-i18n="prog2t"></h3><p data-i18n="prog2b"></p>
             <span class="card-cta"><span data-i18n="prog2Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
         </a>
         <a class="program-card reveal" href="programs.html#events">
           <div class="program-media program-media-panel panel-gold">
-            <img class="panel-logo" src="assets/img/logo-emblem.svg" alt="" width="480" height="573" loading="lazy"></div>
+            <img class="panel-logo" src="assets/img/logo-emblem.svg" alt="" width="240" height="287" loading="lazy"></div>
           <div class="program-body"><span class="program-tag tag-gold" data-i18n="prog3Tag"></span>
             <h3 data-i18n="prog3t"></h3><p data-i18n="prog3b"></p>
             <span class="card-cta"><span data-i18n="prog3Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
         </a>
         <a class="program-card reveal" href="partnerships.html">
-          <div class="program-media"><img class="crop-bottom" src="assets/img/join.svg" alt="" width="1600" height="900" loading="lazy"></div>
+          <div class="program-media"><img class="crop-bottom" src="assets/img/join.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
           <div class="program-body"><span class="program-tag tag-coral" data-i18n="prog4Tag"></span>
             <h3 data-i18n="prog4t"></h3><p data-i18n="prog4b"></p>
             <span class="card-cta"><span data-i18n="prog4Cta"></span><span class="arrow" aria-hidden="true">→</span></span></div>
@@ -139,24 +138,28 @@
 <div class="modal" id="eventModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
-    <div class="modal-media"><img id="modalImg" src="assets/img/hero.svg" alt="" width="1600" height="900"></div>
+    <div class="modal-media"><img id="modalImg" src="assets/img/hero.svg" alt="" width="1600" height="900" decoding="async">
+      <span class="event-status" id="modalStatus"></span></div>
     <div class="modal-body">
       <span class="program-tag tag-teal" id="modalTag"></span>
       <h3 id="modalTitle"></h3>
       <p id="modalBody"></p>
       <ul class="event-meta modal-meta">
-        <li><strong data-i18n="whenLabel"></strong>: <span id="modalWhen"></span></li>
-        <li><strong data-i18n="formatLabel"></strong>: <span id="modalFormat"></span></li>
-        <li><strong data-i18n="audienceLabel"></strong>: <span id="modalAudience"></span></li>
+        <li><strong data-i18n="whenLabel"></strong><span id="modalWhen"></span></li>
+        <li><strong data-i18n="locationLabel"></strong><span id="modalLocation"></span></li>
+        <li><strong data-i18n="formatLabel"></strong><span id="modalFormat"></span></li>
+        <li><strong data-i18n="audienceLabel"></strong><span id="modalAudience"></span></li>
+        <li><strong data-i18n="hostLabel"></strong><span id="modalHost"></span></li>
+        <li><strong data-i18n="seatsLabel"></strong><span id="modalSeats"></span></li>
       </ul>
-      <form id="registerForm">
-        <h4 data-i18n="registerTitle"></h4>
-        <label><span data-i18n="registerName"></span><input id="regName" type="text" required autocomplete="name"></label>
-        <label><span data-i18n="registerEmail"></span><input id="regEmail" type="email" required dir="ltr" autocomplete="email"></label>
-        <label><span data-i18n="registerUni"></span><input id="regUni" type="text" required></label>
-        <button class="btn btn-primary btn-pill btn-block" type="submit" data-i18n="registerSubmit"></button>
-      </form>
-      <p class="success-note" id="registerDone" hidden data-i18n="registerDone"></p>
+      <h4 data-i18n="learnTitle"></h4>
+      <ul class="learn-list" id="modalLearn"></ul>
+      <h4 data-i18n="agendaTitle"></h4>
+      <ol class="agenda-list">
+        <li data-i18n="agenda1"></li><li data-i18n="agenda2"></li>
+        <li data-i18n="agenda3"></li><li data-i18n="agenda4"></li>
+      </ol>
+      <div class="register-box" id="registerBox"></div>
     </div>
   </div>
 </div>
@@ -166,7 +169,7 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="assets/img/logo-emblem.svg" alt="" width="480" height="573" loading="lazy">
+      <img src="assets/img/logo-emblem.svg" alt="" width="240" height="287" loading="lazy">
       <div><strong data-i18n="brandPrimary"></strong><span data-i18n="brandSecondary"></span></div>
     </div>
     <nav aria-label="Footer">
@@ -183,7 +186,7 @@
   </div>
   <div class="container footer-bottom"><p data-i18n="footerNote"></p></div>
 </footer>
-<script src="assets/js/content.js?v=20261218b"></script>
-<script src="assets/js/app.js?v=20261218b"></script>
+<script src="assets/js/content.js?v=20261218c"></script>
+<script src="assets/js/app.js?v=20261218c"></script>
 </body>
 </html>
