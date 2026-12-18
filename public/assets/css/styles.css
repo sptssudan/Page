@@ -3521,3 +3521,10 @@ h1,h2{letter-spacing:0!important}
 .footer-lang{flex-direction:row!important;gap:8px!important}
 .footer-lang span{display:inline!important;color:#a9bccd}
 .footer-lang button{color:#fff!important;font-size:.85rem!important;padding:4px 2px!important}
+/* approved event images + scholarship cards */
+.event-card [class*="cover"],.events-home [class*="cover"]{background-image:none!important;min-height:0!important}
+@media(max-width:760px){.event-card img,.events-home img{height:112px!important;width:100%;object-fit:cover;object-position:center 35%}}
+.opp-card{background:#fff;border:1px solid #dde4ea;border-top:3px solid #0a2540;border-radius:8px;padding:18px;margin-bottom:16px}
+.opp-card h3{margin:0 0 8px;color:#0a2540}
+.opp-card p{margin:0 0 10px;line-height:1.8}
+.opp-card a{color:#0a3a5c;font-weight:700}

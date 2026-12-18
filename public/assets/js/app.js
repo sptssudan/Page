@@ -3404,3 +3404,4 @@ setInterval(renderNextEvent, 60000);
 })();
 (function(){var l=document.querySelector('.footer-lang'),f=document.querySelector('.site-footer');if(l&&f){var w=document.createElement('div');w.className='container';w.style.cssText='display:flex;justify-content:flex-start;padding-top:18px';w.appendChild(l);f.insertBefore(w,f.firstChild);}})();
 (function(){var l=document.querySelector('.footer-lang'),b=document.querySelector('.footer-bottom');if(l&&b)b.appendChild(l);})();
+(function(){var imgs=['clinic-abaya-2026','lab-abaya-2026','campus-abaya-2026','workshop-2026b','study-2026b','community-2026b'];document.querySelectorAll('.event-card img,.events-home img').forEach(function(im,i){im.src='assets/img/'+imgs[i%imgs.length]+'.svg';});})();
