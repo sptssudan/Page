@@ -3402,3 +3402,4 @@ showToast(stringOr("documentNotFound",
 }
 setInterval(renderNextEvent, 60000);
 })();
+(function(){var l=document.querySelector('.footer-lang'),f=document.querySelector('.site-footer');if(l&&f){var w=document.createElement('div');w.className='container';w.style.cssText='display:flex;justify-content:flex-start;padding-top:18px';w.appendChild(l);f.insertBefore(w,f.firstChild);}})();

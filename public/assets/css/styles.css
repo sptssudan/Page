@@ -3455,3 +3455,21 @@ html[lang="en"] .avatar::after{content:"Profile"}
 .section{padding-block:44px!important}
 .site-footer{padding-block:40px!important}
 .event-card [class*="cover"],.events-home [class*="cover"]{background-image:url("../img/clinic-abaya-2026.svg")!important;background-size:cover!important;background-position:center!important;min-height:140px}
+/* radical clean header + homepage */
+.avatar{width:40px!important;height:40px!important;padding:0!important;border:none!important;background:#0a3a5c!important;color:#fff!important;justify-content:center}
+.avatar::after{content:none!important}
+.avatar svg{width:22px;height:22px}
+.header-actions{gap:10px!important;align-items:center}
+.menu-btn{width:40px!important;height:40px!important;border-radius:50%!important}
+@media(max-width:760px){
+ .site-header .container{flex-wrap:wrap!important;row-gap:8px;padding-block:10px}
+ .header-search{order:3;flex-basis:100%}
+ .brand-text{display:block!important}
+ .index-section,.next-event,.hero-note,.hero-photo figcaption,.footer-newsletter{display:none!important}
+ .hero{padding-block:28px 8px!important}
+ .hero h1{font-size:2rem!important;line-height:1.35!important}
+ .hero-photo img{aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+ .section{padding-block:36px!important}
+}
+.footer-lang{font-size:.78rem!important;padding:3px!important}
+.footer-lang button{padding:4px 10px!important;font-size:.78rem!important}
