@@ -3507,3 +3507,17 @@ html[lang="en"] .avatar::after{content:"Profile"}
 .footer-lang button{color:#14202e!important;font-size:.88rem!important}
 section{background:#fff!important}
 h1,h2{letter-spacing:0!important}
+/* approved footer */
+.site-footer{background:#0a2540!important;color:#fff!important;border:none;padding:32px 0 20px!important}
+.site-footer a{color:#dbe5ee!important}
+.f-id{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.f-id strong{font-size:1rem}.f-id p{margin:2px 0 0;color:#a9bccd;font-size:.85rem}
+.f-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:20px}
+.f-links a{min-height:44px;display:flex;align-items:center}
+.f-contact{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.f-wa{display:inline-flex}
+.f-bottom{border-top:1px solid #24405e;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.f-bottom p{margin:0;font-size:.85rem;color:#a9bccd}
+.footer-lang{flex-direction:row!important;gap:8px!important}
+.footer-lang span{display:inline!important;color:#a9bccd}
+.footer-lang button{color:#fff!important;font-size:.85rem!important;padding:4px 2px!important}
