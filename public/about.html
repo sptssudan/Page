@@ -12,17 +12,17 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218h">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261218i">
 </head>
 <body data-title-ar="من نحن — تجمع طلاب العلاج الطبيعي بالسودان" data-title-en="About — Sudanese Physical Therapy Students">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="SPTS">
-      <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"></span>
-      <span class="brand-text"><strong dir="ltr">SPTS</strong></span>
+    <a class="brand" href="index.html" aria-label="SPTS — Sudanese Physical Therapy Students">
+      <span class="spine-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong dir="ltr">SPTS</strong><small data-i18n="brandShort"></small></span>
     </a>
     <form class="header-search" id="headerSearch" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -34,46 +34,37 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
-      <a class="btn btn-primary btn-pill header-join" href="membership.html" data-cta="primary">انضم إلى التجمع</a>
-      <div class="menu-pill">
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
-          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-        <a class="avatar" id="accountBtn" href="membership.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
-      </div>
+      <a class="btn btn-primary btn-pill header-join" href="membership.html" data-cta="primary"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <a class="avatar" id="accountBtn" href="profile.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
     </div>
   </div>
   <nav class="menu-panel" id="mainNav" aria-label="Main">
-    <div class="container mega-menu">
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaDiscover"></p>
-        <a class="mega-link" href="about.html"><strong data-i18n="navAbout"></strong></a>
-        <a class="mega-link" href="about.html#team"><strong data-i18n="navTeam"></strong></a>
-        <a class="mega-link" href="universities.html"><strong data-i18n="navDirectory"></strong></a>
+    <div class="container menu-grid">
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuGathering"></p>
+        <a class="menu-link" href="about.html"><span data-i18n="navAbout"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="about.html#team"><span data-i18n="navTeam"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="universities.html"><span data-i18n="navDirectory"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaGrow"></p>
-        <a class="mega-link" href="programs.html"><strong data-i18n="navPrograms"></strong></a>
-        <a class="mega-link" href="programs.html#events"><strong data-i18n="navEvents"></strong></a>
-        <a class="mega-link" href="news.html"><strong data-i18n="navArchive"></strong></a>
-        <a class="mega-link" href="resources.html"><strong data-i18n="navResources"></strong></a>
-        <a class="mega-link" href="resources.html#faq"><strong data-i18n="navFaq"></strong></a>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuLearn"></p>
+        <a class="menu-link" href="programs.html"><span data-i18n="navEvents"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="resources.html"><span data-i18n="navResources"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="news.html"><span data-i18n="navArchive"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaMember"></p>
-        <a class="mega-link" href="membership.html" data-cta="menu"><strong data-cta-label></strong></a>
-        <a class="mega-link" href="profile.html"><strong data-i18n="navProfile"></strong></a>
-        <a class="mega-link" href="elections.html"><strong data-i18n="navElections"></strong></a>
-        <a class="mega-link" href="partnerships.html"><strong data-i18n="navPartners"></strong></a>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuAccount"></p>
+        <a class="menu-link" href="membership.html" data-cta="menu"><span data-cta-label></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="profile.html"><span data-i18n="navProfile"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="resources.html#faq"><span data-i18n="navFaq"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <a class="mega-feature" href="programs.html#events">
-        <img src="assets/img/lab-abaya-2026.svg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        <span class="mega-feature-copy"><small data-i18n="megaFeaturedTag"></small><strong data-i18n="megaFeaturedTitle"></strong></span>
-      </a>
-      <div class="mega-actions">
-        <a class="btn btn-primary btn-pill mega-join" href="membership.html" data-cta="primary"></a>
-        <a class="mega-action-link" href="profile.html" data-i18n="navProfile"></a>
-        <div class="lang-toggle mega-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuConnect"></p>
+        <a class="menu-link" href="partnerships.html"><span data-i18n="navPartners"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="elections.html"><span data-i18n="navElections"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
     </div>
   </nav>
@@ -91,122 +82,82 @@
         <input id="searchSheetInput" type="search" data-i18n-ph="headerSearchPh" autocomplete="off" aria-label="Search" aria-expanded="false" aria-controls="searchSheetSuggest">
       </form>
       <div class="search-sheet-suggest" id="searchSheetSuggest" hidden></div>
-      <p class="search-sheet-hint" data-i18n="searchHint"></p>
-      <div class="search-chips">
-        <a href="programs.html#events" data-i18n="navEvents"></a>
-        <a href="universities.html" data-i18n="navDirectory"></a>
-        <a href="membership.html" data-cta="menu"></a>
-        <a href="news.html" data-i18n="navArchive"></a>
-      </div>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container page-hero-grid">
-      <div>
-        <p class="eyebrow" data-i18n="aboutEyebrow"></p>
-        <h1 data-i18n="pageAboutTitle"></h1>
-        <p class="page-hero-lead" data-i18n="pageAboutLead"></p>
-      </div>
-      <figure class="page-hero-photo"><img src="assets/img/campus-abaya-2026.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+  <section class="page-hero"><div class="container hero-grid">
+    <div>
+      <p class="hero-kicker"><span class="spine-mark small" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="aboutEyebrow"></span></p>
+      <h1 data-i18n="aboutTitle"></h1>
+      <p class="page-hero-lead" data-i18n="pageAboutLead"></p>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="about-story reveal">
-        <div><h3 data-i18n="aboutTitle"></h3><p data-i18n="aboutBody1"></p></div>
-        <div><p data-i18n="aboutBody2"></p><p class="status-note" data-i18n="aboutStatus"></p></div>
-      </div>
+    <figure class="hero-photo"><img src="assets/img/lab-abaya-2026.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></figure>
+  </div></section>
+  <section class="section"><div class="container about-story">
+    <div><p data-i18n="aboutBody1"></p></div>
+    <div><p data-i18n="aboutBody2"></p><p class="status-note" data-i18n="aboutStatus"></p></div>
+  </div></section>
+  <section class="manifesto"><div class="container manifesto-grid">
+    <span class="spine-mark tall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <div><p class="manifesto-text" data-i18n="manifesto"></p>
+    <div class="goal-ledger">
+      <article><h3 data-i18n="goal1t"></h3><p data-i18n="goal1b"></p></article>
+      <article><h3 data-i18n="goal2t"></h3><p data-i18n="goal2b"></p></article>
+      <article><h3 data-i18n="goal3t"></h3><p data-i18n="goal3b"></p></article>
+      <article><h3 data-i18n="goal4t"></h3><p data-i18n="goal4b"></p></article>
+    </div></div>
+  </div></section>
+  <section class="section" id="structure"><div class="container">
+    <div class="row-head"><h2 data-i18n="structureTitle"></h2></div>
+    <p class="section-lead" data-i18n="structureNote"></p>
+    <div class="structure-ledger">
+      <article><span class="index-num">٠١</span><div><h3 data-i18n="officeExec"></h3><p data-i18n="officeExecRole"></p></div></article>
+      <article><span class="index-num">٠٢</span><div><h3 data-i18n="officeMedia"></h3><p data-i18n="officeMediaRole"></p></div></article>
+      <article><span class="index-num">٠٣</span><div><h3 data-i18n="officeAmb"></h3><p data-i18n="officeAmbRole"></p></div></article>
     </div>
-  </section>
-  <section class="section way-section">
-    <div class="container">
-      <div class="section-heading center reveal">
-        <p class="eyebrow" data-i18n="wayEyebrow"></p>
-        <h2><span data-i18n="wayTitleA"></span> <span class="marker" data-i18n="wayTitleB"></span></h2>
-        <p class="section-lead" data-i18n="wayBody"></p>
-      </div>
-
-      <div class="values-grid">
-        <article class="value-card value-teal reveal"><span class="value-num">01</span><h3 data-i18n="goal1t"></h3><p data-i18n="goal1b"></p></article>
-        <article class="value-card value-blue reveal"><span class="value-num">02</span><h3 data-i18n="goal2t"></h3><p data-i18n="goal2b"></p></article>
-        <article class="value-card value-gold reveal"><span class="value-num">03</span><h3 data-i18n="goal3t"></h3><p data-i18n="goal3b"></p></article>
-        <article class="value-card value-coral reveal"><span class="value-num">04</span><h3 data-i18n="goal4t"></h3><p data-i18n="goal4b"></p></article>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="structure">
-    <div class="container">
-      <div class="section-heading split reveal">
-        <div><p class="eyebrow" data-i18n="structureEyebrow"></p><h2 data-i18n="structureTitle"></h2></div>
-        <p data-i18n="structureNote"></p>
-      </div>
-      <div class="structure-grid">
-        <article class="structure-card reveal"><span class="structure-number num-teal">01</span>
-          <h3 data-i18n="officeExec"></h3><p data-i18n="officeExecRole"></p><small data-i18n="officeExec"></small></article>
-        <article class="structure-card reveal"><span class="structure-number num-blue">02</span>
-          <h3 data-i18n="officeMedia"></h3><p data-i18n="officeMediaRole"></p><small data-i18n="officeMedia"></small></article>
-        <article class="structure-card reveal"><span class="structure-number num-coral">03</span>
-          <h3 data-i18n="officeAmb"></h3><p data-i18n="officeAmbRole"></p><small data-i18n="officeAmb"></small></article>
-      </div>
-    </div>
-  </section>
-  <section class="section section-tint" id="team">
-    <div class="container">
-      <div class="section-heading center reveal">
-        <p class="eyebrow" data-i18n="teamEyebrow"></p>
-        <h2 data-i18n="teamTitle"></h2>
-        <p class="section-lead" data-i18n="teamLead"></p>
-      </div>
-      <div class="team-grid" id="teamGrid"></div>
-    </div>
-  </section>
-
-  <section class="impact-section" aria-label="SPTS">
-    <div class="container impact-grid">
-      <div class="impact-item reveal"><span class="impact-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-        <strong data-i18n="impact1t"></strong><span data-i18n="impact1b"></span></div>
-      <div class="impact-item reveal"><span class="impact-icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5M22 8v6"/></svg></span>
-        <strong data-i18n="impact2t"></strong><span data-i18n="impact2b"></span></div>
-      <div class="impact-item reveal"><span class="impact-icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M15 10h4M15 14h4"/></svg></span>
-        <strong data-i18n="impact3t"></strong><span data-i18n="impact3b"></span></div>
-      <div class="impact-item reveal"><span class="impact-icon icon-coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-        <strong data-i18n="impact4t"></strong><span data-i18n="impact4b"></span></div>
-    </div>
-  </section>
-  <section class="cta-band">
-    <div class="container cta-band-inner reveal">
-      <h2 data-i18n="ctaBandTitle"></h2>
-      <p data-i18n="ctaBandBody"></p>
-      <a class="btn btn-light btn-pill btn-lg" href="membership.html" data-cta="primary"></a>
-    </div>
-  </section>
+  </div></section>
+  <section class="section section-tint" id="team"><div class="container">
+    <div class="row-head"><h2 data-i18n="teamTitle"></h2></div>
+    <p class="section-lead" data-i18n="teamLead"></p>
+    <div class="team-grid" id="teamGrid"></div>
+  </div></section>
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-grid">
+  <div class="container footer-top">
     <div class="footer-brand">
-      <img src="assets/img/logo-emblem.svg" alt="" width="240" height="287" loading="lazy">
+      <span class="spine-mark light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <div><strong data-i18n="brandPrimary"></strong><span data-i18n="brandSecondary"></span></div>
     </div>
+    <p class="footer-manifesto" data-i18n="footerNote"></p>
+  </div>
+  <div class="container footer-grid">
     <nav aria-label="Footer">
       <a href="about.html" data-i18n="navAbout"></a>
-      <a href="programs.html" data-i18n="navPrograms"></a>
+      <a href="programs.html" data-i18n="navEvents"></a>
       <a href="universities.html" data-i18n="navDirectory"></a>
+      <a href="resources.html" data-i18n="navResources"></a>
+    </nav>
+    <nav aria-label="Footer 2">
       <a href="membership.html" data-cta="menu"></a>
       <a href="news.html" data-i18n="navArchive"></a>
-      <a href="resources.html" data-i18n="navResources"></a>
       <a href="partnerships.html" data-i18n="navPartners"></a>
       <a href="elections.html" data-i18n="navElections"></a>
     </nav>
-    <div><span data-i18n="footerContact"></span>
-      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a></div>
+    <div class="footer-contact"><span data-i18n="footerContact"></span>
+      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a>
+      <a href="privacy.html" data-i18n="privacyTitle"></a>
+      <a href="privacy.html#terms" data-i18n="termsTitle"></a>
+    </div>
   </div>
-  <div class="container footer-bottom"><div class="lang-toggle footer-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div><p data-i18n="footerNote"></p></div>
+  <div class="container footer-bottom">
+    <p data-i18n="copyrightLine"></p>
+    <div class="lang-toggle footer-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
+  </div>
 </footer>
-<script src="assets/js/content.js?v=20261218h"></script>
-<script src="assets/js/app.js?v=20261218h"></script>
+<script src="assets/js/content.js?v=20261218i"></script>
+<script src="assets/js/app.js?v=20261218i"></script>
 </body>
 </html>

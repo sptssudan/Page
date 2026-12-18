@@ -71,7 +71,12 @@
       b.classList.toggle("active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam();
+    renderEvents(); renderNews(); renderDocs(); renderUniversities(); renderTeam(); renderNextEvent();
+    if (typeof openArticle !== "undefined" && openArticle) {
+      var pool = openArticle.kind === "resource" ? DATA.resources : DATA.news;
+      var item = pool.filter(function (x) { return x.id === openArticle.id; })[0];
+      if (item) renderArticle(openArticle.kind, item);
+    }
     renderMembership(); renderElectionsAccess(); renderAccountBtn(); renderProfile(); renderStateCTAs(); renderResources();
     if (currentEvent && !$("#eventModal").hidden) openEvent(currentEvent.id);
   }
@@ -125,35 +130,43 @@
     return t({ registered: "statusRegistered", open: "statusOpen", soon: "statusSoon",
                full: "statusFull", closed: "statusClosed", past: "statusPast" }[st] || "statusSoon");
   }
+  var CAT_COLORS = { clinical: "cover-teal", research: "cover-blue", community: "cover-clay", leadership: "cover-gold", development: "cover-plum" };
+  function fmtDay(iso) { var d = new Date(iso); return d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long" }); }
+  function seatsText(ev) { return t("seatsOf") + " " + seatsLeft(ev) + " " + t("seatsFrom") + " " + ev.seats; }
+  function nextOpenEvent() { var now = new Date(); return DATA.events.filter(function (e) { return new Date(e.start) > now && evStatus(e) !== "past"; }).sort(function (a, b) { return new Date(a.start) - new Date(b.start); })[0]; }
+  function renderNextEvent() {
+    var strip = $("#nextEventStrip"); if (!strip) return;
+    var ev = nextOpenEvent(); if (!ev) { strip.innerHTML = ""; return; }
+    var diff = new Date(ev.start) - new Date();
+    var days = Math.floor(diff / 864e5), hours = Math.floor(diff % 864e5 / 36e5), mins = Math.floor(diff % 36e5 / 6e4);
+    strip.innerHTML = '<button type="button" class="next-event-btn" data-event="' + ev.id + '">' +
+      '<span class="next-event-tag">' + esc(t("nextEvent")) + "</span><strong>" + esc(L(ev, "title")) + "</strong>" +
+      '<span class="next-event-when">' + esc(L(ev, "when")) + " · " + esc(L(ev, "location")) + "</span>" +
+      '<span class="countdown">' + esc(t("startsIn")) + " " + days + " " + esc(t("daysWord")) + " · " + hours + " " + esc(t("hoursWord")) + " · " + mins + " " + esc(t("minsWord")) + "</span></button>";
+    bindEventButtons();
+  }
   function eventCard(ev) {
-    var reg = registrations[ev.id];
-    return '<article class="event-card reveal in">' +
-      '<div class="event-media"><img src="assets/img/' + ev.img + '.svg" alt="" loading="lazy" width="1200" height="900" decoding="async">' +
-      '<span class="event-status ' + evStatus(ev) + '">' + esc(statusLabel(evStatus(ev))) + "</span></div>" +
-      '<div class="event-body">' +
-      '<span class="program-tag tag-teal">' + esc(t(CAT_KEYS[ev.cat])) + "</span>" +
-      "<h3>" + esc(L(ev, "title")) + "</h3><p>" + esc(L(ev, "body")) + "</p>" +
-      '<ul class="event-meta"><li>' + esc(L(ev, "when")) + "</li><li>" + esc(L(ev, "location")) +
-      "</li><li>" + esc(L(ev, "format")) + "</li></ul>" +
-      (evStatus(ev) === "open" ? '<p class="seats-note">' + seatsLeft(ev) + " " + esc(t("seatsLeft")) + "</p>" : "") +
-      '<button class="btn btn-primary btn-pill" type="button" data-event="' + ev.id + '">' +
-        esc(t("eventDetails")) + "</button></div></article>";
+    var st = evStatus(ev);
+    return '<article class="event-card"><div class="event-cover ' + CAT_COLORS[ev.cat] + '"><span class="event-cover-cat">' + esc(t(CAT_KEYS[ev.cat])) + '</span><span class="event-cover-date">' + esc(fmtDay(ev.start)) + '</span><span class="event-status ' + st + '">' + esc(statusLabel(st)) + '</span></div>' +
+      '<div class="event-body"><h3>' + esc(L(ev, "title")) + '</h3><ul class="event-meta"><li>' + esc(L(ev, "when")) + '</li><li>' + esc(L(ev, "location")) + " · " + esc(L(ev, "format")) + '</li></ul>' +
+      (st === "open" || st === "registered" ? '<p class="seats-note">' + esc(seatsText(ev)) + " · " + esc(L(ev, "price")) + "</p>" : "") +
+      '<button class="btn btn-primary btn-pill" type="button" data-event="' + ev.id + '">' + esc(t("eventDetails")) + "</button></div></article>";
   }
   function renderEvents() {
-    var home = $("#homeEvents"), grid = $("#eventsGrid");
-    if (home) home.innerHTML = DATA.events.filter(function (e) { return evStatus(e) === "open" || e.status === "soon"; })
-      .sort(function (a, b) { return (evStatus(a) === "open" ? 0 : 1) - (evStatus(b) === "open" ? 0 : 1); })
-      .slice(0, 3).map(eventCard).join("");
-    if (!grid) { bindEventButtons(); return; }
-    var q = ($("#eventSearch") && $("#eventSearch").value || "").trim().toLowerCase();
-    var cat = grid.getAttribute("data-cat") || "all";
-    var rows = DATA.events.filter(function (ev) {
-      var hay = (ev.titleAr + " " + ev.titleEn + " " + ev.bodyAr + " " + ev.bodyEn).toLowerCase();
-      return (cat === "all" || ev.cat === cat) && (!q || hay.indexOf(q) !== -1);
-    });
-    grid.innerHTML = rows.map(eventCard).join("");
-    var empty = $("#eventsEmpty"); if (empty) empty.hidden = rows.length > 0;
-    bindEventButtons();
+    var home = $("#homeEvents"), grid = $("#eventsGrid"), past = $("#pastEventsGrid");
+    var upcoming = DATA.events.filter(function (e) { return evStatus(e) !== "past"; }).sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
+    if (home) home.innerHTML = upcoming.slice(0, 6).map(eventCard).join("");
+    $$("[data-count]").forEach(function (el) { var c = el.getAttribute("data-count"); el.textContent = c === "all" ? upcoming.length : upcoming.filter(function (e) { return e.cat === c; }).length; });
+    if (grid) {
+      var q = norm(($("#eventSearch") && $("#eventSearch").value) || "");
+      var cat = grid.getAttribute("data-cat") || "all";
+      var match = function (ev) { var hay = norm(ev.titleAr + " " + ev.titleEn + " " + ev.bodyAr + " " + ev.bodyEn + " " + ev.locationAr + " " + ev.locationEn); return (cat === "all" || ev.cat === cat) && (!q || q.split(" ").every(function (w) { return hay.indexOf(w) !== -1; })); };
+      var rows = upcoming.filter(match);
+      grid.innerHTML = rows.map(eventCard).join("");
+      var empty = $("#eventsEmpty"); if (empty) empty.hidden = rows.length > 0;
+      if (past) past.innerHTML = DATA.events.filter(function (e) { return evStatus(e) === "past"; }).filter(match).map(eventCard).join("");
+    }
+    bindEventButtons(); renderNextEvent();
   }
   function bindEventButtons() {
     $$("[data-event]").forEach(function (btn) {
@@ -218,16 +231,15 @@
     var reg = registrations[currentEvent.id];
     st.textContent = statusLabel(evStatus(currentEvent));
     st.className = "event-status " + evStatus(currentEvent);
-    var seatsEl = $("#modalSeats");
-    if (seatsEl) seatsEl.textContent = evStatus(currentEvent) === "open" || registrations[currentEvent.id]
-      ? seatsLeft(currentEvent) + " / " + currentEvent.seats : statusLabel(evStatus(currentEvent));
+    var seatsEl = $("#modalSeats"); if (seatsEl) seatsEl.textContent = seatsText(currentEvent);
   }
   function openEvent(id) {
     currentEvent = DATA.events.filter(function (e) { return e.id === id; })[0];
     if (!currentEvent) return;
     var modal = $("#eventModal"); if (!modal) { location.href = "programs.html?event=" + id; return; }
-    $("#modalImg").src = "assets/img/" + currentEvent.img + ".svg";
-    $("#modalTag").textContent = t(CAT_KEYS[currentEvent.cat]);
+    var cover = $("#modalCover"); if (cover) cover.className = "modal-cover " + CAT_COLORS[currentEvent.cat];
+    if ($("#modalCoverCat")) $("#modalCoverCat").textContent = t(CAT_KEYS[currentEvent.cat]);
+    if ($("#modalCoverDate")) $("#modalCoverDate").textContent = fmtDay(currentEvent.start);
     $("#modalTitle").textContent = L(currentEvent, "title");
     $("#modalBody").textContent = L(currentEvent, "body");
     $("#modalWhen").textContent = L(currentEvent, "when");
@@ -235,20 +247,24 @@
     $("#modalFormat").textContent = L(currentEvent, "format");
     $("#modalAudience").textContent = L(currentEvent, "audience");
     $("#modalHost").textContent = L(currentEvent, "host");
-    $("#modalSeats").textContent = evStatus(currentEvent) === "open" || registrations[currentEvent.id]
-      ? seatsLeft(currentEvent) + " / " + currentEvent.seats : statusLabel(evStatus(currentEvent));
+    $("#modalSeats").textContent = seatsText(currentEvent);
+    if ($("#modalPrice")) $("#modalPrice").textContent = L(currentEvent, "price");
+    if ($("#modalDeadline")) $("#modalDeadline").textContent = fmtDay(currentEvent.deadline) + " " + new Date(currentEvent.deadline).getFullYear();
+    if ($("#modalAgenda")) $("#modalAgenda").innerHTML = (currentEvent.agenda || []).map(function (a) { return '<li><time dir="ltr">' + esc(a.time) + "</time><span>" + esc(lang === "ar" ? a.ar : a.en) + "</span></li>"; }).join("");
     $("#modalLearn").innerHTML = (lang === "ar" ? currentEvent.learnAr : currentEvent.learnEn)
       .map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
     syncModalStatus();
     renderRegisterBox();
     modal.hidden = false;
     document.body.classList.add("modal-open");
+    try { history.replaceState(null, "", location.pathname + "?event=" + currentEvent.id); } catch (e) {}
     $("#modalClose").focus();
   }
   function closeEvent() {
     var modal = $("#eventModal"); if (!modal) return;
     modal.hidden = true;
     document.body.classList.remove("modal-open");
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
   }
   var modalClose = $("#modalClose");
   if (modalClose) {
@@ -257,38 +273,100 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeEvent(); });
   }
 
+  var copyBtn = $("#copyEventLink");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    if (!currentEvent) return;
+    var url = location.origin + location.pathname + "?event=" + currentEvent.id;
+    var done = function () { var n = $("#copyNote"); if (n) { n.textContent = t("linkCopied"); setTimeout(function () { n.textContent = ""; }, 2400); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done); else done();
+  });
+  var icsBtn = $("#addToCalendar");
+  if (icsBtn) icsBtn.addEventListener("click", function () {
+    if (!currentEvent) return;
+    var fmt = function (iso) { return iso.replace(/[-:]/g, "") + "00"; };
+    var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SPTS//Events//AR","BEGIN:VEVENT","UID:" + currentEvent.id + "@spts","DTSTART:" + fmt(currentEvent.start),"DTEND:" + fmt(currentEvent.end),"SUMMARY:" + L(currentEvent, "title"),"LOCATION:" + L(currentEvent, "location"),"DESCRIPTION:" + L(currentEvent, "body"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = currentEvent.id + ".ics"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  var openArticle = null;
+  function renderArticle(kind, item) {
+    var view = $("#articleView"); if (!view) return;
+    openArticle = { kind: kind, id: item.id };
+    var browse = kind === "resource" ? $("#resourcesBrowse") : $("#newsBrowse");
+    if (browse) browse.hidden = true;
+    var body = kind === "resource"
+      ? item.sections.map(function (sec) { return "<h3>" + esc(L(sec, "h")) + "</h3><p>" + esc(L(sec, "p")) + "</p>"; }).join("")
+      : (lang === "ar" ? item.contentAr : item.contentEn).map(function (par) { return "<p>" + esc(par) + "</p>"; }).join("");
+    view.innerHTML = '<button type="button" class="text-link back-link" id="articleBack"><span>' + esc(t("backToList")) + '</span></button>' +
+      '<p class="article-meta">' + esc(L(item, "date")) + " · " + esc(t("byOffice")) + " " + esc(L(item, "author")) + (item.mins ? " · " + item.mins + " " + esc(t("minsRead")) : "") + "</p>" +
+      "<h2>" + esc(L(item, "title")) + "</h2>" + '<p class="article-lead">' + esc(L(item, "body")) + "</p>" + body;
+    view.hidden = false;
+    $("#articleBack").addEventListener("click", function () {
+      view.hidden = true; openArticle = null; if (browse) browse.hidden = false;
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    try { history.replaceState(null, "", location.pathname + "?" + (kind === "resource" ? "guide" : "article") + "=" + item.id); } catch (e) {}
+    window.scrollTo({ top: 0 });
+  }
   function renderResources() {
     var grid = $("#resourcesGrid");
-    if (grid && DATA.resources) grid.innerHTML = DATA.resources.map(function (r) {
-      return '<article class="resource-item reveal in"><span class="program-tag tag-teal">' + esc(L(r, "tag")) +
-        "</span><h3>" + esc(L(r, "title")) + "</h3><p>" + esc(L(r, "body")) + '</p><a class="card-cta" href="' +
-        esc(r.href) + '">' + esc(t("readMore")) + ' <span class="arrow" aria-hidden="true">→</span></a></article>';
-    }).join("");
+    if (grid && DATA.resources) {
+      var q = norm(($("#resourceSearch") && $("#resourceSearch").value) || "");
+      var cat = grid.getAttribute("data-rcat") || "all";
+      var rows = DATA.resources.filter(function (r) {
+        var hay = norm(r.titleAr + " " + r.titleEn + " " + r.bodyAr + " " + r.bodyEn);
+        return (cat === "all" || r.cat === cat) && (!q || q.split(" ").every(function (w) { return hay.indexOf(w) !== -1; }));
+      });
+      grid.innerHTML = rows.map(function (r, i) {
+        return '<article class="ledger-row"><span class="index-num">' + (i + 1) + '</span><div class="ledger-main">' +
+          '<p class="ledger-meta">' + esc(L(r, "tag")) + " · " + esc(L(r, "date")) + " · " + r.mins + " " + esc(t("minsRead")) + "</p>" +
+          "<h3>" + esc(L(r, "title")) + "</h3><p>" + esc(L(r, "body")) + "</p>" +
+          '<button type="button" class="text-link" data-guide="' + r.id + '"><span>' + esc(t("readArticle")) + '</span><span class="arrow" aria-hidden="true">←</span></button></div></article>';
+      }).join("");
+      var empty = $("#resourcesEmpty"); if (empty) empty.hidden = rows.length > 0;
+      $$("[data-guide]").forEach(function (btn) { btn.addEventListener("click", function () {
+        var item = DATA.resources.filter(function (r) { return r.id === btn.getAttribute("data-guide"); })[0];
+        if (item) renderArticle("resource", item);
+      }); });
+    }
     var faq = $("#faqList");
     if (faq && DATA.faq) faq.innerHTML = DATA.faq.map(function (f) {
-      return '<details class="faq-item"><summary>' + esc(L(f, "q")) + "</summary><p>" + esc(L(f, "a")) + "</p></details>";
+      return '<details class="faq-item"><summary><span>' + esc(L(f, "q")) + '</span><span class="faq-plus" aria-hidden="true">+</span></summary><p>' + esc(L(f, "a")) + "</p></details>";
     }).join("");
   }
+  var resourceSearch = $("#resourceSearch");
+  if (resourceSearch) resourceSearch.addEventListener("input", renderResources);
+  $$(".res-chip").forEach(function (chip) { chip.addEventListener("click", function () {
+    $$(".res-chip").forEach(function (c) { c.classList.remove("active"); }); chip.classList.add("active");
+    var grid = $("#resourcesGrid"); if (grid) grid.setAttribute("data-rcat", chip.getAttribute("data-rcat"));
+    renderResources();
+  }); });
 
   /* ---------- news & documents ---------- */
   function renderNews() {
     var home = $("#homeNews"), grid = $("#newsGrid");
-    var card = function (n) {
-      return '<article class="news-card reveal in"><div class="event-media">' +
-        '<img src="assets/img/' + n.img + '.svg" alt="" loading="lazy" width="1200" height="900" decoding="async"></div>' +
-        '<div class="event-body"><span class="news-date">' + esc(L(n, "date")) + "</span>" +
-        "<h3>" + esc(L(n, "title")) + "</h3><p>" + esc(L(n, "body")) + "</p></div></article>";
+    var row = function (n) {
+      return '<article class="ledger-row news-row"><time class="ledger-date">' + esc(L(n, "date")) + '</time><div class="ledger-main">' +
+        "<h3>" + esc(L(n, "title")) + "</h3><p>" + esc(L(n, "body")) + "</p>" +
+        '<button type="button" class="text-link" data-article="' + n.id + '"><span>' + esc(t("readArticle")) + '</span><span class="arrow" aria-hidden="true">←</span></button></div></article>';
     };
-    if (home) home.innerHTML = DATA.news.slice(0, 3).map(card).join("");
-    if (grid) grid.innerHTML = DATA.news.map(card).join("");
+    if (home) home.innerHTML = DATA.news.slice(0, 3).map(row).join("");
+    if (grid) grid.innerHTML = DATA.news.map(row).join("");
+    $$("[data-article]").forEach(function (btn) { btn.addEventListener("click", function () {
+      var item = DATA.news.filter(function (n) { return n.id === btn.getAttribute("data-article"); })[0];
+      if (!item) return;
+      if ($("#articleView")) renderArticle("news", item); else location.href = "news.html?article=" + item.id;
+    }); });
     var empty = $("#newsEmpty"); if (empty) empty.hidden = DATA.news.length > 0;
   }
   function renderDocs() {
     var box = $("#docsRows"); if (!box) return;
     box.innerHTML = DATA.documents.map(function (d) {
-      return '<article class="archive-item"><time>' + esc(L(d, "date")) + '</time><div><h4>' +
-        esc(L(d, "title")) + '</h4><a class="card-cta" href="' + esc(d.href) + '">' +
-        esc(t("docOpen")) + ' <span class="arrow" aria-hidden="true">→</span></a></div></article>';
+      return '<details class="doc-item" id="doc-' + d.id + '"><summary><span><strong>' + esc(L(d, "title")) + '</strong><small>' + esc(L(d, "date")) + '</small></span><span class="faq-plus" aria-hidden="true">+</span></summary>' +
+        (lang === "ar" ? d.contentAr : d.contentEn).map(function (par) { return "<p>" + esc(par) + "</p>"; }).join("") + "</details>";
     }).join("");
     var empty = $("#docsEmpty"); if (empty) empty.hidden = DATA.documents.length > 0;
   }
@@ -302,9 +380,11 @@
       return !q || hay.indexOf(q) !== -1;
     });
     grid.innerHTML = rows.map(function (u) {
-      return '<article class="uni-card reveal in"><span class="program-tag tag-blue">' + esc(L(u, "region")) +
-        "</span><h3>" + esc(L(u, "name")) + "</h3><p class=\"uni-amb\">" + esc(L(u, "ambassador")) +
-        "</p><p>" + esc(L(u, "note")) + "</p></article>";
+      var subject = encodeURIComponent((lang === "ar" ? "تواصل مع " : "Contact: ") + L(u, "ambassador"));
+      return '<article class="ledger-row uni-row"><span class="ledger-region">' + esc(L(u, "region")) +
+        '</span><div class="ledger-main"><h3>' + esc(L(u, "name")) + '</h3><p class="uni-amb">' + esc(L(u, "ambassador")) +
+        "</p><p>" + esc(L(u, "note")) + '</p><a class="text-link" href="mailto:spts.sudan@gmail.com?subject=' + subject +
+        '"><span>' + esc(t("contactAmbassador")) + '</span><span class="arrow" aria-hidden="true">←</span></a></div></article>';
     }).join("");
     var empty = $("#dirEmpty"); if (empty) empty.hidden = rows.length > 0;
   }
@@ -324,8 +404,7 @@
     grid.innerHTML = DATA.team.map(function (m) {
       return '<article class="team-card reveal in"><span class="team-avatar avatar-' + m.color + '" aria-hidden="true">' +
         esc(initials(L(m, "name"))) + "</span><h3>" + esc(L(m, "name")) + '</h3>' +
-        '<p class="team-role">' + esc(L(m, "role")) + '</p><p class="team-uni">' + esc(L(m, "uni")) +
-        "</p><p>" + esc(L(m, "bio")) + "</p></article>";
+        '<p class="team-role">' + esc(L(m, "role")) + '</p><p class="team-uni">' + esc(L(m, "uni")) + (m.termAr ? " · " + esc(L(m, "term")) : "") + '</p><p class="team-bio">' + esc(L(m, "bio")) + "</p></article>";
     }).join("");
   }
 
@@ -353,7 +432,7 @@
     $("#cardName").textContent = member.application.name;
     $("#cardUni").textContent = member.application.university;
     $("#cardYear").textContent = t("year" + member.application.year);
-    $("#cardNumberValue").textContent = member.memberNo || "SPTS-000001";
+    $("#cardNumberValue").textContent = member.memberNo || "—";
   }
   function renderMembership() {
     if (!$("#memberPanel")) return;
@@ -361,8 +440,16 @@
     $("#signinBox").hidden = signed;
     $("#signedInBox").hidden = !signed;
     if (signed) $("#signedInName").textContent = member.signedIn;
-    $("#needSignin").hidden = signed || !!member.application;
-    $("#appForm").hidden = !!member.application;
+    $("#appForm").hidden = !signed || !!member.application;
+    var uniSel = $("#fUni");
+    if (uniSel && uniSel.tagName === "SELECT") {
+      var cur = uniSel.value;
+      uniSel.innerHTML = '<option value="">' + esc(t("uniSelectPh")) + "</option>" + DATA.universityNames.map(function (u) {
+        var v = lang === "ar" ? u.ar : u.en;
+        return '<option value="' + esc(v) + '">' + esc(v) + "</option>";
+      }).join("");
+      if (cur) uniSel.value = cur;
+    }
     if (!member.application && member.signedIn && $("#fName") && !$("#fName").value && member.pendingName) $("#fName").value = member.pendingName;
     $("#reviewBox").hidden = member.status !== "review";
     $("#cardBox").hidden = member.status !== "approved";
@@ -418,7 +505,7 @@
       e.preventDefault();
       var err = $("#appError");
       if (!member.signedIn) { err.textContent = t("needSignin"); err.hidden = false; return; }
-      var name = $("#fName").value.trim(), uni = $("#fUni").value.trim(), phone = $("#fPhone").value.trim();
+      var name = $("#fName").value.trim(), uni = $("#fUni").value, phone = $("#fPhone").value.trim();
       if (!name || !uni || !phone || !$("#fConsent").checked) {
         err.textContent = t("formIncomplete"); err.hidden = false; return;
       }
@@ -551,10 +638,10 @@
         kw: u.nameAr + " " + u.nameEn + " " + u.regionAr + " " + u.regionEn + " جامعه سفير university ambassador" });
     });
     DATA.news.forEach(function (n) {
-      items.push({ group: "news", label: L(n, "title"), href: "news.html", kw: n.titleAr + " " + n.titleEn + " اخبار news" });
+      items.push({ group: "news", label: L(n, "title"), sub: L(n, "date"), href: "news.html?article=" + n.id, kw: n.titleAr + " " + n.titleEn + " اخبار news" });
     });
     (DATA.resources || []).forEach(function (r) {
-      items.push({ group: "news", label: L(r, "title"), sub: L(r, "tag"), href: r.href,
+      items.push({ group: "news", label: L(r, "title"), sub: L(r, "tag"), href: "resources.html?guide=" + r.id,
         kw: r.titleAr + " " + r.titleEn + " " + r.bodyAr + " " + r.bodyEn + " موارد فرص resources" });
     });
     return items;
@@ -615,11 +702,11 @@
             return '<button type="button" class="suggest-item" data-recent="' + esc(r) + '"><strong>' + esc(r) + "</strong></button>";
           }).join("");
       } else {
-        var html = "", lastGroup = null;
+        var html = '<p class="search-count">' + rows.length + " " + esc(t("resultsCount")) + "</p>", lastGroup = null;
         rows.forEach(function (r, i) {
           if (r.group !== lastGroup) { html += '<p class="search-group">' + esc(t(GROUP_KEYS[r.group])) + "</p>"; lastGroup = r.group; }
-          html += '<a class="suggest-item" data-idx="' + i + '" href="' + esc(r.href) + '"><strong>' + esc(r.label) + "</strong>" +
-            (r.sub ? '<span class="suggest-tag">' + esc(r.sub) + "</span>" : "") + "</a>";
+          html += '<a class="suggest-item" data-idx="' + i + '" href="' + esc(r.href) + '"><span class="suggest-main"><strong>' + esc(r.label) + "</strong>" +
+            (r.sub ? "<small>" + esc(r.sub) + "</small>" : "") + '</span><span class="chev" aria-hidden="true">‹</span></a>';
         });
         box.innerHTML = html;
       }
@@ -765,6 +852,14 @@
   });
 
 
+  $$(".menu-link").forEach(function (a) {
+    var href = a.getAttribute("href") || "";
+    if (href.split("#")[0] === location.pathname.split("/").pop()) a.classList.add("active");
+  });
   applyLang(lang);
   if (params.get("event")) openEvent(params.get("event"));
+  if (params.get("guide")) { var g = DATA.resources.filter(function (r) { return r.id === params.get("guide"); })[0]; if (g) renderArticle("resource", g); }
+  if (params.get("article")) { var n = DATA.news.filter(function (x) { return x.id === params.get("article"); })[0]; if (n) renderArticle("news", n); }
+  if (params.get("doc")) { var docEl = $("#doc-" + params.get("doc")); if (docEl) { docEl.open = true; docEl.scrollIntoView(); } }
+  setInterval(renderNextEvent, 60000);
 })();

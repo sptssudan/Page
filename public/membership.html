@@ -12,17 +12,17 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218h">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261218i">
 </head>
 <body data-title-ar="العضوية — تجمع طلاب العلاج الطبيعي بالسودان" data-title-en="Membership — Sudanese Physical Therapy Students">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="SPTS">
-      <span class="brand-mark"><img src="assets/img/logo-emblem.svg" alt="" width="240" height="287"></span>
-      <span class="brand-text"><strong dir="ltr">SPTS</strong></span>
+    <a class="brand" href="index.html" aria-label="SPTS — Sudanese Physical Therapy Students">
+      <span class="spine-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong dir="ltr">SPTS</strong><small data-i18n="brandShort"></small></span>
     </a>
     <form class="header-search" id="headerSearch" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -34,46 +34,37 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
-      <a class="btn btn-primary btn-pill header-join" href="membership.html" data-cta="primary">انضم إلى التجمع</a>
-      <div class="menu-pill">
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
-          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-        <a class="avatar" id="accountBtn" href="membership.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
-      </div>
+      <a class="btn btn-primary btn-pill header-join" href="membership.html" data-cta="primary"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <a class="avatar" id="accountBtn" href="profile.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4"/></svg></a>
     </div>
   </div>
   <nav class="menu-panel" id="mainNav" aria-label="Main">
-    <div class="container mega-menu">
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaDiscover"></p>
-        <a class="mega-link" href="about.html"><strong data-i18n="navAbout"></strong></a>
-        <a class="mega-link" href="about.html#team"><strong data-i18n="navTeam"></strong></a>
-        <a class="mega-link" href="universities.html"><strong data-i18n="navDirectory"></strong></a>
+    <div class="container menu-grid">
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuGathering"></p>
+        <a class="menu-link" href="about.html"><span data-i18n="navAbout"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="about.html#team"><span data-i18n="navTeam"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="universities.html"><span data-i18n="navDirectory"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaGrow"></p>
-        <a class="mega-link" href="programs.html"><strong data-i18n="navPrograms"></strong></a>
-        <a class="mega-link" href="programs.html#events"><strong data-i18n="navEvents"></strong></a>
-        <a class="mega-link" href="news.html"><strong data-i18n="navArchive"></strong></a>
-        <a class="mega-link" href="resources.html"><strong data-i18n="navResources"></strong></a>
-        <a class="mega-link" href="resources.html#faq"><strong data-i18n="navFaq"></strong></a>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuLearn"></p>
+        <a class="menu-link" href="programs.html"><span data-i18n="navEvents"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="resources.html"><span data-i18n="navResources"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="news.html"><span data-i18n="navArchive"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <div class="mega-col">
-        <p class="mega-head" data-i18n="megaMember"></p>
-        <a class="mega-link" href="membership.html" data-cta="menu"><strong data-cta-label></strong></a>
-        <a class="mega-link" href="profile.html"><strong data-i18n="navProfile"></strong></a>
-        <a class="mega-link" href="elections.html"><strong data-i18n="navElections"></strong></a>
-        <a class="mega-link" href="partnerships.html"><strong data-i18n="navPartners"></strong></a>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuAccount"></p>
+        <a class="menu-link" href="membership.html" data-cta="menu"><span data-cta-label></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="profile.html"><span data-i18n="navProfile"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="resources.html#faq"><span data-i18n="navFaq"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
-      <a class="mega-feature" href="programs.html#events">
-        <img src="assets/img/lab-abaya-2026.svg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        <span class="mega-feature-copy"><small data-i18n="megaFeaturedTag"></small><strong data-i18n="megaFeaturedTitle"></strong></span>
-      </a>
-      <div class="mega-actions">
-        <a class="btn btn-primary btn-pill mega-join" href="membership.html" data-cta="primary"></a>
-        <a class="mega-action-link" href="profile.html" data-i18n="navProfile"></a>
-        <div class="lang-toggle mega-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
+      <div class="menu-col">
+        <p class="menu-head" data-i18n="menuConnect"></p>
+        <a class="menu-link" href="partnerships.html"><span data-i18n="navPartners"></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="menu-link" href="elections.html"><span data-i18n="navElections"></span><span class="chev" aria-hidden="true">‹</span></a>
       </div>
     </div>
   </nav>
@@ -91,143 +82,142 @@
         <input id="searchSheetInput" type="search" data-i18n-ph="headerSearchPh" autocomplete="off" aria-label="Search" aria-expanded="false" aria-controls="searchSheetSuggest">
       </form>
       <div class="search-sheet-suggest" id="searchSheetSuggest" hidden></div>
-      <p class="search-sheet-hint" data-i18n="searchHint"></p>
-      <div class="search-chips">
-        <a href="programs.html#events" data-i18n="navEvents"></a>
-        <a href="universities.html" data-i18n="navDirectory"></a>
-        <a href="membership.html" data-cta="menu"></a>
-        <a href="news.html" data-i18n="navArchive"></a>
-      </div>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container page-hero-grid">
+  <section class="page-hero"><div class="container">
+    <p class="hero-kicker"><span class="spine-mark small" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="memberEyebrow"></span></p>
+    <h1 data-i18n="whyJoinTitle"></h1>
+    <p class="page-hero-lead" data-i18n="memberLead"></p>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="benefit-ledger">
+      <article><span class="index-num">٠١</span><div><h3 data-i18n="benefit1t"></h3><p data-i18n="benefit1b"></p></div></article>
+      <article><span class="index-num">٠٢</span><div><h3 data-i18n="benefit2t"></h3><p data-i18n="benefit2b"></p></div></article>
+      <article><span class="index-num">٠٣</span><div><h3 data-i18n="benefit3t"></h3><p data-i18n="benefit3b"></p></div></article>
+      <article><span class="index-num">٠٤</span><div><h3 data-i18n="benefit4t"></h3><p data-i18n="benefit4b"></p></div></article>
+    </div>
+    <dl class="fact-row">
+      <div><dt data-i18n="eligibilityTitle"></dt><dd data-i18n="eligibilityBody"></dd></div>
+      <div><dt data-i18n="feeTitle"></dt><dd data-i18n="feeBody"></dd></div>
+      <div><dt data-i18n="reviewTitle"></dt><dd data-i18n="reviewBody"></dd></div>
+    </dl>
+    <div class="member-grid">
       <div>
-        <p class="eyebrow" data-i18n="memberEyebrow"></p>
-        <h1 data-i18n="pageMembershipTitle"></h1>
-        <p class="page-hero-lead" data-i18n="pageMembershipLead"></p>
+        <ol class="join-steps vertical">
+          <li><strong>1</strong><div><h3 data-i18n="step1t"></h3><p data-i18n="step1b"></p></div></li>
+          <li><strong>2</strong><div><h3 data-i18n="step2t"></h3><p data-i18n="step2b"></p></div></li>
+          <li><strong>3</strong><div><h3 data-i18n="step3t"></h3><p data-i18n="step3b"></p></div></li>
+          <li><strong>4</strong><div><h3 data-i18n="step4t"></h3><p data-i18n="step4b"></p></div></li>
+        </ol>
+        <ol class="timeline">
+          <li><span data-i18n="statusTimeline1"></span></li>
+          <li><span data-i18n="statusTimeline2"></span></li>
+          <li><span data-i18n="statusTimeline3"></span></li>
+        </ol>
       </div>
-    </div>
-  </section>
-  <section class="section membership-section">
-    <div class="container">
-      <div class="member-grid">
-        <div class="reveal">
-          <ol class="steps">
-            <li><span>1</span><div><h3 data-i18n="step1t"></h3><p data-i18n="step1b"></p></div></li>
-            <li><span>2</span><div><h3 data-i18n="step2t"></h3><p data-i18n="step2b"></p></div></li>
-            <li><span>3</span><div><h3 data-i18n="step3t"></h3><p data-i18n="step3b"></p></div></li>
-            <li><span>4</span><div><h3 data-i18n="step4t"></h3><p data-i18n="step4b"></p></div></li>
-            <li><span>5</span><div><h3 data-i18n="step5t"></h3><p data-i18n="step5b"></p></div></li>
-          </ol>
-          <ol class="timeline">
-            <li><span data-i18n="statusTimeline1"></span></li>
-            <li><span data-i18n="statusTimeline2"></span></li>
-            <li><span data-i18n="statusTimeline3"></span></li>
-          </ol>
-        </div>
-        <div class="member-panel reveal" id="memberPanel">
-          <div class="member-notice"><strong data-i18n="memberNoticeTitle"></strong><span data-i18n="memberNoticeBody"></span></div>
-          <div id="signinBox">
-            <h3 data-i18n="signinTitle"></h3>
-            <button class="btn btn-primary btn-pill btn-block" id="googleBtn" type="button">
-              <span dir="ltr">Continue with Google</span><small data-i18n="googleBtn"></small></button>
-            <button class="btn btn-secondary btn-pill btn-block" id="emailToggle" type="button" aria-expanded="false">
-              <span dir="ltr">Continue with Email</span><small data-i18n="emailBtn"></small></button>
-            <form id="emailForm" hidden>
-              <label><span data-i18n="emailLabel"></span>
-                <input id="emailInput" type="email" required data-i18n-ph="emailPh" dir="ltr" autocomplete="email"></label>
-              <button class="btn btn-primary btn-pill" type="submit" data-i18n="sendCode"></button>
-            </form>
-            <form id="codeForm" hidden>
-              <label><span data-i18n="codeLabel"></span>
-                <input id="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" required></label>
-              <p class="hint" id="codeHint" data-i18n="codeHint"></p>
-              <button class="btn btn-primary btn-pill" type="submit" data-i18n="verifyCode"></button>
-            </form>
-            <p class="form-error" id="signinError" role="alert" hidden></p>
-          </div>
-          <div class="signed-in" id="signedInBox" hidden>
-            <p><span data-i18n="signedInAs"></span> <strong id="signedInName" dir="ltr"></strong></p>
-            <button class="btn btn-secondary btn-pill btn-small" id="signOutBtn" type="button" data-i18n="signOut"></button>
-          </div>
-          <hr>
-          <form id="appForm" novalidate>
-            <h3 data-i18n="formTitle"></h3>
-            <p class="hint" id="needSignin" data-i18n="needSignin"></p>
-            <label><span data-i18n="fName"></span>
-              <input id="fName" type="text" required data-i18n-ph="fNamePh" autocomplete="name"></label>
-            <label><span data-i18n="fUni"></span>
-              <input id="fUni" type="text" required data-i18n-ph="fUniPh"></label>
-            <div class="form-row">
-              <label><span data-i18n="fYear"></span>
-                <select id="fYear" required>
-                  <option value="1" data-i18n="year1"></option><option value="2" data-i18n="year2"></option>
-                  <option value="3" data-i18n="year3"></option><option value="4" data-i18n="year4"></option>
-                  <option value="5" data-i18n="year5"></option><option value="6" data-i18n="year6"></option>
-                </select></label>
-              <label><span data-i18n="fPhone"></span>
-                <input id="fPhone" type="tel" required data-i18n-ph="fPhonePh" dir="ltr" autocomplete="tel"></label>
-            </div>
-            <label class="consent"><input id="fConsent" type="checkbox" required><span data-i18n="fConsent"></span></label>
-            <button class="btn btn-primary btn-pill btn-block" type="submit" data-i18n="submitApp"></button>
-            <p class="form-error" id="appError" role="alert" hidden></p>
+      <div class="member-panel" id="memberPanel">
+        <div id="signinBox">
+          <h3 data-i18n="signinTitle"></h3>
+          <p class="hint" data-i18n="stepSigninFirst"></p>
+          <button class="btn btn-provider btn-pill btn-block" id="googleBtn" type="button"><svg class="provider-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg><span dir="ltr">Continue with Google</span></button>
+          <button class="btn btn-provider btn-pill btn-block" id="emailToggle" type="button" aria-expanded="false"><svg class="provider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span dir="ltr">Continue with Email</span></button>
+          <form id="emailForm" hidden>
+            <label><span data-i18n="emailLabel"></span>
+              <input id="emailInput" type="email" required data-i18n-ph="emailPh" dir="ltr" autocomplete="email"></label>
+            <button class="btn btn-primary btn-pill" type="submit" data-i18n="sendCode"></button>
           </form>
-          <div class="status-panel" id="reviewBox" hidden>
-            <span class="status-label" data-i18n="statusReview"></span>
-            <p data-i18n="statusReviewBody"></p>
-            <p class="app-ref"><span data-i18n="appRef"></span>: <strong dir="ltr" id="appRefValue"></strong></p>
-            <p class="hint" data-i18n="checkStatusHint"></p>
-            <button class="btn btn-primary btn-pill" id="approveBtn" type="button" data-i18n="simulateApproval"></button>
-          </div>
-          <div id="cardBox" hidden>
-            <span class="status-label approved" data-i18n="statusApproved"></span>
-            <p class="approved-body" data-i18n="approvedBody"></p>
-            <div class="member-number-block">
-              <span data-i18n="cardNumber"></span>
-              <strong dir="ltr" id="cardNumberValue">SPTS-000001</strong>
-              <p><span id="cardName">—</span> · <span id="cardUni">—</span> · <span id="cardYear">—</span></p>
-            </div>
-          </div>
-              <p class="card-name" id="cardName">—</p>
-              <p class="card-meta"><span id="cardUni">—</span> · <span id="cardYear">—</span></p>
-              <div class="card-bottom"><span data-i18n="cardNumber"></span>
-                <strong dir="ltr" id="cardNumberValue">SPTS-000001</strong></div>
-            </div>
-          </div>
-          <p class="visually-hidden" aria-live="polite" id="liveStatus"></p>
+          <form id="codeForm" hidden>
+            <label><span data-i18n="codeLabel"></span>
+              <input id="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" required></label>
+            <p class="hint" id="codeHint" data-i18n="codeHint"></p>
+            <button class="btn btn-primary btn-pill" type="submit" data-i18n="verifyCode"></button>
+          </form>
+          <p class="form-error" id="signinError" role="alert" hidden></p>
         </div>
+        <div class="signed-in" id="signedInBox" hidden>
+          <p><span data-i18n="signedInAs"></span> <strong id="signedInName" dir="ltr"></strong></p>
+          <button class="btn btn-secondary btn-pill btn-small" id="signOutBtn" type="button" data-i18n="signOut"></button>
+        </div>
+        <form id="appForm" novalidate hidden>
+          <h3 data-i18n="formTitle"></h3>
+          <label><span data-i18n="fName"></span>
+            <input id="fName" type="text" required data-i18n-ph="fNamePh" autocomplete="name"></label>
+          <label><span data-i18n="fUni"></span>
+            <select id="fUni" required></select></label>
+          <div class="form-row">
+            <label><span data-i18n="fYear"></span>
+              <select id="fYear" required>
+                <option value="1" data-i18n="year1"></option><option value="2" data-i18n="year2"></option>
+                <option value="3" data-i18n="year3"></option><option value="4" data-i18n="year4"></option>
+                <option value="5" data-i18n="year5"></option><option value="6" data-i18n="year6"></option>
+              </select></label>
+            <label><span data-i18n="fPhone"></span>
+              <input id="fPhone" type="tel" required data-i18n-ph="fPhonePh" dir="ltr" autocomplete="tel"></label>
+          </div>
+          <p class="hint" data-i18n="privacyNote"></p>
+          <label class="consent"><input id="fConsent" type="checkbox" required><span data-i18n="fConsent"></span></label>
+          <p><a class="text-link" href="news.html?doc=bylaws" data-i18n="bylawsLink"></a></p>
+          <button class="btn btn-primary btn-pill btn-block" type="submit" data-i18n="submitApp"></button>
+          <p class="form-error" id="appError" role="alert" hidden></p>
+        </form>
+        <div class="status-panel" id="reviewBox" hidden>
+          <span class="status-label" data-i18n="statusReview"></span>
+          <p data-i18n="statusReviewBody"></p>
+          <p class="app-ref"><span data-i18n="appRef"></span>: <strong dir="ltr" id="appRefValue"></strong></p>
+          <p class="hint" data-i18n="checkStatusHint"></p>
+          <button class="btn btn-primary btn-pill" id="approveBtn" type="button" data-i18n="simulateApproval"></button>
+        </div>
+        <div id="cardBox" hidden>
+          <span class="status-label approved" data-i18n="statusApproved"></span>
+          <p class="approved-body" data-i18n="approvedBody"></p>
+          <div class="member-number-block">
+            <span data-i18n="cardNumber"></span>
+            <strong dir="ltr" id="cardNumberValue">—</strong>
+            <p><span id="cardName">—</span> · <span id="cardUni">—</span> · <span id="cardYear">—</span></p>
+          </div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="liveStatus"></p>
       </div>
     </div>
-  </section>
-
+  </div></section>
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-grid">
+  <div class="container footer-top">
     <div class="footer-brand">
-      <img src="assets/img/logo-emblem.svg" alt="" width="240" height="287" loading="lazy">
+      <span class="spine-mark light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <div><strong data-i18n="brandPrimary"></strong><span data-i18n="brandSecondary"></span></div>
     </div>
+    <p class="footer-manifesto" data-i18n="footerNote"></p>
+  </div>
+  <div class="container footer-grid">
     <nav aria-label="Footer">
       <a href="about.html" data-i18n="navAbout"></a>
-      <a href="programs.html" data-i18n="navPrograms"></a>
+      <a href="programs.html" data-i18n="navEvents"></a>
       <a href="universities.html" data-i18n="navDirectory"></a>
+      <a href="resources.html" data-i18n="navResources"></a>
+    </nav>
+    <nav aria-label="Footer 2">
       <a href="membership.html" data-cta="menu"></a>
       <a href="news.html" data-i18n="navArchive"></a>
-      <a href="resources.html" data-i18n="navResources"></a>
       <a href="partnerships.html" data-i18n="navPartners"></a>
       <a href="elections.html" data-i18n="navElections"></a>
     </nav>
-    <div><span data-i18n="footerContact"></span>
-      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a></div>
+    <div class="footer-contact"><span data-i18n="footerContact"></span>
+      <a href="mailto:spts.sudan@gmail.com" dir="ltr">spts.sudan@gmail.com</a>
+      <a href="privacy.html" data-i18n="privacyTitle"></a>
+      <a href="privacy.html#terms" data-i18n="termsTitle"></a>
+    </div>
   </div>
-  <div class="container footer-bottom"><div class="lang-toggle footer-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div><p data-i18n="footerNote"></p></div>
+  <div class="container footer-bottom">
+    <p data-i18n="copyrightLine"></p>
+    <div class="lang-toggle footer-lang" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en">EN</button></div>
+  </div>
 </footer>
-<script src="assets/js/content.js?v=20261218h"></script>
-<script src="assets/js/app.js?v=20261218h"></script>
+<script src="assets/js/content.js?v=20261218i"></script>
+<script src="assets/js/app.js?v=20261218i"></script>
 </body>
 </html>

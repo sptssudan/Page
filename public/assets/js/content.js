@@ -7,43 +7,43 @@ window.SPTS_DATA = {
   /* Leadership team */
   team: [
     { nameAr:"أحمد محمد الأمين", nameEn:"Ahmed Mohamed Elamin", roleAr:"الرئيس", roleEn:"President",
-      uniAr:"جامعة الخرطوم — السنة الخامسة", uniEn:"University of Khartoum — Fifth year", color:"teal",
+      uniAr:"جامعة الخرطوم — السنة الخامسة", uniEn:"University of Khartoum — Fifth year", color:"teal", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"يقود عمل التجمع العام ويمثّله أمام الطلاب والجهات، ويشرف على تنفيذ خطط المكاتب.",
       bioEn:"Leads the gathering's overall work, represents it to students and institutions, and oversees office plans." },
     { nameAr:"سارة عبد الرحمن خليل", nameEn:"Sara Abdelrahman Khalil", roleAr:"نائب الرئيس", roleEn:"Vice President",
-      uniAr:"جامعة الجزيرة — السنة الرابعة", uniEn:"University of Gezira — Fourth year", color:"blue",
+      uniAr:"جامعة الجزيرة — السنة الرابعة", uniEn:"University of Gezira — Fourth year", color:"blue", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"تنسّق بين المكاتب وتتابع تنفيذ القرارات، وتنوب عن الرئيس في إدارة الاجتماعات.",
       bioEn:"Coordinates between offices, follows up decisions, and deputises for the president in meetings." },
     { nameAr:"خالد عمر حسن", nameEn:"Khalid Omar Hassan", roleAr:"الأمين العام", roleEn:"Secretary General",
-      uniAr:"جامعة النيلين — السنة الرابعة", uniEn:"Al Neelain University — Fourth year", color:"gold",
+      uniAr:"جامعة النيلين — السنة الرابعة", uniEn:"Al Neelain University — Fourth year", color:"gold", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"مسؤول عن اللوائح والمحاضر والمراسلات الرسمية وحفظ سجلات التجمع وقراراته.",
       bioEn:"Responsible for bylaws, minutes, official correspondence, and the gathering's records." },
     { nameAr:"مريم الطيب عبد الله", nameEn:"Mariam Eltayeb Abdalla", roleAr:"مسؤولة العضوية", roleEn:"Head of Membership",
-      uniAr:"جامعة أم درمان الإسلامية — السنة الثالثة", uniEn:"Omdurman Islamic University — Third year", color:"coral",
+      uniAr:"جامعة أم درمان الإسلامية — السنة الثالثة", uniEn:"Omdurman Islamic University — Third year", color:"coral", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"تشرف على طلبات العضوية ومراجعتها وإصدار أرقام العضوية.",
       bioEn:"Oversees membership applications, review, member numbers." },
     { nameAr:"يوسف إبراهيم آدم", nameEn:"Yusuf Ibrahim Adam", roleAr:"مسؤول البرامج والتدريب", roleEn:"Head of Programs & Training",
-      uniAr:"جامعة البحر الأحمر — السنة الرابعة", uniEn:"Red Sea University — Fourth year", color:"teal",
+      uniAr:"جامعة البحر الأحمر — السنة الرابعة", uniEn:"Red Sea University — Fourth year", color:"teal", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"يخطط للورش والأنشطة المهنية وبرامج تطوير المهارات السريرية والبحثية للطلاب.",
       bioEn:"Plans workshops, professional activities, and clinical and research skills programmes." },
     { nameAr:"نور الهدى سامي", nameEn:"Nour Elhuda Sami", roleAr:"مسؤولة المكتب الإعلامي", roleEn:"Head of Media Office",
-      uniAr:"جامعة السودان للعلوم والتكنولوجيا — السنة الثالثة", uniEn:"Sudan University of Science and Technology — Third year", color:"blue",
+      uniAr:"جامعة السودان للعلوم والتكنولوجيا — السنة الثالثة", uniEn:"Sudan University of Science and Technology — Third year", color:"blue", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"تدير أخبار التجمع وفعالياته ومحتواه وهويته البصرية والتواصل العام.",
       bioEn:"Manages news, events coverage, content, visual identity, and public communication." },
     { nameAr:"عبد الله حسن موسى", nameEn:"Abdalla Hassan Musa", roleAr:"مسؤول الشراكات", roleEn:"Head of Partnerships",
-      uniAr:"جامعة شندي — السنة الخامسة", uniEn:"University of Shendi — Fifth year", color:"gold",
+      uniAr:"جامعة شندي — السنة الخامسة", uniEn:"University of Shendi — Fifth year", color:"gold", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"يبني علاقات التجمع مع المجموعات الطلابية والجهات التعليمية والمهنية داخل السودان وخارجه.",
       bioEn:"Builds relationships with student groups and educational and professional institutions in Sudan and abroad." },
     { nameAr:"فاطمة الزهراء علي", nameEn:"Fatima Alzahra Ali", roleAr:"مسؤولة المالية", roleEn:"Head of Finance",
-      uniAr:"جامعة كسلا — السنة الرابعة", uniEn:"University of Kassala — Fourth year", color:"coral",
+      uniAr:"جامعة كسلا — السنة الرابعة", uniEn:"University of Kassala — Fourth year", color:"coral", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"تتابع ميزانية التجمع ومصروفات الأنشطة وتقارير الشفافية المالية للأعضاء.",
       bioEn:"Tracks the gathering's budget, activity spending, and financial transparency reports." },
     { nameAr:"محمد الطاهر إدريس", nameEn:"Mohamed Eltahir Idris", roleAr:"منسّق سفراء الجامعات", roleEn:"University Ambassadors Coordinator",
-      uniAr:"جامعة كردفان — السنة الرابعة", uniEn:"University of Kordofan — Fourth year", color:"teal",
+      uniAr:"جامعة كردفان — السنة الرابعة", uniEn:"University of Kordofan — Fourth year", color:"teal", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"ينسّق عمل سفراء الجامعات ويربطهم بالمكتب التنفيذي ويتابع احتياجات الطلاب في كل جامعة.",
       bioEn:"Coordinates university ambassadors, links them to the executive office, and follows student needs in each university." },
     { nameAr:"ريم خالد النور", nameEn:"Reem Khalid Elnour", roleAr:"مسؤولة البحث العلمي", roleEn:"Head of Research",
-      uniAr:"جامعة الخرطوم — السنة الرابعة", uniEn:"University of Khartoum — Fourth year", color:"blue",
+      uniAr:"جامعة الخرطوم — السنة الرابعة", uniEn:"University of Khartoum — Fourth year", color:"blue", termAr:"دورة 2026–2027", termEn:"2026–2027 term",
       bioAr:"تشجع البحث الطلابي وتنظم لقاءات قراءة الأبحاث ومسابقات الملصقات العلمية.",
       bioEn:"Promotes student research, journal clubs, and scientific poster competitions." },
   ],
@@ -76,52 +76,54 @@ window.SPTS_DATA = {
       noteAr:"ربط الطلاب السودانيين في الخارج بالتجمع", noteEn:"Connecting Sudanese students abroad with SPTS" },
   ],
 
+  universityNames: [{ar:"جامعة الخرطوم",en:"University of Khartoum"},{ar:"جامعة الجزيرة",en:"University of Gezira"},{ar:"جامعة النيلين",en:"Al Neelain University"},{ar:"جامعة أم درمان الإسلامية",en:"Omdurman Islamic University"},{ar:"جامعة السودان للعلوم والتكنولوجيا",en:"Sudan University of Science and Technology"},{ar:"جامعة البحر الأحمر",en:"Red Sea University"},{ar:"جامعة شندي",en:"University of Shendi"},{ar:"جامعة كسلا",en:"University of Kassala"},{ar:"جامعة كردفان",en:"University of Kordofan"},{ar:"جامعة نيالا",en:"University of Nyala"},{ar:"جامعة القضارف",en:"University of Gedaref"},{ar:"جامعة دنقلا",en:"University of Dongola"},{ar:"كلية أخرى في السودان",en:"Another college in Sudan"},{ar:"طالب سوداني في الخارج",en:"Sudanese student abroad"}],
+
   /* Events & programmes */
   events: [
-    { id:"clinical-skills", cat:"clinical", formatAr:"حضوري", formatEn:"In person",
-      whenAr:"موسم الشتاء", whenEn:"Winter season", audienceAr:"طلاب السنوات السريرية", audienceEn:"Clinical-year students",
+    { id:"clinical-skills", start:"2027-01-16T09:00", end:"2027-01-16T15:00", deadline:"2027-01-12", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"09:00",ar:"الاستقبال وتقسيم المجموعات",en:"Welcome and group allocation"},{time:"09:30",ar:"التقييم العضلي الهيكلي: عرض وتطبيق",en:"Musculoskeletal assessment: demo and practice"},{time:"11:30",ar:"اختيار التمارين وتدرّجها بدراسات حالة",en:"Exercise selection and progression with cases"},{time:"13:30",ar:"التوثيق وقياس النتائج + أسئلة",en:"Documentation, outcome measures and Q&A"}], cat:"clinical", formatAr:"حضوري", formatEn:"In person",
+      whenAr:"السبت 16 يناير 2027 · 9 صباحاً – 3 عصراً", whenEn:"Saturday 16 January 2027 · 9:00–15:00", audienceAr:"طلاب السنوات السريرية", audienceEn:"Clinical-year students",
        locationAr:"الخرطوم — مركز التأهيل الجامعي", locationEn:"Khartoum — University Rehabilitation Centre", hostAr:"مكتب البرامج والتدريب", hostEn:"Programmes & Training Office", seats:40, taken:32, learnAr:["تقييم سريري منهجي خطوة بخطوة","اختيار التمارين العلاجية وتدرّجها","توثيق الجلسات وقياس النتائج"], learnEn:["Systematic clinical assessment, step by step","Selecting and progressing therapeutic exercise","Session documentation and outcome measures"], status:"open", img:"lab-abaya-2026",
-      titleAr:"ملتقى المهارات السريرية في العلاج الطبيعي", titleEn:"Clinical Skills Forum in Physical Therapy",
+      titleAr:"ملتقى المهارات السريرية في في السودان", titleEn:"Clinical Skills Forum in Physical Therapy",
       bodyAr:"يوم تدريبي مكثف في التقييم العضلي الهيكلي، واختيار التمارين العلاجية، وتوثيق الجلسات، بإشراف ممارسين وخبراء.",
       bodyEn:"An intensive training day on musculoskeletal assessment, therapeutic exercise selection, and session documentation, led by practitioners." },
-    { id:"research-start", cat:"research", formatAr:"افتراضي", formatEn:"Virtual",
-      whenAr:"موسم الشتاء", whenEn:"Winter season", audienceAr:"جميع الطلاب", audienceEn:"All students",
+    { id:"research-start", start:"2027-01-23T18:00", end:"2027-01-23T20:00", deadline:"2027-01-21", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"18:00",ar:"من الفكرة إلى سؤال بحث",en:"From idea to research question"},{time:"18:40",ar:"مراجعة الأدبيات بأدوات مجانية",en:"Literature review with free tools"},{time:"19:20",ar:"المنهجية وحجم العينة",en:"Methodology and sample size"},{time:"19:45",ar:"أسئلة وخطوتك التالية",en:"Q&A and your next step"}], cat:"research", formatAr:"افتراضي", formatEn:"Virtual",
+      whenAr:"السبت 23 يناير 2027 · 6 – 8 مساءً", whenEn:"Saturday 23 January 2027 · 18:00–20:00", audienceAr:"جميع الطلاب", audienceEn:"All students",
        locationAr:"عبر الإنترنت", locationEn:"Online", hostAr:"مكتب البحث العلمي", hostEn:"Research Office", seats:120, taken:86, learnAr:["صياغة سؤال بحث قابل للإجابة","مراجعة الأدبيات بأدوات عملية","اختيار المنهجية وحجم العينة"], learnEn:["Framing an answerable research question","Literature review with practical tools","Choosing methodology and sample size"], status:"open", img:"lab-abaya-2026",
       titleAr:"كيف تبدأ بحثك العلمي الأول؟", titleEn:"How to Start Your First Research Project",
       bodyAr:"ورشة عملية في صياغة سؤال البحث، ومراجعة الأدبيات، واختيار منهجية مناسبة لمشاريع التخرج والأبحاث الطلابية.",
       bodyEn:"A practical workshop on research questions, literature review, and choosing a methodology for graduation and student research." },
-    { id:"community-health", cat:"community", formatAr:"حضوري", formatEn:"In person",
-      whenAr:"موسم الربيع", whenEn:"Spring season", audienceAr:"جميع الطلاب", audienceEn:"All students",
+    { id:"community-health", start:"2026-11-14T08:00", end:"2026-11-14T12:00", deadline:"2026-11-10", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"08:00",ar:"التجمع وتوزيع الفرق",en:"Gathering and team allocation"},{time:"08:30",ar:"جولة توعية في الحي",en:"Neighbourhood awareness round"},{time:"10:30",ar:"فحص وفرز آلام الظهر",en:"Back-pain screening"},{time:"11:30",ar:"حصاد اليوم والتقارير",en:"Day review and reporting"}], cat:"community", formatAr:"حضوري", formatEn:"In person",
+      whenAr:"السبت 14 نوفمبر 2026 · 8 صباحاً – 12 ظهراً", whenEn:"Saturday 14 November 2026 · 08:00–12:00", audienceAr:"جميع الطلاب", audienceEn:"All students",
        locationAr:"أحياء الخرطوم وأم درمان", locationEn:"Khartoum & Omdurman neighbourhoods", hostAr:"فرق سفراء الجامعات", hostEn:"University Ambassador Teams", seats:60, taken:44, learnAr:["تصميم رسائل توعية بلغة بسيطة","فحص وفرز آلام الظهر في المجتمع","قيادة نشاط ميداني مع فريق"], learnEn:["Designing awareness messages in plain language","Community back-pain screening","Leading a field activity with a team"], status:"past", img:"campus-abaya-2026",
       titleAr:"حملة صحة المجتمع والحركة", titleEn:"Community Health & Movement Campaign",
       bodyAr:"أنشطة توعية مجتمعية حول آلام الظهر، والنشاط البدني، والوقاية من الإصابات، يقودها طلاب التجمع وسفراء الجامعات.",
       bodyEn:"Community awareness activities on back pain, physical activity, and injury prevention, led by SPTS students and ambassadors." },
-    { id:"leadership-school", cat:"leadership", formatAr:"مدمج", formatEn:"Hybrid",
-      whenAr:"موسم الربيع", whenEn:"Spring season", audienceAr:"الأعضاء النشطون", audienceEn:"Active members",
+    { id:"leadership-school", start:"2027-02-06T10:00", end:"2027-02-06T14:00", deadline:"2027-01-30", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"10:00",ar:"قيادة فريق طلابي",en:"Leading a student team"},{time:"11:00",ar:"تخطيط مشروع من الفكرة للتنفيذ",en:"Planning a project end to end"},{time:"12:30",ar:"التواصل المهني والشراكات",en:"Professional communication"},{time:"13:30",ar:"عروض الفرق والختام",en:"Team pitches and close"}], cat:"leadership", formatAr:"مدمج", formatEn:"Hybrid",
+      whenAr:"السبت 6 فبراير 2027 · 10 صباحاً – 2 ظهراً", whenEn:"Saturday 6 February 2027 · 10:00–14:00", audienceAr:"الأعضاء النشطون", audienceEn:"Active members",
        locationAr:"الخرطوم + عبر الإنترنت", locationEn:"Khartoum + Online", hostAr:"المكتب التنفيذي", hostEn:"Executive Office", seats:30, taken:0, learnAr:["إدارة فريق وتوزيع الأدوار","تخطيط مشروع من الفكرة للتنفيذ","تواصل مهني وشراكات"], learnEn:["Managing a team and assigning roles","Planning a project from idea to delivery","Professional communication and partnerships"], status:"soon", img:"campus-abaya-2026",
-      titleAr:"مدرسة القيادة الطلابية", titleEn:"Student Leadership School",
+      titleAr:"مدرسة نحن طلاب الطلابية", titleEn:"Student Leadership School",
       bodyAr:"برنامج قيادي في إدارة الفرق، وتخطيط المشاريع، والتواصل المهني، لبناء جيل جديد من قادة التجمع والمكاتب.",
       bodyEn:"A leadership programme in team management, project planning, and professional communication for the next generation of SPTS leaders." },
-    { id:"ambassador-training", cat:"leadership", formatAr:"افتراضي", formatEn:"Virtual",
-      whenAr:"موسم الصيف", whenEn:"Summer season", audienceAr:"سفراء الجامعات", audienceEn:"University ambassadors",
+    { id:"ambassador-training", start:"2027-01-30T17:00", end:"2027-01-30T19:30", deadline:"2027-01-25", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"17:00",ar:"دور السفير ومسؤولياته",en:"The ambassador role"},{time:"17:45",ar:"مراجعة طلبات العضوية",en:"Reviewing membership applications"},{time:"18:30",ar:"تنظيم نشاط محلي",en:"Organising a local activity"},{time:"19:00",ar:"أسئلة وخطة الموسم",en:"Q&A and season plan"}], cat:"leadership", formatAr:"افتراضي", formatEn:"Virtual",
+      whenAr:"السبت 30 يناير 2027 · 5 – 7:30 مساءً", whenEn:"Saturday 30 January 2027 · 17:00–19:30", audienceAr:"سفراء الجامعات", audienceEn:"University ambassadors",
        locationAr:"عبر الإنترنت", locationEn:"Online", hostAr:"منسّق سفراء الجامعات", hostEn:"Ambassadors Coordinator", seats:50, taken:50, learnAr:["إدارة فريق وتوزيع الأدوار","تخطيط مشروع من الفكرة للتنفيذ","تواصل مهني وشراكات"], learnEn:["Managing a team and assigning roles","Planning a project from idea to delivery","Professional communication and partnerships"], status:"full", img:"campus-abaya-2026",
       titleAr:"تدريب سفراء الجامعات", titleEn:"University Ambassadors Training",
       bodyAr:"تأهيل السفراء الجدد في مراجعة العضوية، وتنظيم الأنشطة المحلية، وتمثيل التجمع داخل جامعاتهم.",
       bodyEn:"Preparing new ambassadors in membership review, local activity organisation, and representing SPTS in their universities." },
-    { id:"neuro-rehab", cat:"clinical", formatAr:"افتراضي", formatEn:"Virtual",
-      whenAr:"موسم الصيف", whenEn:"Summer season", audienceAr:"طلاب السنوات السريرية", audienceEn:"Clinical-year students",
+    { id:"neuro-rehab", start:"2027-02-13T18:00", end:"2027-02-13T20:00", deadline:"2027-02-10", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"18:00",ar:"تقييم الجلطة وإصابات الحبل الشوكي",en:"Assessing stroke and spinal cord injury"},{time:"18:50",ar:"مبادئ التأهيل العصبي",en:"Principles of neuro rehabilitation"},{time:"19:30",ar:"دراسة حالة ومناقشة",en:"Case study and discussion"}], cat:"clinical", formatAr:"افتراضي", formatEn:"Virtual",
+      whenAr:"السبت 13 فبراير 2027 · 6 – 8 مساءً", whenEn:"Saturday 13 February 2027 · 18:00–20:00", audienceAr:"طلاب السنوات السريرية", audienceEn:"Clinical-year students",
        locationAr:"عبر الإنترنت", locationEn:"Online", hostAr:"مكتب البرامج والتدريب", hostEn:"Programmes & Training Office", seats:100, taken:0, learnAr:["تقييم سريري منهجي خطوة بخطوة","اختيار التمارين العلاجية وتدرّجها","توثيق الجلسات وقياس النتائج"], learnEn:["Systematic clinical assessment, step by step","Selecting and progressing therapeutic exercise","Session documentation and outcome measures"], status:"soon", img:"clinic-abaya-2026",
       titleAr:"أساسيات التأهيل العصبي", titleEn:"Foundations of Neurological Rehabilitation",
       bodyAr:"سلسلة محاضرات في تقييم وعلاج حالات الجلطة وإصابات الحبل الشوكي، مع دراسات حالة ومناقشات تفاعلية.",
       bodyEn:"A lecture series on assessment and treatment of stroke and spinal cord injury, with case studies and interactive discussion." },
-    { id:"sports-pt", cat:"clinical", formatAr:"حضوري", formatEn:"In person",
-      whenAr:"موسم الخريف", whenEn:"Autumn season", audienceAr:"جميع الطلاب", audienceEn:"All students",
+    { id:"sports-pt", start:"2027-02-20T09:00", end:"2027-02-20T13:00", deadline:"2027-02-16", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"09:00",ar:"تقييم الإصابات الرياضية الشائعة",en:"Assessing common sports injuries"},{time:"10:30",ar:"برامج التأهيل خطوة بخطوة",en:"Rehabilitation programmes step by step"},{time:"12:00",ar:"معايير العودة الآمنة للعب",en:"Safe return-to-play criteria"},{time:"12:40",ar:"أسئلة وتطبيق",en:"Q&A and practice"}], cat:"clinical", formatAr:"حضوري", formatEn:"In person",
+      whenAr:"السبت 20 فبراير 2027 · 9 صباحاً – 1 ظهراً", whenEn:"Saturday 20 February 2027 · 09:00–13:00", audienceAr:"جميع الطلاب", audienceEn:"All students",
        locationAr:"الخرطوم — صالة التأهيل الرياضي", locationEn:"Khartoum — Sports Rehabilitation Hall", hostAr:"مكتب البرامج والتدريب", hostEn:"Programmes & Training Office", seats:36, taken:21, learnAr:["تقييم سريري منهجي خطوة بخطوة","اختيار التمارين العلاجية وتدرّجها","توثيق الجلسات وقياس النتائج"], learnEn:["Systematic clinical assessment, step by step","Selecting and progressing therapeutic exercise","Session documentation and outcome measures"], status:"open", img:"clinic-abaya-2026",
       titleAr:"العلاج الطبيعي الرياضي: من الملعب إلى العيادة", titleEn:"Sports Physical Therapy: From Pitch to Clinic",
       bodyAr:"ورشة في تقييم الإصابات الرياضية الشائعة، وبرامج التأهيل، ومعايير العودة الآمنة إلى اللعب.",
       bodyEn:"A workshop on common sports injuries, rehabilitation programmes, and safe return-to-play criteria." },
-    { id:"career-path", cat:"development", formatAr:"افتراضي", formatEn:"Virtual",
-      whenAr:"موسم الخريف", whenEn:"Autumn season", audienceAr:"طلاب السنوات الأخيرة", audienceEn:"Final-year students",
+    { id:"career-path", start:"2027-03-06T18:00", end:"2027-03-06T20:00", deadline:"2027-03-03", priceAr:"مجاني للأعضاء", priceEn:"Free for members", agenda:[{time:"18:00",ar:"سنة الامتياز: كيف تستفيد منها؟",en:"Making the most of internship"},{time:"18:40",ar:"الدراسات العليا داخل السودان وخارجه",en:"Postgraduate study at home and abroad"},{time:"19:20",ar:"بناء ملفك المهني",en:"Building your professional profile"},{time:"19:45",ar:"أسئلة مفتوحة",en:"Open Q&A"}], cat:"development", formatAr:"افتراضي", formatEn:"Virtual",
+      whenAr:"السبت 6 مارس 2027 · 6 – 8 مساءً", whenEn:"Saturday 6 March 2027 · 18:00–20:00", audienceAr:"طلاب السنوات الأخيرة", audienceEn:"Final-year students",
        locationAr:"عبر الإنترنت", locationEn:"Online", hostAr:"مكتب الشراكات", hostEn:"Partnerships Office", seats:150, taken:104, learnAr:["خيارات الامتياز والدراسات العليا","بناء ملف مهني قوي","العمل داخل السودان وخارجه"], learnEn:["Internship and postgraduate options","Building a strong professional profile","Working in Sudan and abroad"], status:"open", img:"lab-abaya-2026",
       titleAr:"خارطة الطريق المهنية بعد التخرج", titleEn:"Your Career Roadmap After Graduation",
       bodyAr:"لقاء مع ممارسين حول الامتياز، والدراسات العليا، والعمل داخل السودان وخارجه، وبناء السيرة المهنية.",
@@ -130,40 +132,386 @@ window.SPTS_DATA = {
 
   /* News & stories */
   news: [
-    { dateAr:"موسم الشتاء", dateEn:"Winter season", img:"clinic-abaya-2026",
-      titleAr:"إطلاق منصة العضوية الرقمية للتجمع", titleEn:"SPTS launches its digital membership platform",
-      bodyAr:"أصبح بإمكان طلاب العلاج الطبيعي في السودان تقديم طلب العضوية إلكترونياً والحصول على رقم عضوية ثابت بعد الاعتماد.",
-      bodyEn:"Physical therapy students in Sudan can now apply for membership online and receive a permanent member number on approval." },
-    { dateAr:"موسم الشتاء", dateEn:"Winter season", img:"campus-abaya-2026",
-      titleAr:"سفراء الجامعات يجتمعون لوضع خطة الموسم", titleEn:"University ambassadors meet to plan the season",
-      bodyAr:"اجتمع منسّق سفراء الجامعات مع فرق السفراء الإقليمية لوضع خطة الأنشطة ومراجعة طلبات العضوية وتنسيق الورش.",
-      bodyEn:"The ambassadors coordinator met regional ambassador teams to plan activities, membership review, and workshop coordination." },
-    { dateAr:"موسم الربيع", dateEn:"Spring season", img:"campus-abaya-2026",
-      titleAr:"حملة صحة المجتمع تصل إلى أحياء جديدة", titleEn:"Community health campaign reaches new neighbourhoods",
-      bodyAr:"واصل طلاب التجمع أنشطة التوعية حول آلام الظهر والنشاط البدني، بمشاركة سفراء الجامعات وطلاب السنوات السريرية.",
-      bodyEn:"SPTS students continued awareness activities on back pain and physical activity, with university ambassadors and clinical-year students." },
-    { dateAr:"موسم الربيع", dateEn:"Spring season", img:"lab-abaya-2026",
-      titleAr:"مسابقة الملصقات العلمية الطلابية", titleEn:"Student scientific poster competition",
-      bodyAr:"دعا مكتب البحث العلمي الطلاب لتقديم ملصقاتهم البحثية في العلاج الطبيعي، على أن تُعرض الأعمال المختارة في ملتقى التجمع.",
-      bodyEn:"The research office invited students to submit physical therapy research posters, with selected work presented at the SPTS forum." },
-  ],
+    {
+        "id": "membership-platform",
+        "date": "2026-12-12",
+        "dateAr": "12 ديسمبر 2026",
+        "dateEn": "12 December 2026",
+        "authorAr": "المكتب الإعلامي",
+        "authorEn": "Media Office",
+        "img": "clinic-abaya-2026",
+        "titleAr": "إطلاق منصة العضوية الرقمية للتجمع",
+        "titleEn": "SPTS launches its digital membership platform",
+        "bodyAr": "أصبح بإمكان طلاب العلاج الطبيعي في السودان تقديم طلب العضوية إلكترونياً والحصول على رقم عضوية ثابت بعد الاعتماد.",
+        "bodyEn": "Physical therapy students in Sudan can now apply for membership online and receive a permanent member number on approval.",
+        "contentAr": [
+            "أطلق تجمع طلاب العلاج الطبيعي بالسودان منصته الرقمية للعضوية، ليتمكن الطلاب في الجامعات السودانية وخارجها من تقديم طلب العضوية إلكترونياً ومتابعة حالته من الهاتف.",
+            "يمر الطلب بمراجعة فريق سفراء جامعة الطالب للتأكد من صفته الطلابية، ثم يصدر عند الاعتماد رقم عضوية ثابت يرافق العضو في فعاليات التجمع وانتخاباته.",
+            "وقال المكتب التنفيذي إن المنصة خطوة في تنظيم العضوية أولاً، قبل أي خطوات رسمية لاحقة، وإن بيانات الأعضاء تُحفظ لأغراض العضوية فقط."
+        ],
+        "contentEn": [
+            "Sudanese Physical Therapy Students has launched its digital membership platform, allowing students at Sudanese universities and abroad to apply online and track their application from their phone.",
+            "Applications are reviewed by the student's university ambassador team to confirm student status; on approval, a permanent member number is issued for SPTS events and elections.",
+            "The executive office said the platform is a step in organising membership first, ahead of any later official steps, and that member data is kept for membership purposes only."
+        ]
+    },
+    {
+        "id": "ambassadors-plan",
+        "date": "2026-12-08",
+        "dateAr": "8 ديسمبر 2026",
+        "dateEn": "8 December 2026",
+        "authorAr": "المكتب الإعلامي",
+        "authorEn": "Media Office",
+        "img": "campus-abaya-2026",
+        "titleAr": "سفراء الجامعات يجتمعون لوضع خطة الموسم",
+        "titleEn": "University ambassadors meet to plan the season",
+        "bodyAr": "اجتمع منسّق سفراء الجامعات مع فرق السفراء الإقليمية لوضع خطة الأنشطة ومراجعة طلبات العضوية وتنسيق الورش.",
+        "bodyEn": "The ambassadors coordinator met regional ambassador teams to plan activities, membership review, and workshop coordination.",
+        "contentAr": [
+            "اجتمع منسّق سفراء الجامعات مع فرق السفراء الإقليمية لوضع خطة موسم 2027، وتشمل ورشاً سريرية وبحثية وحملات صحة مجتمع في عدة ولايات.",
+            "واتفق المجتمعون على آلية موحدة لمراجعة طلبات العضوية خلال أسبوع من تقديمها، وعلى نشاط محلي واحد على الأقل لكل فريق سفارة في الموسم.",
+            "كما ناقش الاجتماع احتياجات الطلاب في الجامعات البعيدة، وسبل إشراك الطلاب السودانيين في الخارج في أنشطة التجمع الافتراضية."
+        ],
+        "contentEn": [
+            "The ambassadors coordinator met regional ambassador teams to set the 2027 season plan, including clinical and research workshops and community-health campaigns in several states.",
+            "Teams agreed a unified process to review membership applications within a week, and at least one local activity per ambassador team each season.",
+            "The meeting also discussed needs of students at distant universities and ways to involve Sudanese students abroad in virtual SPTS activities."
+        ]
+    },
+    {
+        "id": "community-campaign",
+        "date": "2026-11-16",
+        "dateAr": "16 نوفمبر 2026",
+        "dateEn": "16 November 2026",
+        "authorAr": "فرق سفراء الجامعات",
+        "authorEn": "University Ambassador Teams",
+        "img": "campus-abaya-2026",
+        "titleAr": "حملة صحة المجتمع تصل إلى أحياء جديدة",
+        "titleEn": "Community health campaign reaches new neighbourhoods",
+        "bodyAr": "واصل طلاب التجمع أنشطة التوعية حول آلام الظهر والنشاط البدني، بمشاركة سفراء الجامعات وطلاب السنوات السريرية.",
+        "bodyEn": "SPTS students continued awareness activities on back pain and physical activity, with university ambassadors and clinical-year students.",
+        "contentAr": [
+            "نفّذ طلاب التجمع حملة توعية مجتمعية في أحياء الخرطوم وأم درمان حول آلام الظهر والنشاط البدني والوقاية من الإصابات، بمشاركة ستين طالباً وطالبة.",
+            "وشملت الحملة فحصاً وفرزاً أولياً لآلام الظهر، وإرشادات عملية للجلوس والرفع الآمن، وتمارين بسيطة يمكن ممارستها في المنزل دون أدوات.",
+            "وقال فريق السفراء إن الحملة ستتكرر في موسم الربيع بولايات أخرى، وإن التسجيل للمتطوعين سيفتح للأعضاء عبر المنصة."
+        ],
+        "contentEn": [
+            "SPTS students ran a community awareness campaign in Khartoum and Omdurman neighbourhoods on back pain, physical activity and injury prevention, with sixty students taking part.",
+            "The campaign included basic back-pain screening, practical guidance on sitting and safe lifting, and simple home exercises needing no equipment.",
+            "Ambassador teams said the campaign will repeat in spring in other states, with volunteer registration opening to members through the platform."
+        ]
+    },
+    {
+        "id": "poster-competition",
+        "date": "2026-11-25",
+        "dateAr": "25 نوفمبر 2026",
+        "dateEn": "25 November 2026",
+        "authorAr": "مكتب البحث العلمي",
+        "authorEn": "Research Office",
+        "img": "lab-abaya-2026",
+        "titleAr": "فتح باب مسابقة الملصقات العلمية الطلابية",
+        "titleEn": "Student scientific poster competition opens",
+        "bodyAr": "دعا مكتب البحث العلمي الطلاب لتقديم ملصقاتهم البحثية في العلاج الطبيعي، على أن تُعرض الأعمال المختارة في ملتقى التجمع.",
+        "bodyEn": "The research office invited students to submit physical therapy research posters, with selected work presented at the SPTS forum.",
+        "contentAr": [
+            "فتح مكتب البحث العلمي باب التقديم لمسابقة الملصقات العلمية الطلابية في العلاج الطبيعي، للطلاب في جميع السنوات الدراسية.",
+            "تُقيّم الملصقات على وضوح سؤال البحث، وسلامة المنهجية، وجودة العرض، وتُعرض الأعمال المختارة في ملتقى التجمع القادم.",
+            "ويقدّم المكتب جلسة إرشادية للمتقدمين حول تصميم الملصق والعرض الشفهي قبل إغلاق باب التقديم."
+        ],
+        "contentEn": [
+            "The research office has opened submissions for the student scientific poster competition in physical therapy, for students in all academic years.",
+            "Posters are judged on clarity of the research question, sound methodology and presentation quality, with selected work shown at the next SPTS forum.",
+            "The office will run a guidance session for applicants on poster design and oral presentation before submissions close."
+        ]
+    }
+],
 
   resources: [
-    { tagAr:"دليل الطالب", tagEn:"Student guide", titleAr:"بدايتك في العلاج الطبيعي", titleEn:"Starting out in physical therapy",
-      bodyAr:"خارطة عملية للسنوات الأولى: المواد الأساسية، مهارات المذاكرة، وكيف تبني فهمك السريري تدريجياً.", bodyEn:"A practical map for the early years: core subjects, study skills, and building clinical reasoning step by step.", href:"resources.html" },
-    { tagAr:"بحث علمي", tagEn:"Research", titleAr:"أدوات البحث للطلاب", titleEn:"Research tools for students",
-      bodyAr:"من سؤال البحث إلى الملصق العلمي: خطوات مختصرة وأدوات مجانية لمراجعة الأدبيات وتنظيم المراجع.", bodyEn:"From research question to poster: concise steps and free tools for literature review and references.", href:"resources.html" },
-    { tagAr:"مهنة", tagEn:"Career", titleAr:"بعد التخرج: الامتياز والدراسات العليا", titleEn:"After graduation: internship & postgraduate study",
-      bodyAr:"كيف تخطط لسنة الامتياز، وتبني ملفك المهني، وتقارن خيارات الدراسات العليا داخل السودان وخارجه.", bodyEn:"Planning your internship year, building a professional profile, and comparing postgraduate options.", href:"resources.html" },
-    { tagAr:"فرص", tagEn:"Opportunities", titleAr:"فرص التطوع والقيادة الطلابية", titleEn:"Volunteering & student leadership",
-      bodyAr:"أدوار السفراء والمكاتب واللجان داخل التجمع، وكيف تبدأ من جامعتك بخطوة صغيرة واضحة.", bodyEn:"Ambassador, office and committee roles in SPTS, and how to start at your university.", href:"universities.html" },
-  ],
+    {
+        "id": "starting-out",
+        "cat": "study",
+        "tagAr": "دليل الطالب",
+        "tagEn": "Student guide",
+        "date": "2026-12-10",
+        "dateAr": "10 ديسمبر 2026",
+        "dateEn": "10 December 2026",
+        "authorAr": "مكتب البرامج والتدريب",
+        "authorEn": "Programmes & Training Office",
+        "mins": 6,
+        "titleAr": "بدايتك في العلاج الطبيعي: خارطة السنوات الأولى",
+        "titleEn": "Starting out in physical therapy: a map for the early years",
+        "bodyAr": "كيف تبني أساساً سريرياً قوياً من السنة الأولى دون أن تغرق في الحفظ.",
+        "bodyEn": "How to build a strong clinical foundation from year one without drowning in memorisation.",
+        "sections": [
+            {
+                "hAr": "افهم الحركة قبل أن تحفظ العضلات",
+                "hEn": "Understand movement before memorising muscles",
+                "pAr": "العلاج الطبيعي علم حركة قبل أن يكون قائمة عضلات. كلما درست عضلة اسأل: ما الحركة التي تصنعها؟ ماذا يحدث للمريض إذا ضعفت؟ اربط التشريح بوظيفة يومية — صعود الدرج، رفع كوب، الوقوف من كرسي — وستتحول المعلومة من حفظ مؤقت إلى فهم سريري يبقى.",
+                "pEn": "Physical therapy is a science of movement before it is a list of muscles. For every muscle ask: what movement does it create, and what happens to the patient if it weakens? Tie anatomy to daily function — stairs, lifting a cup, standing from a chair — and information becomes lasting clinical understanding."
+            },
+            {
+                "hAr": "ثلاث مهارات تبنيها كل أسبوع",
+                "hEn": "Three skills to build every week",
+                "pAr": "الملاحظة: راقب مشية الناس ووقفتهم في حياتك اليومية. اللمس: درّب يدك على تحديد المعالم العظمية على نفسك وزملائك باحترام وموافقة. التواصل: اشرح تمريناً واحداً بلغة بسيطة لشخص لا يعرف الطب. هذه المهارات الثلاث هي قلب الممارسة، ولا تُبنى في أسبوع الامتحان.",
+                "pEn": "Observation: watch how people walk and stand in daily life. Palpation: train your hands on bony landmarks, on yourself and consenting peers. Communication: explain one exercise in plain language to a non-medical person. These three skills are the heart of practice and cannot be built in exam week."
+            },
+            {
+                "hAr": "المذاكرة التي تنفع سريرياً",
+                "hEn": "Studying that works clinically",
+                "pAr": "ادرس بالحالات لا بالفصول: خذ حالة ألم ظهر واسأل ما الذي أفحصه، وما العلامات الخطرة، وما أول تمرين. راجع على فترات متباعدة، واختبر نفسك بصوت عالٍ كأنك تشرح لمريض. ساعة واحدة بهذه الطريقة أنفع من ثلاث ساعات إعادة قراءة.",
+                "pEn": "Study by cases, not chapters: take a back-pain case and ask what you would examine, what the red flags are, and what the first exercise would be. Review at spaced intervals and test yourself aloud as if explaining to a patient. One hour this way beats three of re-reading."
+            },
+            {
+                "hAr": "ابنِ شبكتك من الآن",
+                "hEn": "Build your network now",
+                "pAr": "زملاؤك في الجامعات السودانية الأخرى هم مستقبلك المهني. احضر فعاليات التجمع، تعرّف على سفير جامعتك، واسأل الطلاب الأكبر منك عن التدريب السريري. المهنة تُبنى بالمجتمع بقدر ما تُبنى بالكتب.",
+                "pEn": "Your peers at other Sudanese universities are your professional future. Attend SPTS events, meet your university ambassador, and ask senior students about clinical placements. The profession is built by community as much as by books."
+            }
+        ]
+    },
+    {
+        "id": "research-tools",
+        "cat": "research",
+        "tagAr": "بحث علمي",
+        "tagEn": "Research",
+        "date": "2026-12-05",
+        "dateAr": "5 ديسمبر 2026",
+        "dateEn": "5 December 2026",
+        "authorAr": "مكتب البحث العلمي",
+        "authorEn": "Research Office",
+        "mins": 7,
+        "titleAr": "بحثك الأول: من السؤال إلى الملصق العلمي",
+        "titleEn": "Your first research: from question to scientific poster",
+        "bodyAr": "خطوات عملية وأدوات مجانية لطالب يبدأ البحث دون مشرف متفرغ.",
+        "bodyEn": "Practical steps and free tools for a student starting research without a full-time supervisor.",
+        "sections": [
+            {
+                "hAr": "سؤال صغير قابل للإجابة",
+                "hEn": "A small, answerable question",
+                "pAr": "البحث الجيد يبدأ صغيراً: «هل يتحسن توازن مرضى الجلطة بعد ستة أسابيع من تدريب المشي؟» أفضل من «دراسة عن الجلطة». حدّد المريض، والتدخل، والنتيجة التي ستقيسها، قبل أن تكتب أي شيء.",
+                "pEn": "Good research starts small: “Does balance improve after six weeks of gait training in stroke patients?” beats “a study about stroke”. Define the patient, the intervention, and the outcome you will measure before writing anything."
+            },
+            {
+                "hAr": "مراجعة الأدبيات دون غرق",
+                "hEn": "Literature review without drowning",
+                "pAr": "ابدأ بـ PubMed وGoogle Scholar، واحفظ مراجعك في Zotero المجاني من اليوم الأول. اقرأ الملخصات أولاً، واصنع جدولاً بسيطاً: الدراسة، العينة، التدخل، النتيجة. عشر دراسات منظمة في جدول أنفع من مئة ملف مبعثر.",
+                "pEn": "Start with PubMed and Google Scholar, and keep references in free Zotero from day one. Read abstracts first and build a simple table: study, sample, intervention, result. Ten organised studies beat a hundred scattered PDFs."
+            },
+            {
+                "hAr": "المنهجية والأخلاقيات",
+                "hEn": "Methodology and ethics",
+                "pAr": "اختر تصميماً تستطيع تنفيذه فعلاً بمواردك، واحصل على موافقة أخلاقية قبل جمع أي بيانات من مرضى. لا تجمع بيانات لا تحتاجها، واحفظها دون أسماء. النزاهة البحثية سمعتك المهنية الأولى.",
+                "pEn": "Choose a design you can actually deliver with your resources, and get ethics approval before collecting any patient data. Collect only what you need and store it without names. Research integrity is your first professional reputation."
+            },
+            {
+                "hAr": "الملصق الذي يُقرأ",
+                "hEn": "A poster people actually read",
+                "pAr": "ملصقك يُقرأ في دقيقتين: عنوان واضح، سؤال واحد، رسم أو جدول واحد كبير، وخلاصة في سطرين. اترك التفاصيل لحديثك الشفهي. مسابقة ملصقات التجمع فرصة آمنة لأول عرض.",
+                "pEn": "Your poster gets two minutes: a clear title, one question, one large figure or table, and a two-line conclusion. Leave detail to your spoken explanation. The SPTS poster competition is a safe first stage."
+            }
+        ]
+    },
+    {
+        "id": "clinical-skills-guide",
+        "cat": "clinical",
+        "tagAr": "مهارات سريرية",
+        "tagEn": "Clinical skills",
+        "date": "2026-11-28",
+        "dateAr": "28 نوفمبر 2026",
+        "dateEn": "28 November 2026",
+        "authorAr": "مكتب البرامج والتدريب",
+        "authorEn": "Programmes & Training Office",
+        "mins": 8,
+        "titleAr": "التقييم السريري المنهجي: إطار عملي للطالب",
+        "titleEn": "Systematic clinical assessment: a practical framework",
+        "bodyAr": "إطار من خمس خطوات يجعل تقييمك منظماً وآمناً في التدريب السريري.",
+        "bodyEn": "A five-step framework that keeps your assessment organised and safe in clinical placement.",
+        "sections": [
+            {
+                "hAr": "اسمع القصة أولاً",
+                "hEn": "Hear the story first",
+                "pAr": "قبل أي فحص، دع المريض يحكي: متى بدأ الألم؟ ما الذي يزيده وينقصه؟ ما الذي يخيفه؟ نصف التشخيص في القصة، وثقة المريض تُبنى في أول ثلاث دقائق من الإصغاء الحقيقي.",
+                "pEn": "Before any test, let the patient talk: when did it start, what eases and aggravates it, what worries them? Half the diagnosis is in the story, and trust is built in the first three minutes of real listening."
+            },
+            {
+                "hAr": "العلامات الخطرة لا تُفوّت",
+                "hEn": "Never miss red flags",
+                "pAr": "فقدان وزن غير مفسّر، ألم ليلي لا يهدأ، ضعف متقدم، تغيّر في التحكم بالمثانة — هذه ليست حالات علاج طبيعي أولاً، بل إحالة طبية عاجلة. حفظك للعلامات الخطرة يحمي مريضك ويحميك.",
+                "pEn": "Unexplained weight loss, unrelenting night pain, progressive weakness, bladder changes — these need urgent medical referral first, not physiotherapy. Knowing red flags protects your patient and you."
+            },
+            {
+                "hAr": "افحص الحركة، لا الألم فقط",
+                "hEn": "Examine movement, not only pain",
+                "pAr": "راقب الحركة الوظيفية التي يشكو منها المريض، ثم قارن بالجهة السليمة: المدى، القوة، التوازن، ونمط الحركة. سجّل قياساً واحداً على الأقل تستطيع إعادة قياسه لاحقاً لتثبت التقدم.",
+                "pEn": "Watch the functional movement the patient complains about, then compare sides: range, strength, balance, movement pattern. Record at least one measure you can re-test later to prove progress."
+            },
+            {
+                "hAr": "اختر تمريناً واحداً ودرّجه",
+                "hEn": "Choose one exercise and progress it",
+                "pAr": "لا تغرق المريض بعشرة تمارين. تمرين واحد صحيح، بجرعة واضحة، ومعيار للتقدم، أنفع من قائمة طويلة لا تُنفذ. علّم المريض كيف يراقب ألمه ويعدّل الحمل بنفسه.",
+                "pEn": "Do not bury the patient in ten exercises. One correct exercise with a clear dose and a progression rule beats a long list never done. Teach the patient to monitor pain and adjust load themselves."
+            },
+            {
+                "hAr": "وثّق كأن غيرك سيكمل",
+                "hEn": "Document as if someone else continues",
+                "pAr": "اكتب ملاحظتك بحيث يستطيع زميلك متابعة الحالة دون أن يسألك: الشكوى، الفحص، القياس، الخطة، والموعد التالي. التوثيق الجيد جزء من العلاج، لا عبء إداري.",
+                "pEn": "Write notes so a colleague could continue the case without asking you: complaint, examination, measure, plan, next appointment. Good documentation is part of treatment, not paperwork."
+            }
+        ]
+    },
+    {
+        "id": "after-graduation",
+        "cat": "career",
+        "tagAr": "مهنة",
+        "tagEn": "Career",
+        "date": "2026-11-20",
+        "dateAr": "20 نوفمبر 2026",
+        "dateEn": "20 November 2026",
+        "authorEn": "Partnerships Office",
+        "authorAr": "مكتب الشراكات",
+        "mins": 6,
+        "titleAr": "بعد التخرج: الامتياز والدراسات العليا وبناء ملفك",
+        "titleEn": "After graduation: internship, postgraduate study, and your profile",
+        "bodyAr": "خطة عملية للسنة الأخيرة وما بعدها، داخل السودان وخارجه.",
+        "bodyEn": "A practical plan for your final year and beyond, in Sudan and abroad.",
+        "sections": [
+            {
+                "hAr": "سنة الامتياز فرصة لا انتظار",
+                "hEn": "Internship is an opportunity, not a wait",
+                "pAr": "عامل سنة الامتياز كتدريب مقصود: دوّن الحالات التي رأيتها، اطلب تغذية راجعة محددة من مشرفيك، وتطوّع في أقسام متنوعة. ما تتعلمه هنا يحدد ثقتك في أول وظيفة.",
+                "pEn": "Treat internship as deliberate training: log cases you see, ask supervisors for specific feedback, and rotate widely. What you learn here sets your confidence in your first job."
+            },
+            {
+                "hAr": "ملف مهني يليق بك",
+                "hEn": "A professional profile that fits you",
+                "pAr": "سيرة ذاتية من صفحة واحدة، سجل حالات ومهارات، وشهادات دورات ذات معنى لا تجميعاً. حدّث ملفك كل فصل دراسي، واجعل عضويتك ونشاطك الطلابي جزءاً منه.",
+                "pEn": "A one-page CV, a log of cases and skills, and meaningful course certificates — not a collection. Update it every term, and let your membership and student activity be part of it."
+            },
+            {
+                "hAr": "الدراسات العليا: متى وأين؟",
+                "hEn": "Postgraduate study: when and where?",
+                "pAr": "لا تستعجل الماجستير هرباً من سوق العمل، ولا تؤجله بلا خطة. قارن البرامج بمحتواها السريري واعتمادها وتكلفتها، واسأل خريجين فعليين قبل القرار.",
+                "pEn": "Do not rush a master's to escape the job market, and do not postpone it without a plan. Compare programmes by clinical content, accreditation and cost, and ask actual graduates before deciding."
+            },
+            {
+                "hAr": "العمل خارج السودان",
+                "hEn": "Working outside Sudan",
+                "pAr": "لكل بلد معادلة وترخيص مختلفان. ابدأ مبكراً بجمع وثائقك وترجمتها، وتابع تجارب السودانيين الذين سبقوك عبر شبكة التجمع في الخارج.",
+                "pEn": "Every country has different equivalency and licensing. Start early collecting and translating documents, and follow Sudanese graduates ahead of you through the SPTS abroad network."
+            }
+        ]
+    },
+    {
+        "id": "leadership-volunteering",
+        "cat": "leadership",
+        "tagAr": "قيادة طلابية",
+        "tagEn": "Student leadership",
+        "date": "2026-11-12",
+        "dateAr": "12 نوفمبر 2026",
+        "dateEn": "12 November 2026",
+        "authorAr": "المكتب التنفيذي",
+        "authorEn": "Executive Office",
+        "mins": 5,
+        "titleAr": "نحن طلاب الطلابية داخل التجمع: من أين تبدأ؟",
+        "titleEn": "Student leadership in SPTS: where do you start?",
+        "bodyAr": "أدوار السفراء والمكاتب واللجان، وخطوة صغيرة أولى في جامعتك.",
+        "bodyEn": "Ambassador, office and committee roles — and one small first step at your university.",
+        "sections": [
+            {
+                "hAr": "ابدأ بمشكلة صغيرة",
+                "hEn": "Start with a small problem",
+                "pAr": "نحن طلاب لا تبدأ بمنصب، بل بمشكلة: طلاب سنتك لا يعرفون مواعيد التدريب، أو لا توجد مجموعة مذاكرة. حلّ مشكلة واحدة صغيرة بفريق صغير، وستتعلم أكثر مما تعلمك أي محاضرة قيادة.",
+                "pEn": "Leadership starts not with a title but a problem: your year does not know placement dates, or there is no study group. Solve one small problem with a small team and you will learn more than any leadership lecture."
+            },
+            {
+                "hAr": "سفير الجامعة",
+                "hEn": "University ambassador",
+                "pAr": "السفير حلقة وصل: يراجع طلبات عضوية طلاب جامعته، ينقل احتياجاتهم للمكتب التنفيذي، وينظم نشاطاً محلياً واحداً على الأقل في الموسم. الدور مسؤولية خدمة قبل أن يكون لقباً.",
+                "pEn": "The ambassador is a link: reviewing applications from their university, carrying student needs to the executive office, and organising at least one local activity a season. It is a service responsibility before it is a title."
+            },
+            {
+                "hAr": "المكاتب واللجان",
+                "hEn": "Offices and committees",
+                "pAr": "المكتب التنفيذي والإعلامي ومكاتب البرامج والبحث والشراكات تحتاج أعضاء لجان نشطين. اختر مكتباً واحداً يناسب مهارتك، والتزم بمهمة واحدة واضحة حتى نهايتها.",
+                "pEn": "The executive, media, programmes, research and partnerships offices need active committee members. Choose one office that fits your skill and commit to one clear task through to its end."
+            }
+        ]
+    },
+    {
+        "id": "study-system",
+        "cat": "study",
+        "tagAr": "مذاكرة",
+        "tagEn": "Study skills",
+        "date": "2026-11-05",
+        "dateAr": "5 نوفمبر 2026",
+        "dateEn": "5 November 2026",
+        "authorAr": "مكتب البحث العلمي",
+        "authorEn": "Research Office",
+        "mins": 5,
+        "titleAr": "نظام مذاكرة لطالب العلاج الطبيعي المزدحم",
+        "titleEn": "A study system for the busy physical therapy student",
+        "bodyAr": "جلسات قصيرة، اختبار ذاتي، ومراجعة متباعدة تناسب جدول التدريب السريري.",
+        "bodyEn": "Short sessions, self-testing, and spaced review that fit a clinical placement timetable.",
+        "sections": [
+            {
+                "hAr": "جلسات قصيرة ثابتة",
+                "hEn": "Short, consistent sessions",
+                "pAr": "خمس وعشرون دقيقة تركيزاً كاملاً، ثم استراحة. ثلاث جلسات يومياً بانتظام تتغلب على سهرة واحدة قبل الامتحان. الثبات أهم من الكمية.",
+                "pEn": "Twenty-five minutes of full focus, then a break. Three sessions daily, consistently, beat one all-nighter before the exam. Consistency beats quantity."
+            },
+            {
+                "hAr": "اختبر نفسك، لا تعيد القراءة",
+                "hEn": "Test yourself, do not re-read",
+                "pAr": "أغلق الكتاب واسأل نفسك بصوت عالٍ، أو اصنع بطاقات أسئلة من محاضراتك. الاسترجاع النشط هو ما يثبّت المعلومة، وإعادة القراءة تعطي وهم الفهم فقط.",
+                "pEn": "Close the book and question yourself aloud, or make question cards from lectures. Active recall fixes knowledge; re-reading only gives an illusion of understanding."
+            },
+            {
+                "hAr": "اربط كل معلومة بمريض",
+                "hEn": "Tie every fact to a patient",
+                "pAr": "كلما تعلمت اختباراً سريرياً تخيّل مريضاً تحتاجه معه. الذاكرة تحفظ القصص والحالات أضعاف ما تحفظ القوائم المجردة.",
+                "pEn": "Whenever you learn a clinical test, imagine the patient you would use it with. Memory keeps stories and cases far better than abstract lists."
+            }
+        ]
+    }
+],
   faq: [
-    { qAr:"من يمكنه الانضمام إلى التجمع؟", qEn:"Who can join SPTS?", aAr:"طلاب العلاج الطبيعي في الجامعات السودانية، والطلاب السودانيون الدارسون في الخارج. تقدّم الطلب إلكترونياً ويراجعه فريق سفراء جامعتك.", aEn:"Physical therapy students at Sudanese universities and Sudanese students abroad. You apply online and your university ambassador team reviews it." },
-    { qAr:"هل التسجيل في الفعاليات يحتاج عضوية؟", qEn:"Do events require membership?", aAr:"الفعاليات المفتوحة التسجيل متاحة للأعضاء المعتمدين بضغطة واحدة من ملفهم الشخصي، دون إعادة إدخال أي بيانات.", aEn:"Open events are available to approved members in one tap from their profile, with no data re-entry." },
-    { qAr:"كيف أستعيد عضويتي على هاتف آخر؟", qEn:"How do I access my membership on another phone?", aAr:"سجّل الدخول بنفس البريد الإلكتروني، وستجد رقم عضويتك وفعالياتك كما هي.", aEn:"Sign in with the same email and your member number and events will be there." },
-    { qAr:"متى تُجرى الانتخابات؟", qEn:"When are elections held?", aAr:"تُعلن الانتخابات رسمياً قبل موعدها، ويصوّت الأعضاء المعتمدون فقط باقتراع سري.", aEn:"Elections are announced officially in advance; only approved members vote, by secret ballot." },
-  ],
+    {
+        "qAr": "من يمكنه الانضمام إلى التجمع؟",
+        "qEn": "Who can join SPTS?",
+        "aAr": "طلاب العلاج الطبيعي في الجامعات السودانية، والطلاب السودانيون الدارسون في الخارج. تقدّم الطلب إلكترونياً ويراجعه فريق سفراء جامعتك خلال أسبوع تقريباً، والعضوية مجانية.",
+        "aEn": "Physical therapy students at Sudanese universities and Sudanese students abroad. You apply online, your university ambassador team reviews it within about a week, and membership is free."
+    },
+    {
+        "qAr": "هل توجد رسوم عضوية؟",
+        "qEn": "Is there a membership fee?",
+        "aAr": "لا. نحن تجمع طلابي بلا تمويل، والعضوية مجانية. بعض الفعاليات الحضورية قد تتطلب مساهمة رمزية في التكلفة تُعلن مسبقاً بوضوح.",
+        "aEn": "No. We are an unfunded student gathering and membership is free. Some in-person events may ask a small cost contribution, always announced clearly in advance."
+    },
+    {
+        "qAr": "هل التسجيل في الفعاليات يحتاج عضوية؟",
+        "qEn": "Do events require membership?",
+        "aAr": "نعم، التسجيل للأعضاء المعتمدين بضغطة واحدة من ملفهم الشخصي دون إعادة إدخال أي بيانات. الانضمام مجاني ويستغرق دقائق.",
+        "aEn": "Yes — approved members register in one tap from their profile with no data re-entry. Joining is free and takes minutes."
+    },
+    {
+        "qAr": "كيف أستعيد عضويتي على هاتف آخر؟",
+        "qEn": "How do I access my membership on another phone?",
+        "aAr": "سجّل الدخول بنفس البريد الإلكتروني، وستجد رقم عضويتك وفعالياتك كما هي.",
+        "aEn": "Sign in with the same email and your member number and events will be there."
+    },
+    {
+        "qAr": "متى تُجرى الانتخابات؟",
+        "qEn": "When are elections held?",
+        "aAr": "تُعلن الانتخابات رسمياً قبل موعدها، ويصوّت الأعضاء المعتمدون فقط باقتراع سري.",
+        "aEn": "Elections are announced officially in advance; only approved members vote, by secret ballot."
+    },
+    {
+        "qAr": "كيف أصبح سفيراً لجامعتي؟",
+        "qEn": "How do I become my university's ambassador?",
+        "aAr": "كن عضواً نشطاً أولاً، ثم تواصل مع منسّق سفراء الجامعات عبر صفحة الجامعات أو بريد التجمع.",
+        "aEn": "Be an active member first, then contact the ambassadors coordinator via the universities page or the SPTS inbox."
+    }
+],
 
   /* Documents */
   documents: [
@@ -234,12 +582,12 @@ window.SPTS_STRINGS = {
     wrongCode: "الرمز غير صحيح. تأكد من الرمز المرسل إلى بريدك وحاول مرة أخرى.",
     formIncomplete: "أكمل الحقول كلها ووافق على اللائحة قبل الإرسال.",
 
-    navPrograms: "مساراتنا",
-    headerSearchPh: "ابحث عن جامعة أو فعالية أو صفحة…",
+    navPrograms: "الفعاليات",
+    headerSearchPh: "ابحث…",
     searchTitle: "ابحث في التجمع", navHome: "الرئيسية", navSearch: "بحث", searchHint: "جرّب اسم جامعة، أو فعالية، أو صفحة من صفحات التجمع.",
     megaDiscover: "اكتشف التجمع", megaGrow: "طوّر نفسك", megaMember: "عضويتك",
     megaAboutDesc: "قصتنا وقيمنا وهيكلنا", megaTeamDesc: "قيادة المكاتب والسفراء",
-    megaUniDesc: "فرق السفراء في جامعتك", megaProgramsDesc: "مسارات التطوير المهني",
+    megaUniDesc: "فرق السفراء في جامعتك", megaProgramsDesc: "فعاليات وورش",
     megaEventsDesc: "ورش وملتقيات قادمة", megaNewsDesc: "أخبار ولوائح ووثائق",
     megaJoinDesc: "قدّم طلب العضوية", megaProfileDesc: "رقمك وفعالياتك وحالتك",
     megaElectionsDesc: "الاقتراع السري للأعضاء", megaPartnersDesc: "تعاون وتواصل مؤسسي",
@@ -260,7 +608,7 @@ window.SPTS_STRINGS = {
     searchGroupActions: "إجراءات", searchGroupPages: "صفحات", searchGroupEvents: "فعاليات", searchGroupUnis: "جامعات", searchGroupNews: "أخبار وموارد",
     searchRecent: "عمليات بحث سابقة", searchPopular: "شائع الآن", searchTry: "جرّب أيضاً",
     profileSettings: "إعدادات الحساب والبيانات",
-    pageResourcesTitle: "الموارد والفرص", pageResourcesLead: "أدلة وموارد عملية لطالب العلاج الطبيعي: الدراسة، البحث، المهنة، وفرص القيادة داخل التجمع.",
+    pageResourcesTitle: "الموارد والفرص", pageResourcesLead: "أدلة وموارد عملية لطالب العلاج الطبيعي: الدراسة، البحث، المهنة، وفرص نحن طلاب داخل التجمع.",
     resourcesEyebrow: "مكتبة التجمع", faqTitle: "الأسئلة الشائعة", faqEyebrow: "قبل أن تسأل",
  searchNoResults: "لا توجد نتائج مطابقة",
     searchUniTag: "جامعة", searchEventTag: "فعالية", searchPageTag: "صفحة",
@@ -275,20 +623,20 @@ window.SPTS_STRINGS = {
     profileStatusApplicant: "أكمل طلب العضوية", profileCompleteApp: "إكمال طلب العضوية",
     profileSignOut: "تسجيل الخروج", profileCancelReg: "إلغاء",
     wayTitleA: "نبني قادة", wayTitleB: "بقيم واضحة",
-    heroTitleA: "القيادة", heroTitleB: "تبدأ من طلاب", heroTitleC: "العلاج الطبيعي",
-    programsEyebrow: "مساراتنا",
-    programsTitle: "طريقك داخل التجمع يبدأ من هنا",
-    programsLead: "أربعة مسارات واضحة تربطك بالتجمع: عضوية منظمة، جامعات متصلة، تطوير مهني، وشراكات مسؤولة.",
-    prog1Tag: "العضوية", prog1t: "استكشف العضوية",
+    heroTitleA: "نحن طلاب", heroTitleB: "العلاج الطبيعي", heroTitleC: "في السودان",
+    programsEyebrow: "الفعاليات",
+    programsTitle: "ابدأ من هنا",
+    programsLead: "عضوية، جامعات، فعاليات، وموارد — كل ما يحتاجه طالب العلاج الطبيعي في مكان واحد.",
+    prog1Tag: "العضوية", prog1t: "العضوية",
     prog1b: "سجّل دخولك، قدّم طلبك، واحصل عند الاعتماد على رقم عضوية ثابت يرافقك من أي هاتف.",
     prog1Cta: "ابدأ طلب العضوية",
-    prog2Tag: "الجامعات", prog2t: "استكشف الجامعات",
+    prog2Tag: "الجامعات", prog2t: "الجامعات والسفراء",
     prog2b: "حلقة وصل قريبة منك: يراجع طلبك، وينقل صوت طلاب جامعتك، ويربطك بأنشطة التجمع وقراراته.",
     prog2Cta: "ابحث عن جامعتك",
-    prog3Tag: "التطوير", prog3t: "استكشف التطوير",
+    prog3Tag: "التطوير", prog3t: "الموارد والأدلة",
     prog3b: "أخبار ووثائق ومحتوى تعليمي يساعد الطالب في دراسته ويقرّبه من زملائه في الجامعات الأخرى.",
     prog3Cta: "تصفح الأخبار والوثائق",
-    prog4Tag: "الشراكات", prog4t: "استكشف الشراكات",
+    prog4Tag: "الشراكات", prog4t: "الشراكات والتواصل",
     prog4b: "نتواصل مع المجموعات الطلابية والجهات التعليمية والمهنية بوضوح، ونبني التعاون خطوة بخطوة.",
     prog4Cta: "تواصل معنا",
     joinEyebrow: "انضم إلينا",
@@ -300,7 +648,7 @@ window.SPTS_STRINGS = {
     joinCta: "قدّم طلب العضوية",
     wayEyebrow: "طريقة التجمع",
     wayTitle: "نبني قادة بقيم واضحة",
-    wayBody: "التجمع منصة طلابية سودانية لتطوير طلاب العلاج الطبيعي عبر العضوية المنظمة والعمل الجماعي والقيادة المسؤولة. نعمل على تنظيم عضويتنا وهيكلنا أولاً، ونقدّم أنفسنا بصدق في كل خطوة.",
+    wayBody: "التجمع منصة طلابية سودانية لتطوير طلاب العلاج الطبيعي عبر العضوية المنظمة والعمل الجماعي ونحن طلاب المسؤولة. نعمل على تنظيم عضويتنا وهيكلنا أولاً، ونقدّم أنفسنا بصدق في كل خطوة.",
     impact1t: "عربي وإنجليزي", impact1b: "موقع كامل باللغتين لكل مستخدم",
     impact2t: "سفراء جامعات", impact2b: "حلقة وصل في كل جامعة مشاركة",
     impact3t: "رقم عضوية ثابت", impact3b: "حساب واحد ورقم ثابت عند الاعتماد",
@@ -308,9 +656,9 @@ window.SPTS_STRINGS = {
 
     heroEyebrow: "تجمع طلابي سوداني",
     heroTitle: "مجتمع واحد لطلاب العلاج الطبيعي في السودان",
-    heroLead: "نربط طلاب العلاج الطبيعي في الجامعات السودانية بعضوية منظمة، وسفراء في الجامعات، وصوت طلابي واضح أمام الزملاء والجهات داخل السودان وخارجه.",
+    heroLead: "عضوية مجانية برقم ثابت، فعاليات وورش حقيقية، أدلة عملية لدراستك ومهنتك، وسفير في جامعتك — كل ذلك من طلاب مثلك، داخل السودان وخارجه.",
     heroCtaJoin: "انضم إلى التجمع",
-    heroCtaExplore: "اكتشف مساراتنا",
+    heroCtaExplore: "اكتشف الفعاليات",
     heroNote: "نحن تجمع طلابي يعمل على تنظيم عضويته وهيكله أولاً، ولا ندّعي تسجيلاً رسمياً لم يحدث بعد.",
     heroCaption: "عضوية منظمة · سفراء جامعات · صوت واضح",
     fact1Title: "عربي وإنجليزي", fact1Body: "الموقع كامل باللغتين لكل مستخدم.",
@@ -363,7 +711,7 @@ window.SPTS_STRINGS = {
     colUniversity: "الجامعة", colAmbassador: "السفير", colNote: "ملاحظة",
 
     memberEyebrow: "العضوية",
-    memberTitle: "انضم إلى مجتمع طلاب العلاج الطبيعي",
+    memberTitle: "انضم إلى مجتمع طلاب في السودان",
     memberLead: "صُممت رحلة العضوية لتكون قصيرة وواضحة: سجّل دخولك، قدّم طلبك، وانتظر المراجعة. عند الاعتماد تحصل على رقم عضوية ثابت يمكنك الوصول إليه من أي هاتف.",
     step1t: "سجّل الدخول",
     step1b: "استخدم حساب قوقل، أو بريدك الإلكتروني مع رمز دخول لمرة واحدة.",
@@ -446,6 +794,30 @@ window.SPTS_STRINGS = {
     resultsBody: "ستُنشر هنا أعداد المؤهلين والمصوتين ونسبة المشاركة وأصوات كل مرشح بعد إغلاق التصويت.",
 
     footerContact: "تواصل معنا",
+
+    brandShort: "طلاب العلاج الطبيعي بالسودان", menuGathering: "التجمع", menuLearn: "تعلّم وشارك", menuAccount: "حسابي", menuConnect: "تواصل",
+    privacyBody: "بيانات العضوية (الاسم، الجامعة، السنة الدراسية، رقم الهاتف، البريد) تُستخدم لأغراض العضوية والفعاليات والانتخابات فقط، ولا تُشارك مع أي جهة خارجية دون موافقة العضو. يمكنك طلب تصحيح بياناتك أو حذفها عبر بريد التجمع.", termsBody: "باستخدامك موقع التجمع فأنت توافق على لائحته الأساسية، وعلى أن تكون بياناتك صحيحة، وأن تحترم زملاءك الطلاب في الفعاليات والأنشطة. العضوية للطلاب فقط، ويحق للمكتب التنفيذي إيقاف عضوية من يخالف اللائحة بعد إشعاره.",
+    nextEvent: "الفعالية القادمة", daysWord: "يوم", hoursWord: "ساعة", minsWord: "دقيقة", startsIn: "تبدأ خلال",
+    seatsOf: "المتبقي", seatsFrom: "من", deadlineLabel: "آخر موعد للتسجيل", priceLabel: "الرسوم",
+    copyLink: "نسخ رابط الفعالية", linkCopied: "تم نسخ الرابط", addCalendar: "أضف إلى التقويم",
+    upcomingTitle: "القادمة", pastTitle: "السابقة", resultsCount: "نتيجة", scrollMore: "مرّر لعرض المزيد",
+    readArticle: "اقرأ المقال", backToList: "عودة إلى القائمة", minsRead: "دقائق قراءة", byOffice: "بقلم",
+    resourceSearchPh: "ابحث في الأدلة والموارد…", allCats: "الكل", catStudy: "دراسة", catClinicalR: "سريري", catCareer: "مهنة", catLeadershipR: "قيادة", catResearchR: "بحث",
+    whyJoinTitle: "لماذا تنضم؟", benefit1t: "فعاليات بضغطة واحدة", benefit1b: "سجّل في الورش والملتقيات من ملفك دون إعادة إدخال بياناتك أبداً.",
+    benefit2t: "صوتك في جامعتك", benefit2b: "سفير يراجع طلبك وينقل احتياجات طلاب جامعتك إلى المكتب التنفيذي.",
+    benefit3t: "أدلة وموارد عملية", benefit3b: "أدلة دراسة وبحث ومهنة كتبها طلاب ومكاتب التجمع، مجاناً.",
+    benefit4t: "قيادة وانتخابات", benefit4b: "انضم للجان المكاتب، وترشّح وصوّت في انتخابات التجمع باقتراع سري.",
+    eligibilityTitle: "من يمكنه الانضمام؟", eligibilityBody: "طلاب العلاج الطبيعي في الجامعات السودانية، والطلاب السودانيون الدارسون في الخارج، في جميع السنوات الدراسية وسنة الامتياز.",
+    feeTitle: "الرسوم", feeBody: "العضوية مجانية تماماً. نحن تجمع طلابي بلا تمويل، وبعض الفعاليات الحضورية قد تتطلب مساهمة رمزية تُعلن مسبقاً.",
+    reviewTitle: "كم تستغرق المراجعة؟", reviewBody: "يراجع فريق سفراء جامعتك الطلب خلال أسبوع تقريباً، ويصلك الرد عبر بريدك الإلكتروني.",
+    privacyNote: "رقم هاتفك يُستخدم للتواصل بشأن عضويتك وفعالياتك فقط، ولا يُشارك مع أي جهة خارجية.",
+    bylawsLink: "اقرأ اللائحة الأساسية", stepSigninFirst: "الخطوة الأولى: سجّل دخولك، ثم يظهر نموذج الطلب.",
+    contactAmbassador: "تواصل مع فريق السفراء", finderTitle: "ابحث عن فريق سفراء منطقتك",
+    privacyTitle: "الخصوصية", termsTitle: "شروط الاستخدام", copyrightLine: "© 2026 تجمع طلاب العلاج الطبيعي بالسودان",
+    manifesto: "نحن لا ننتظر من ينظّم لنا مهنتنا. نحن طلاب، ننظّم أنفسنا، نتعلّم معاً، ونبني صوتاً واحداً من كل جامعة سودانية.",
+    indexTitle: "ماذا تجد هنا؟", homeNewsLink: "كل الأخبار", docsRead: "اقرأ الوثيقة",
+    eventShareText: "فعالية من تجمع طلاب العلاج الطبيعي بالسودان",
+    uniSelectPh: "اختر جامعتك…", otherUni: "جامعتي غير مدرجة",
     footerNote: "تجمع طلاب العلاج الطبيعي بالسودان — طلاب ينظّمون أنفسهم ويتعلّمون معاً، داخل السودان وخارجه.",
   },
   en: {
@@ -507,12 +879,12 @@ window.SPTS_STRINGS = {
     wrongCode: "Incorrect code. Check the code sent to your email and try again.",
     formIncomplete: "Complete every field and agree to the bylaws before submitting.",
 
-    navPrograms: "Our pathways",
-    headerSearchPh: "Search universities, events, pages…",
+    navPrograms: "Events",
+    headerSearchPh: "Search…",
     searchTitle: "Search SPTS", navHome: "Home", navSearch: "Search", searchHint: "Try a university, an event, or any page of the gathering.",
     megaDiscover: "Discover SPTS", megaGrow: "Grow yourself", megaMember: "Your membership",
     megaAboutDesc: "Our story, values and structure", megaTeamDesc: "Office leadership and ambassadors",
-    megaUniDesc: "Ambassador teams at your university", megaProgramsDesc: "Professional development pathways",
+    megaUniDesc: "Ambassador teams at your university", megaProgramsDesc: "Events and workshops",
     megaEventsDesc: "Upcoming workshops and forums", megaNewsDesc: "News, bylaws and documents",
     megaJoinDesc: "Apply for membership", megaProfileDesc: "Your number, events and status",
     megaElectionsDesc: "Secret ballot for members", megaPartnersDesc: "Partnerships and institutional contact",
@@ -548,20 +920,20 @@ window.SPTS_STRINGS = {
     profileStatusApplicant: "Complete your application", profileCompleteApp: "Complete application",
     profileSignOut: "Sign out", profileCancelReg: "Cancel",
     wayTitleA: "We build leaders", wayTitleB: "with clear values",
-    heroTitleA: "Leadership", heroTitleB: "starts with physical", heroTitleC: "therapy students",
-    programsEyebrow: "Our pathways",
-    programsTitle: "Your journey with SPTS starts here",
-    programsLead: "Four clear pathways connect you with the gathering: organised membership, connected universities, professional development, and responsible partnerships.",
-    prog1Tag: "Membership", prog1t: "Explore Membership",
+    heroTitleA: "We are Sudan's", heroTitleB: "physical therapy", heroTitleC: "students",
+    programsEyebrow: "Events",
+    programsTitle: "Start here",
+    programsLead: "Membership, universities, events and resources — everything a physical therapy student needs in one place.",
+    prog1Tag: "Membership", prog1t: "Membership",
     prog1b: "Sign in, submit your application, and on approval receive a permanent member number that follows you on any phone.",
     prog1Cta: "Start your application",
-    prog2Tag: "Universities", prog2t: "Explore Universities",
+    prog2Tag: "Universities", prog2t: "Universities & ambassadors",
     prog2b: "A direct link close to you: reviewing your application, carrying your university's voice, and connecting you with SPTS activities and decisions.",
     prog2Cta: "Find your university",
-    prog3Tag: "Development", prog3t: "Explore Development",
+    prog3Tag: "Development", prog3t: "Resources & guides",
     prog3b: "News, documents and learning content that supports your studies and connects you with students at other universities.",
     prog3Cta: "Browse news & documents",
-    prog4Tag: "Partnerships", prog4t: "Explore Partnerships",
+    prog4Tag: "Partnerships", prog4t: "Partnerships & contact",
     prog4b: "We connect with student groups and educational or professional institutions clearly, building cooperation step by step.",
     prog4Cta: "Contact us",
     joinEyebrow: "Join us",
@@ -581,9 +953,9 @@ window.SPTS_STRINGS = {
 
     heroEyebrow: "A Sudanese student gathering",
     heroTitle: "Sudan's physical therapy students, one community",
-    heroLead: "We connect physical therapy students across Sudanese universities through organised membership, university ambassadors, and a clear student voice inside Sudan and beyond it.",
+    heroLead: "Free membership with a permanent number, real workshops and events, practical guides for your studies and career, and an ambassador at your university — all run by students like you, in Sudan and abroad.",
     heroCtaJoin: "Join SPTS",
-    heroCtaExplore: "Explore our pathways",
+    heroCtaExplore: "See events",
     heroNote: "We are a student gathering organising our membership and structure first. We do not claim an official registration we have not yet reached.",
     heroCaption: "Organised membership · University ambassadors · A clear voice",
     fact1Title: "Arabic & English", fact1Body: "The full website is available in both languages.",
@@ -719,6 +1091,30 @@ window.SPTS_STRINGS = {
     resultsBody: "Eligible voters, votes cast, turnout, and votes per candidate will be published here after voting closes.",
 
     footerContact: "Contact us",
+
+    brandShort: "Sudanese PT Students", menuGathering: "The gathering", menuLearn: "Learn & join in", menuAccount: "My account", menuConnect: "Connect",
+    privacyBody: "Membership data (name, university, academic year, phone, email) is used for membership, events and elections only, and is never shared externally without the member's consent. You may request correction or deletion of your data via the SPTS inbox.", termsBody: "By using the SPTS website you agree to its bylaws, to provide accurate data, and to respect fellow students at events and activities. Membership is for students only; the executive office may suspend membership for bylaw breaches after notice.",
+    nextEvent: "Next event", daysWord: "days", hoursWord: "hours", minsWord: "minutes", startsIn: "Starts in",
+    seatsOf: "Remaining", seatsFrom: "of", deadlineLabel: "Registration deadline", priceLabel: "Fee",
+    copyLink: "Copy event link", linkCopied: "Link copied", addCalendar: "Add to calendar",
+    upcomingTitle: "Upcoming", pastTitle: "Past", resultsCount: "results", scrollMore: "Scroll for more",
+    readArticle: "Read article", backToList: "Back to list", minsRead: "min read", byOffice: "By",
+    resourceSearchPh: "Search guides and resources…", allCats: "All", catStudy: "Study", catClinicalR: "Clinical", catCareer: "Career", catLeadershipR: "Leadership", catResearchR: "Research",
+    whyJoinTitle: "Why join?", benefit1t: "Events in one tap", benefit1b: "Register for workshops and forums from your profile, never re-entering your details.",
+    benefit2t: "Your voice at your university", benefit2b: "An ambassador reviews your application and carries your university's needs to the executive office.",
+    benefit3t: "Practical guides", benefit3b: "Study, research and career guides written by SPTS students and offices, free.",
+    benefit4t: "Leadership and elections", benefit4b: "Join office committees, stand and vote in SPTS elections by secret ballot.",
+    eligibilityTitle: "Who can join?", eligibilityBody: "Physical therapy students at Sudanese universities and Sudanese students abroad, in all academic years and internship.",
+    feeTitle: "Fees", feeBody: "Membership is completely free. We are an unfunded student gathering; some in-person events may ask a small contribution, announced in advance.",
+    reviewTitle: "How long does review take?", reviewBody: "Your university ambassador team reviews applications within about a week; the result is emailed to you.",
+    privacyNote: "Your phone number is used only for membership and event contact, and is never shared externally.",
+    bylawsLink: "Read the bylaws", stepSigninFirst: "Step one: sign in, then the application form appears.",
+    contactAmbassador: "Contact the ambassador team", finderTitle: "Find your regional ambassador team",
+    privacyTitle: "Privacy", termsTitle: "Terms of use", copyrightLine: "© 2026 Sudanese Physical Therapy Students",
+    manifesto: "We do not wait for anyone to organise our profession for us. We are students, organising ourselves, learning together, building one voice from every Sudanese university.",
+    indexTitle: "What will you find here?", homeNewsLink: "All news", docsRead: "Read document",
+    eventShareText: "An event by Sudanese Physical Therapy Students",
+    uniSelectPh: "Choose your university…", otherUni: "My university is not listed",
     footerNote: "Sudanese Physical Therapy Students — students organising themselves and learning together, in Sudan and beyond.",
   },
 };
