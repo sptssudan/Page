@@ -2620,8 +2620,7 @@ var pages = [
 ["navResources", "resources.html", "resources library research guides موارد بحث ادله دليل", ["resources"]],
 ["navFaq", "faq.html", "faq help اسئله مساعده", ["faq"]],
 ["navPartners", "partnerships.html", "partnership contact شراكات تواصل", ["partners"]],
-["navElections", "elections.html", "election vote انتخابات تصويت", ["elections"]],
-["navContact", "contact.html", "contact report message whatsapp email تواصل بلاغ رساله واتساب بريد", ["contact"]]
+["navElections", "elections.html", "election vote انتخابات تصويت", ["elections"]]
 ];
 if (st !== "guest")
 pages.push(["navProfile", "profile.html",
@@ -3294,7 +3293,6 @@ store("spts-saved-events", savedEvents); syncSaveBtn();
 var _openEvent = openEvent;
 openEvent = function (id) { _openEvent(id); syncSaveBtn(); };
 (function setupLazyHome() {
-return; /* render homepage sections immediately */
 var page = pageName();
 if ((page !== "index.html" && page !== "") || !("IntersectionObserver" in window)) return;
 var entries = [
@@ -3406,89 +3404,4 @@ setInterval(renderNextEvent, 60000);
 })();
 (function(){var l=document.querySelector('.footer-lang'),f=document.querySelector('.site-footer');if(l&&f){var w=document.createElement('div');w.className='container';w.style.cssText='display:flex;justify-content:flex-start;padding-top:18px';w.appendChild(l);f.insertBefore(w,f.firstChild);}})();
 (function(){var l=document.querySelector('.footer-lang'),b=document.querySelector('.footer-bottom');if(l&&b)b.appendChild(l);})();
-
-/* event images: varied rotation, 112px handled in CSS */
-(function(){
-  var imgs=['clinic-abaya-2026','lab-abaya-2026','campus-abaya-2026','workshop-2026b','study-2026b','community-2026b'];
-  function fix(){document.querySelectorAll('.event-card .event-cover').forEach(function(c,i){
-    var src='assets/img/'+imgs[i%imgs.length]+'.svg';
-    var im=c.querySelector('img');
-    if(!im){im=document.createElement('img');im.alt='';im.loading='lazy';c.insertBefore(im,c.firstChild);}
-    if(!im.src.endsWith(src)) im.src=src;});}
-  fix(); new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
-})();
-/* scholarship cards: one open, keyboard native via <button>, AR/EN swap */
-(function(){
-  var heads=document.querySelectorAll('.scholar-head'); if(!heads.length) return;
-  heads.forEach(function(h){h.addEventListener('click',function(){
-    var card=h.closest('.scholar-card'), body=document.getElementById(h.getAttribute('aria-controls'));
-    var willOpen=body.hidden;
-    heads.forEach(function(o){var b=document.getElementById(o.getAttribute('aria-controls'));
-      b.hidden=true;o.setAttribute('aria-expanded','false');o.closest('.scholar-card').classList.remove('open');});
-    if(willOpen){body.hidden=false;h.setAttribute('aria-expanded','true');card.classList.add('open');}
-  });});
-  function lang(){var en=document.documentElement.lang==='en';
-    document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
-      el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-ar');});}
-  lang(); new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-})();
-/* apply-through-us: prefill scholarship name, student reviews before submit */
-(function(){
-  var name=new URLSearchParams(location.search).get('scholarship'); if(!name) return;
-  var form=document.getElementById('applyForm'); if(!form) return;
-  var en=document.documentElement.lang==='en';
-  var note=document.createElement('p'); note.className='scholar-alert';
-  note.textContent=en?('Help request for: '+name+'. You will review and approve the final version yourself before anything is submitted.')
-                      :('طلب مساعدة في التقديم على: '+name+'. ستراجع النسخة النهائية وتوافق عليها بنفسك قبل أي إرسال.');
-  form.insertBefore(note,form.firstChild);
-  var msg=document.getElementById('applyMsg');
-  if(msg&&!msg.value) msg.value=(en?'I want help applying for: ':'أريد مساعدة في التقديم على: ')+name;
-})();
-
-/* contact page: prefilled WhatsApp / email, no database yet */
-(function(){
-  var form=document.getElementById('cSendWa'); if(!form) return;
-  function lang(){var en=document.documentElement.lang==='en';
-    document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
-      if(el.tagName==='OPTION'){el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-ar');}
-      else el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-ar');});
-    document.querySelectorAll('[data-ph-ar]').forEach(function(el){
-      el.placeholder=en?el.getAttribute('data-ph-en'):el.getAttribute('data-ph-ar');});}
-  lang(); new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  function collect(){
-    var en=document.documentElement.lang==='en';
-    var v=function(id){return document.getElementById(id).value.trim();};
-    var type=document.getElementById('cType');
-    var typeText=en?type.options[type.selectedIndex].getAttribute('data-en'):type.value;
-    if(!v('cName')||!v('cReply')||!v('cSubject')||!v('cBody')){
-      document.getElementById('cError').hidden=false; return null;}
-    document.getElementById('cError').hidden=true;
-    var L=en?['Type','Name','Reply to','Subject','Details']:['النوع','الاسم','وسيلة الرد','الموضوع','التفاصيل'];
-    return {subject:'['+typeText+'] '+v('cSubject'),
-      body:L[0]+': '+typeText+'\n'+L[1]+': '+v('cName')+'\n'+L[2]+': '+v('cReply')+'\n'+L[3]+': '+v('cSubject')+'\n'+L[4]+':\n'+v('cBody')};
-  }
-  document.getElementById('cSendWa').addEventListener('click',function(){
-    var m=collect(); if(!m) return;
-    window.open('https://wa.me/249996390283?text='+encodeURIComponent(m.subject+'\n'+m.body),'_blank','noopener');});
-  document.getElementById('cSendMail').addEventListener('click',function(){
-    var m=collect(); if(!m) return;
-    location.href='mailto:spts.sudan@gmail.com?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);});
-})();
-
-/* generic bilingual swap for static data-ar/data-en text */
-(function(){
-  if(!document.querySelector('[data-ar][data-en]')) return;
-  function lang(){var en=document.documentElement.lang==='en';
-    document.querySelectorAll('span[data-ar][data-en]').forEach(function(el){
-      el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-ar');});}
-  lang(); new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-})();
-
-/* menu: mark current page */
-(function(){
-  var here=(location.pathname.split('/').pop()||'index.html');
-  document.querySelectorAll('#mainNav .menu-link').forEach(function(a){
-    var href=(a.getAttribute('href')||'').split('#')[0];
-    if(href===here) a.setAttribute('aria-current','page');
-  });
-})();
+(function(){var imgs=['clinic-abaya-2026','lab-abaya-2026','campus-abaya-2026','workshop-2026b','study-2026b','community-2026b'];document.querySelectorAll('.event-card img,.events-home img').forEach(function(im,i){im.src='assets/img/'+imgs[i%imgs.length]+'.svg';});})();
