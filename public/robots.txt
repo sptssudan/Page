@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /
+
+Sitemap: https://page.spts-sudan.workers.dev/sitemap.xml
