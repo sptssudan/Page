@@ -3490,3 +3490,20 @@ html[lang="en"] .avatar::after{content:"Profile"}
 .footer-grid{gap:28px!important;padding-block:28px!important}
 .footer-grid nav{display:flex;flex-direction:column;gap:10px}
 .social-link.is-disabled{display:none!important}
+/* de-template + honest small footer */
+.hero-kicker,.eyebrow,[class*="kicker"]{display:none!important}
+.btn,.btn-pill{border-radius:6px!important;box-shadow:none!important}
+[class*="card"],[class*="panel"]{box-shadow:none!important;border-radius:8px!important}
+.manifesto,.impact-strip,.voices-section,.home-resources,.index-section,.footer-newsletter{display:none!important}
+.site-footer{background:#fff!important;color:#14202e!important;border-top:2px solid #0a2540;padding:28px 0 20px!important}
+.site-footer a{color:#0a3a5c!important}
+.site-footer .container{max-width:1100px}
+.footer-top,.footer-brand,.social-row{display:none!important}
+.footer-grid{display:flex!important;flex-wrap:wrap;gap:8px 22px!important;padding:0 0 18px!important}
+.footer-grid nav{display:contents!important}
+.footer-grid a{font-size:.92rem}
+.footer-bottom{border-top:1px solid #dde4ea;padding-top:14px!important;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.footer-lang{flex-direction:row!important;gap:14px!important}
+.footer-lang button{color:#14202e!important;font-size:.88rem!important}
+section{background:#fff!important}
+h1,h2{letter-spacing:0!important}
