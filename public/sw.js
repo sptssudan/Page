@@ -18,9 +18,9 @@ var PRECACHE = [
   "/profile.html",
   "/404.html",
   "/manifest.webmanifest",
-  "/assets/css/styles.css?v=20261218x",
-  "/assets/js/content.js?v=20261218x",
-  "/assets/js/app.js?v=20261218x",
+  "/assets/css/styles.css?v=20261218y",
+  "/assets/js/content.js?v=20261218y",
+  "/assets/js/app.js?v=20261218y",
   "/assets/img/logo-emblem.svg",
   "/assets/img/favicon.svg"
 ];

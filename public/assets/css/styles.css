@@ -3411,3 +3411,22 @@ img{background:transparent}
 .desktop-nav-link{font-weight:600;color:#17332c!important}
 .header-search input{background:#f1f4f2!important;border:1px solid transparent!important;border-radius:999px!important}
 .header-search input:focus{background:#fff!important;border-color:#0e7c66!important;outline:none}
+/* official institutional pass */
+:root{--ink:#14202e;--muted:#55636f;--teal:#0a3a5c;--teal-dark:#072a44;--teal-soft:#eef3f7;--blue:#0a3a5c;--gold:#8a97a3;--coral:#55636f;--clay:#55636f;--accent:#0a3a5c;--accent-ink:#072a44;--deep:#0a2540;--paper:#fff;--sand:#f6f8fa;--bg:#fff;--tint:#f6f8fa;--line:#dde4ea;--border:#dde4ea;--radius:10px;--shadow:none;--shadow-sm:none}
+body{background:#fff;color:var(--ink)}
+h1,h2,h3{color:#0a2540}
+a{color:#0a3a5c}
+.hero,.page-hero{background:#fff!important}
+.page-hero{border-bottom:1px solid var(--line)}
+.section{background:#fff}
+.btn{border-radius:8px!important;box-shadow:none!important;transform:none!important}
+.btn-primary{background:#0a3a5c!important;color:#fff!important}
+.btn-primary:hover{background:#072a44!important}
+.btn-secondary,.btn-ghost{background:#fff!important;color:#0a3a5c!important;border-color:#c4d0da!important}
+[class*="card"],[class*="panel"],[class*="ledger"] article{box-shadow:none!important;border-radius:10px!important}
+.hero-badge,.status-label,.eyebrow,.hero-kicker,.section-kicker{background:transparent!important;color:#55636f!important;border:none!important;box-shadow:none!important}
+.site-footer{background:#0a2540!important;color:#dbe5ee!important}
+.site-footer a{color:#dbe5ee!important}
+.site-footer h2,.site-footer h3{color:#fff!important}
+input,select,textarea{border-radius:8px!important}
+:focus-visible{outline:2px solid #0a3a5c!important}
